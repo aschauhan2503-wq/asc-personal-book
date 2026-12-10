@@ -153,6 +153,9 @@
 
             <!-- Right Utilities -->
             <div class="flex items-center gap-1.5 shrink-0">
+                <button id="top-apikey-btn" onclick="openCustomiseModal()" title="Set or Update Gemini AI API Key" class="px-2.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-extrabold hover:bg-amber-100 transition">
+                    🔑 API Key
+                </button>
                 <button onclick="openAIMentorModal()" title="Ask Personal AI SSC Tutor" class="px-2.5 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 text-xs font-extrabold hover:bg-indigo-100 transition">
                     ✨ AI Mentor
                 </button>
@@ -444,8 +447,9 @@
                             <select id="studio-chapter-select" class="w-full px-3 py-2 rounded-xl border border-[#E2DDD2] dark:border-[#2E3431] bg-white dark:bg-[#242927] text-xs font-bold"></select>
                         </div>
                         <div>
-                            <label class="block text-xs font-bold mb-1">Upload File (.txt, .pdf, .png, .jpg)</label>
-                            <input id="studio-file-input" type="file" accept=".txt,.md,.csv,.pdf,image/png,image/jpeg,image/webp" onchange="handleStudioFileUpload(event)" class="w-full text-xs file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#E4EFEA] file:text-[#2F6B55] hover:file:brightness-95">
+                            <label class="block text-xs font-bold mb-1">Upload Multiple Files (.txt, .pdf, .png, .jpg)</label>
+                            <input id="studio-file-input" type="file" multiple accept=".txt,.md,.csv,.pdf,image/png,image/jpeg,image/webp" onchange="handleStudioFileUpload(event)" class="w-full text-xs file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#E4EFEA] file:text-[#2F6B55] hover:file:brightness-95">
+                            <p class="text-[10px] text-[#666B67] mt-1">Select multiple images or PDFs at once (Ctrl/Shift + Click).</p>
                         </div>
                     </div>
 
@@ -579,11 +583,14 @@
             </div>
             <div class="space-y-3 text-xs">
                 <div class="p-3.5 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 space-y-2">
-                    <label class="block font-extrabold text-indigo-800 dark:text-indigo-300">✨ Gemini AI API Key (For Visual Study Sheets, Vision OCR & AI Tutor)</label>
-                    <p class="text-[11px] text-[#666B67] dark:text-[#9BA09B]">Get a free key from Google AI Studio (<code>aistudio.google.com/apikey</code>) so AI works on your GitHub Pages site too.</p>
+                    <div class="flex items-center justify-between">
+                        <label class="block font-extrabold text-indigo-800 dark:text-indigo-300">✨ Gemini AI API Key (Vision OCR, Visual Notes & Tutor)</label>
+                        <span id="gemini-key-badge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800">Not Set</span>
+                    </div>
+                    <p class="text-[11px] text-[#666B67] dark:text-[#9BA09B]">Get a free key from Google AI Studio (<a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="underline font-bold text-indigo-600">aistudio.google.com/apikey</a>) and paste it below.</p>
                     <div class="flex gap-2">
-                        <input id="gemini-key-input" type="password" placeholder="AIzaSy..." class="flex-1 px-3 py-2 rounded-xl border border-[#E2DDD2] dark:border-[#2E3431] bg-white dark:bg-[#242927] font-mono text-xs">
-                        <button onclick="saveGeminiApiKey()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white font-bold">Save Key</button>
+                        <input id="gemini-key-input" type="text" placeholder="Paste your AIzaSy... key here" class="flex-1 px-3 py-2 rounded-xl border border-[#E2DDD2] dark:border-[#2E3431] bg-white dark:bg-[#242927] font-mono text-xs">
+                        <button onclick="saveGeminiApiKey()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold">Save Key</button>
                     </div>
                 </div>
 
@@ -922,6 +929,7 @@
             document.getElementById('lang-toggle-btn').textContent = state.lang;
 
             populateStudioChapterDropdown();
+            updateApiKeyStatusUI();
             updateDashboardMetrics();
             renderGSSyllabus();
             renderEnglishWorkspace();
@@ -1215,13 +1223,37 @@
             return `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent${keyParam}`;
         }
 
+        function updateApiKeyStatusUI() {
+            const hasKey = Boolean((localStorage.getItem(GEMINI_KEY_STORAGE) || '').trim());
+            const topBtn = document.getElementById('top-apikey-btn');
+            const badge = document.getElementById('gemini-key-badge');
+            if (topBtn) {
+                topBtn.textContent = hasKey ? '🔑 AI Ready' : '🔑 Add API Key';
+                topBtn.className = hasKey
+                    ? 'px-2.5 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-xs font-extrabold hover:bg-emerald-100 transition'
+                    : 'px-2.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800 text-xs font-extrabold hover:bg-amber-100 transition';
+            }
+            if (badge) {
+                badge.textContent = hasKey ? '✅ Saved' : '⚠️ Missing';
+                badge.className = hasKey
+                    ? 'px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800'
+                    : 'px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800';
+            }
+        }
+
         async function callGeminiAPI(payload) {
             const res = await fetch(getGeminiEndpoint(), {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(payload)
             });
-            if (!res.ok) throw new Error(`API HTTP ${res.status}`);
+            if (!res.ok) {
+                const errBody = await res.text().catch(() => '');
+                if (res.status === 400 || res.status === 401 || res.status === 403 || errBody.includes('API_KEY')) {
+                    openCustomiseModal();
+                }
+                throw new Error(`API HTTP ${res.status}`);
+            }
             return await res.json();
         }
 
@@ -1390,55 +1422,66 @@
         }
 
         async function handleStudioFileUpload(event) {
-            const file = event.target.files?.[0];
-            if (!file) return;
+            const files = Array.from(event.target.files || []);
+            if (!files.length) return;
             const statusEl = document.getElementById('studio-extract-status');
             const textarea = document.getElementById('studio-notes-textarea');
             statusEl.classList.remove('hidden');
-            statusEl.textContent = `⏳ Extracting data from "${file.name}"...`;
 
+            let totalChars = 0;
             try {
-                let extractedText = '';
-                if (file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')) {
-                    const buf = await file.arrayBuffer();
-                    const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
-                    const pages = [];
-                    for (let p = 1; p <= Math.min(pdf.numPages, 25); p++) {
-                        statusEl.textContent = `⏳ Reading PDF page ${p} of ${pdf.numPages}...`;
-                        const page = await pdf.getPage(p);
-                        const content = await page.getTextContent();
-                        pages.push(content.items.map(it => it.str).join(' '));
+                for (let fIdx = 0; fIdx < files.length; fIdx++) {
+                    const file = files[fIdx];
+                    const prefix = `[File ${fIdx + 1}/${files.length}: ${file.name}]`;
+                    statusEl.textContent = `⏳ ${prefix} Extracting data...`;
+                    let extractedText = '';
+
+                    if (file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')) {
+                        const buf = await file.arrayBuffer();
+                        const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+                        const pages = [];
+                        for (let p = 1; p <= Math.min(pdf.numPages, 25); p++) {
+                            statusEl.textContent = `⏳ ${prefix} Reading PDF page ${p} of ${pdf.numPages}...`;
+                            const page = await pdf.getPage(p);
+                            const content = await page.getTextContent();
+                            pages.push(content.items.map(it => it.str).join(' '));
+                        }
+                        extractedText = pages.join('\n\n');
+                    } else if (file.type.startsWith('image/')) {
+                        statusEl.textContent = `✨ ${prefix} Running Gemini Vision AI OCR...`;
+                        try {
+                            const base64Data = await new Promise((resolve, reject) => {
+                                const reader = new FileReader();
+                                reader.onload = () => resolve(reader.result.split(',')[1]);
+                                reader.onerror = reject;
+                                reader.readAsDataURL(file);
+                            });
+                            const data = await callGeminiAPI({
+                                contents: [{
+                                    parts: [
+                                        { text: 'Transcribe ALL text, tables, headings, and handwritten notes from this SSC study image accurately into clean structured bullet points.' },
+                                        { inlineData: { mimeType: file.type, data: base64Data } }
+                                    ]
+                                }]
+                            });
+                            extractedText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+                        } catch (visionErr) {
+                            statusEl.textContent = `⏳ ${prefix} Running local Tesseract OCR fallback...`;
+                            const ocrRes = await Tesseract.recognize(file, 'eng');
+                            extractedText = ocrRes?.data?.text || '';
+                        }
+                    } else {
+                        extractedText = await file.text();
                     }
-                    extractedText = pages.join('\n\n');
-                } else if (file.type.startsWith('image/')) {
-                    statusEl.textContent = `✨ Running Gemini Vision AI OCR on "${file.name}"...`;
-                    try {
-                        const base64Data = await new Promise((resolve, reject) => {
-                            const reader = new FileReader();
-                            reader.onload = () => resolve(reader.result.split(',')[1]);
-                            reader.onerror = reject;
-                            reader.readAsDataURL(file);
-                        });
-                        const data = await callGeminiAPI({
-                            contents: [{
-                                parts: [
-                                    { text: 'Transcribe ALL text, tables, headings, and handwritten notes from this SSC study image accurately into clean structured bullet points.' },
-                                    { inlineData: { mimeType: file.type, data: base64Data } }
-                                ]
-                            }]
-                        });
-                        extractedText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-                    } catch (visionErr) {
-                        statusEl.textContent = `⏳ Running local Tesseract OCR on "${file.name}"...`;
-                        const ocrRes = await Tesseract.recognize(file, 'eng');
-                        extractedText = ocrRes?.data?.text || '';
+
+                    if (extractedText.trim()) {
+                        totalChars += extractedText.trim().length;
+                        textarea.value = (textarea.value ? textarea.value + '\n\n' : '') + `--- ${file.name} ---\n` + extractedText.trim();
                     }
-                } else {
-                    extractedText = await file.text();
                 }
 
-                textarea.value = (textarea.value ? textarea.value + '\n\n' : '') + extractedText.trim();
-                statusEl.textContent = `✅ Extracted ${extractedText.length} characters from "${file.name}"!`;
+                statusEl.textContent = `✅ Extracted ${totalChars} characters across ${files.length} file(s)! Click "AI Structure into Notebook Cards" or "Generate Real-Time SSC Quiz Now".`;
+                event.target.value = '';
             } catch (err) {
                 statusEl.textContent = `⚠️ Error extracting file: ${err.message}`;
             }
@@ -1927,6 +1970,7 @@
         // ==================== CUSTOMISE, BACKUP & AI MENTOR ====================
         function openCustomiseModal() {
             document.getElementById('gemini-key-input').value = localStorage.getItem(GEMINI_KEY_STORAGE) || '';
+            updateApiKeyStatusUI();
             document.getElementById('customise-modal').classList.remove('hidden');
         }
         function closeCustomiseModal() {
@@ -1935,7 +1979,8 @@
         function saveGeminiApiKey() {
             const val = document.getElementById('gemini-key-input').value.trim();
             localStorage.setItem(GEMINI_KEY_STORAGE, val);
-            showToast('✅ Gemini AI API Key saved to browser memory!');
+            updateApiKeyStatusUI();
+            showToast(val ? '✅ Gemini AI API Key saved to browser memory!' : 'Cleared Gemini API Key.');
             closeCustomiseModal();
         }
 
