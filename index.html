@@ -29,142 +29,167 @@
     </script>
     <style>
         body {
-            background-color: #FAF6EE;
-            color: #181818;
+            background-color: #F6F4EF;
+            color: #252826;
             font-family: 'Plus Jakarta Sans', sans-serif;
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
         }
         html.dark body {
-            background-color: #141311;
-            color: #F4EFE6;
+            background-color: #131615;
+            color: #E7E5DF;
         }
         .font-display {
             font-family: 'Fraunces', Georgia, serif;
+            letter-spacing: -0.015em;
         }
         .bb-card {
-            background-color: #FFFFFF;
-            border: 2px solid #181818;
-            border-radius: 18px;
-            box-shadow: 0 3px 0 #181818;
-            transition: transform 0.14s ease, box-shadow 0.14s ease;
+            background-color: #FCFBF8;
+            border: 1px solid #E3DFD5;
+            border-radius: 22px;
+            box-shadow: 0 6px 24px -8px rgba(37, 40, 38, 0.06), 0 1px 3px rgba(37, 40, 38, 0.03);
+            transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, border-color 0.18s ease;
         }
         html.dark .bb-card {
-            background-color: #1E1C19;
-            border-color: #46413B;
-            box-shadow: 0 3px 0 #0A0908;
+            background-color: #1B1F1D;
+            border-color: #2C322F;
+            box-shadow: 0 8px 28px -8px rgba(0, 0, 0, 0.35);
         }
         .bb-card-hover:hover {
             transform: translateY(-2px);
-            box-shadow: 0 5px 0 #181818;
+            border-color: #C7C1B4;
+            box-shadow: 0 12px 28px -10px rgba(37, 40, 38, 0.11);
         }
         html.dark .bb-card-hover:hover {
-            box-shadow: 0 5px 0 #0A0908;
+            border-color: #46504B;
+            box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.5);
         }
         .bb-btn-gold {
-            background-color: #E5A93B;
-            color: #181818;
-            border: 2px solid #181818;
-            border-radius: 12px;
-            font-weight: 800;
-            box-shadow: 0 2px 0 #181818;
-            transition: all 0.12s ease;
+            background: linear-gradient(135deg, #2F6B55 0%, #245443 100%);
+            color: #FAF9F5;
+            border: 1px solid #224F3E;
+            border-radius: 14px;
+            font-weight: 700;
+            box-shadow: 0 4px 12px -2px rgba(47, 107, 85, 0.28);
+            transition: all 0.16s ease;
         }
         .bb-btn-gold:hover {
-            background-color: #DC9B24;
+            background: linear-gradient(135deg, #367A61 0%, #295E4B 100%);
             transform: translateY(-1px);
+            box-shadow: 0 6px 16px -2px rgba(47, 107, 85, 0.36);
         }
         .bb-btn-gold:active {
-            transform: translateY(1px);
-            box-shadow: none;
+            transform: translateY(0.5px);
+            box-shadow: 0 2px 6px rgba(47, 107, 85, 0.2);
         }
         .bb-pill {
-            border: 1.5px solid #D4CEC2;
+            border: 1px solid #DDD8CC;
             border-radius: 9999px;
-            transition: all 0.12s ease;
+            transition: all 0.15s ease;
         }
         .bb-pill:hover {
-            border-color: #181818;
+            border-color: #2F6B55;
+            background-color: #F1EFE8;
         }
         html.dark .bb-pill {
-            border-color: #3E3A35;
+            border-color: #313834;
         }
         html.dark .bb-pill:hover {
-            border-color: #E5A93B;
+            border-color: #6CA890;
+            background-color: #232826;
+        }
+        /* Soothing overrides for legacy sharp borders inside study cards */
+        #view-english .border-2,
+        #view-gs .border-2,
+        #view-upload .border-2,
+        #view-pyq .border-2,
+        #view-vault .border-2 {
+            border-width: 1px !important;
+            border-color: #DDD8CC;
+        }
+        html.dark #view-english .border-2,
+        html.dark #view-gs .border-2,
+        html.dark #view-upload .border-2,
+        html.dark #view-pyq .border-2,
+        html.dark #view-vault .border-2 {
+            border-color: #2F3633;
         }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-[#E5A93B]/30">
+<body class="min-h-screen flex flex-col selection:bg-[#2F6B55]/20">
 
     <!-- Top Navigation Bar -->
-    <header class="sticky top-0 z-40 bg-[#FAF6EE]/95 dark:bg-[#141311]/95 backdrop-blur border-b-2 border-[#181818] dark:border-[#3A3630]">
+    <header class="sticky top-0 z-40 bg-[#F6F4EF]/90 dark:bg-[#131615]/90 backdrop-blur-md border-b border-[#E3DFD5] dark:border-[#272D2A]">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
             <!-- Brand Identity -->
             <div class="flex items-center gap-2.5 shrink-0 cursor-pointer" onclick="switchView('home')">
-                <div class="w-10 h-10 rounded-xl bg-[#E5A93B] border-2 border-[#181818] flex items-center justify-center shadow-[0_2px_0_#181818]">
-                    <span class="font-display font-extrabold text-lg text-[#181818] tracking-tight">ASC</span>
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#2F6B55] to-[#1F4B3B] flex items-center justify-center shadow-sm">
+                    <span class="font-display font-extrabold text-base text-[#FAF9F5] tracking-tight">ASC</span>
                 </div>
                 <div class="leading-none">
-                    <div class="font-display font-extrabold text-base sm:text-lg tracking-tight">ASC Personal Book</div>
-                    <div class="text-[10px] font-extrabold tracking-widest uppercase text-[#9E6B14] dark:text-[#E5A93B] mt-0.5">AKASH SSC HUB</div>
+                    <div class="font-display font-bold text-base sm:text-lg tracking-tight">ASC Personal Book</div>
+                    <div class="text-[10px] font-bold tracking-widest uppercase text-[#2F6B55] dark:text-[#7BB8A0] mt-0.5">AKASH SSC HUB</div>
                 </div>
             </div>
 
             <!-- Main Navigation Pills -->
             <nav class="hidden lg:flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-                <button onclick="switchView('home')" id="nav-home" class="nav-tab px-3.5 py-2 rounded-full text-xs font-extrabold flex items-center gap-1.5 bg-[#1E1C1A] text-white">
+                <button onclick="switchView('home')" id="nav-home" class="nav-tab px-3.5 py-2 rounded-full text-xs font-bold flex items-center gap-1.5 bg-[#252826] text-white">
                     <span>🏠</span> Home
                 </button>
-                <button onclick="switchView('gs')" id="nav-gs" class="nav-tab px-3.5 py-2 rounded-full text-xs font-extrabold flex items-center gap-1.5 text-[#3A3732] dark:text-[#D4CFC5] hover:bg-[#EFE9DC] dark:hover:bg-[#24211E]">
+                <button onclick="switchView('gs')" id="nav-gs" class="nav-tab px-3.5 py-2 rounded-full text-xs font-bold flex items-center gap-1.5 text-[#4A4F4C] dark:text-[#C8C5BC] hover:bg-[#EAE6DC] dark:hover:bg-[#1E2321]">
                     <span>GS Syllabus</span>
-                    <span class="px-1.5 py-0.5 rounded-md bg-[#E5A93B]/25 text-[#8A5A0A] dark:text-[#E5A93B] text-[10px] font-extrabold">117</span>
+                    <span class="px-1.5 py-0.5 rounded-full bg-[#2F6B55]/15 text-[#2F6B55] dark:text-[#7BB8A0] text-[10px] font-extrabold">117</span>
                 </button>
-                <button onclick="switchView('english')" id="nav-english" class="nav-tab px-3.5 py-2 rounded-full text-xs font-extrabold flex items-center gap-1.5 text-[#3A3732] dark:text-[#D4CFC5] hover:bg-[#EFE9DC] dark:hover:bg-[#24211E]">
+                <button onclick="switchView('english')" id="nav-english" class="nav-tab px-3.5 py-2 rounded-full text-xs font-bold flex items-center gap-1.5 text-[#4A4F4C] dark:text-[#C8C5BC] hover:bg-[#EAE6DC] dark:hover:bg-[#1E2321]">
                     <span>Vocabulary & Grammar</span>
                 </button>
-                <button onclick="switchView('comp')" id="nav-comp" class="nav-tab px-3.5 py-2 rounded-full text-xs font-extrabold flex items-center gap-1.5 text-[#3A3732] dark:text-[#D4CFC5] hover:bg-[#EFE9DC] dark:hover:bg-[#24211E]">
+                <button onclick="switchView('comp')" id="nav-comp" class="nav-tab px-3.5 py-2 rounded-full text-xs font-bold flex items-center gap-1.5 text-[#4A4F4C] dark:text-[#C8C5BC] hover:bg-[#EAE6DC] dark:hover:bg-[#1E2321]">
                     <span>Comprehension</span>
                 </button>
-                <button onclick="switchView('upload')" id="nav-upload" class="nav-tab px-3.5 py-2 rounded-full text-xs font-extrabold flex items-center gap-1.5 text-[#3A3732] dark:text-[#D4CFC5] hover:bg-[#EFE9DC] dark:hover:bg-[#24211E]">
-                    <span>Upload & Live Fetch</span>
+                <button onclick="switchView('upload')" id="nav-upload" class="nav-tab px-3.5 py-2 rounded-full text-xs font-bold flex items-center gap-1.5 text-[#4A4F4C] dark:text-[#C8C5BC] hover:bg-[#EAE6DC] dark:hover:bg-[#1E2321]">
+                    <span>Upload & AI Studio</span>
                 </button>
-                <button onclick="switchView('pyq')" id="nav-pyq" class="nav-tab px-3.5 py-2 rounded-full text-xs font-extrabold flex items-center gap-1.5 text-[#3A3732] dark:text-[#D4CFC5] hover:bg-[#EFE9DC] dark:hover:bg-[#24211E]">
+                <button onclick="switchView('pyq')" id="nav-pyq" class="nav-tab px-3.5 py-2 rounded-full text-xs font-bold flex items-center gap-1.5 text-[#4A4F4C] dark:text-[#C8C5BC] hover:bg-[#EAE6DC] dark:hover:bg-[#1E2321]">
                     <span>PYQ Tests</span>
-                </button>
-                <button onclick="switchView('vault')" id="nav-vault" class="nav-tab px-3.5 py-2 rounded-full text-xs font-extrabold flex items-center gap-1.5 text-[#3A3732] dark:text-[#D4CFC5] hover:bg-[#EFE9DC] dark:hover:bg-[#24211E]">
-                    <span>Saved & Mistakes</span>
-                    <span id="nav-mistakes-badge" class="px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[10px] font-extrabold">0</span>
+                    <span id="nav-mistakes-badge" class="px-1.5 py-0.5 rounded-full bg-rose-100/90 text-rose-800 text-[10px] font-extrabold">0</span>
                 </button>
             </nav>
 
             <!-- Right Utilities -->
             <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                <button onclick="openGlobalSearch()" title="Search (Ctrl+K)" class="w-9 h-9 rounded-full bg-white dark:bg-[#1E1C19] border border-[#D4CEC2] dark:border-[#3E3A35] flex items-center justify-center text-sm hover:border-[#181818]">
+                <button onclick="openAITutorModal()" title="Ask AI SSC Tutor" class="px-3 py-1.5 rounded-full bg-[#E8F1ED] dark:bg-[#1F2E28] text-[#225442] dark:text-[#86C7AE] border border-[#C3DCD1] dark:border-[#2E463D] flex items-center gap-1.5 text-xs font-bold hover:opacity-90 transition-opacity">
+                    <span>✨</span>
+                    <span class="hidden sm:inline">AI Mentor</span>
+                </button>
+
+                <button onclick="openGlobalSearch()" title="Search (Ctrl+K)" class="w-9 h-9 rounded-full bg-[#FCFBF8] dark:bg-[#1B1F1D] border border-[#DDD8CC] dark:border-[#2C322F] flex items-center justify-center text-sm hover:border-[#2F6B55]">
                     🔍
                 </button>
 
-                <div class="px-2.5 py-1.5 rounded-full bg-white dark:bg-[#1E1C19] border border-[#D4CEC2] dark:border-[#3E3A35] flex items-center gap-1 text-xs font-extrabold" title="Daily Study Streak">
-                    <span>🔥</span>
+                <div class="px-2.5 py-1.5 rounded-full bg-[#FCFBF8] dark:bg-[#1B1F1D] border border-[#DDD8CC] dark:border-[#2C322F] flex items-center gap-1 text-xs font-bold" title="Daily Study Streak">
+                    <span>🌿</span>
                     <span id="header-streak">1</span>
                 </div>
 
                 <!-- EN / HI Toggle -->
-                <div class="flex items-center bg-white dark:bg-[#1E1C19] border border-[#181818] dark:border-[#46413B] rounded-full p-0.5 text-[11px] font-extrabold">
-                    <button id="lang-en-btn" onclick="setLanguage('EN')" class="px-2 py-0.5 rounded-full bg-[#181818] text-white">EN</button>
-                    <button id="lang-hi-btn" onclick="setLanguage('HI')" class="px-2 py-0.5 rounded-full text-[#57534E] dark:text-[#A8A29E]">HI</button>
+                <div class="flex items-center bg-[#FCFBF8] dark:bg-[#1B1F1D] border border-[#DDD8CC] dark:border-[#2C322F] rounded-full p-0.5 text-[11px] font-bold">
+                    <button id="lang-en-btn" onclick="setLanguage('EN')" class="px-2 py-0.5 rounded-full bg-[#2F6B55] text-white">EN</button>
+                    <button id="lang-hi-btn" onclick="setLanguage('HI')" class="px-2 py-0.5 rounded-full text-[#666B68] dark:text-[#9DA3A0]">HI</button>
                 </div>
 
                 <!-- Theme Toggle -->
-                <button onclick="toggleTheme()" title="Toggle Light/Dark Mode" class="w-9 h-9 rounded-full bg-white dark:bg-[#1E1C19] border border-[#D4CEC2] dark:border-[#3E3A35] flex items-center justify-center text-sm hover:border-[#181818]">
+                <button onclick="toggleTheme()" title="Toggle Light/Dark Mode" class="w-9 h-9 rounded-full bg-[#FCFBF8] dark:bg-[#1B1F1D] border border-[#DDD8CC] dark:border-[#2C322F] flex items-center justify-center text-sm hover:border-[#2F6B55]">
                     <span id="theme-icon">🌙</span>
                 </button>
 
                 <!-- Profile Pill -->
-                <button onclick="openCustomiseModal()" class="hidden sm:flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-full bg-white dark:bg-[#1E1C19] border-2 border-[#181818] dark:border-[#46413B] text-xs font-extrabold">
-                    <span class="w-6 h-6 rounded-full bg-indigo-600 text-white flex items-center justify-center text-[11px] font-extrabold">A</span>
+                <button onclick="openCustomiseModal()" class="hidden sm:flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-full bg-[#FCFBF8] dark:bg-[#1B1F1D] border border-[#DDD8CC] dark:border-[#2C322F] text-xs font-bold hover:border-[#2F6B55]">
+                    <span class="w-6 h-6 rounded-full bg-[#2F6B55] text-white flex items-center justify-center text-[11px] font-extrabold">A</span>
                     <span>Akash</span>
-                    <span class="px-1.5 py-0.5 rounded-full bg-[#181818] text-[#E5A93B] text-[9px] tracking-wider uppercase">👑 PRO</span>
+                    <span class="px-1.5 py-0.5 rounded-full bg-[#F2EDE1] dark:bg-[#272D2A] text-[#7A5C24] dark:text-[#D8B878] text-[9px] tracking-wider uppercase font-extrabold">PRO</span>
                 </button>
             </div>
         </div>
@@ -434,6 +459,9 @@
                         <button onclick="openUploadForActiveChapter()" class="bb-btn-gold px-4 py-2 text-xs">
                             📥 Upload PDF/Img/TXT Notes Here
                         </button>
+                        <button onclick="generateAIChapterNotes()" class="px-4 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-600 text-white text-xs font-extrabold">
+                            ✨ AI Generate Parmar Notes
+                        </button>
                         <button onclick="fetchLiveGSForActiveChapter()" class="px-4 py-2 rounded-xl bg-white dark:bg-[#25221E] border-2 border-[#181818] dark:border-[#46413B] text-xs font-extrabold hover:bg-[#FAF6EE]">
                             🌐 Fetch Live Facts Online
                         </button>
@@ -682,9 +710,9 @@
         <!-- ===================================================================== -->
         <section id="view-upload" class="hidden space-y-6">
             <div>
-                <h1 class="font-display text-3xl font-extrabold">Upload Notes (TXT, PDF, Image/PNG) & Real-Time Quiz Studio</h1>
+                <h1 class="font-display text-3xl font-extrabold">AI Vision OCR, Notes Studio & Real-Time Quiz Engine</h1>
                 <p class="text-xs sm:text-sm text-[#57534E] dark:text-[#A8A29E] mt-1">
-                    Upload your GS or Blackbook notes in <strong>.txt, .md, .csv, .pdf, or .png/.jpg</strong> format. The extractor reads your file in-browser, saves it permanently to your memory, and builds an instant SSC exam-level quiz in real time.
+                    Upload your GS or Blackbook notes in <strong>.txt, .md, .csv, .pdf, or .png/.jpg</strong> format. Gemini Vision AI extracts clean text from screenshots/handwriting, structures high-yield Parmar-style notes, and builds real TCS-pattern SSC MCQs.
                 </p>
             </div>
 
@@ -692,10 +720,10 @@
                 <!-- Left: Multi-Format GS Notes Uploader + Real-Time Quiz Generator -->
                 <div class="bb-card p-6 space-y-4">
                     <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#9E6B14]">STEP 1 · GS NOTES & OCR EXTRACTOR</span>
-                        <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">TXT · PDF · PNG · JPG</span>
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#9E6B14]">STEP 1 · AI VISION OCR & NOTES STUDIO</span>
+                        <span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[10px] font-extrabold">GEMINI VISION + OCR</span>
                     </div>
-                    <h2 class="font-display text-xl font-extrabold">Upload File or Paste Notes</h2>
+                    <h2 class="font-display text-xl font-extrabold">Upload Image / PDF / TXT or Paste Notes</h2>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
@@ -714,12 +742,13 @@
                         <div id="studio-extract-status" class="hidden text-xs font-extrabold text-amber-700 dark:text-amber-300"></div>
                     </div>
 
-                    <textarea id="studio-notes-textarea" rows="6" placeholder="Extracted text from your PDF/Image/TXT will appear here—or paste Parmar SSC notes directly..." class="w-full p-3.5 rounded-xl bg-[#FAF6EE] dark:bg-[#25221E] border border-[#181818] text-xs font-medium leading-relaxed"></textarea>
+                    <textarea id="studio-notes-textarea" rows="6" placeholder="Extracted text from your PDF/Image/TXT will appear here—or paste raw notes and click 'AI Polish into Parmar Notes'..." class="w-full p-3.5 rounded-xl bg-[#FAF6EE] dark:bg-[#25221E] border border-[#181818] text-xs font-medium leading-relaxed"></textarea>
 
                     <div class="flex flex-wrap gap-2">
+                        <button onclick="polishNotesWithAI()" class="px-4 py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-600 text-white text-xs font-extrabold">✨ AI Polish into Parmar Notes</button>
                         <button onclick="saveStudioChapterNotes()" class="bb-btn-gold px-4 py-2.5 text-xs">💾 Save Notes to Memory</button>
                         <button onclick="generateRealtimeQuizFromStudio()" class="px-4 py-2.5 rounded-xl bg-[#181818] text-white text-xs font-extrabold hover:opacity-90">
-                            ⚡ Generate Real-Time SSC Quiz Now
+                            ⚡ AI Generate SSC PYQ Quiz
                         </button>
                     </div>
                 </div>
@@ -1009,8 +1038,19 @@
     <div id="customise-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
         <div class="bb-card w-full max-w-lg p-6 space-y-4">
             <div class="flex items-center justify-between">
-                <h3 class="font-display text-xl font-extrabold">ASC Personal Book — Backup & Memory</h3>
+                <h3 class="font-display text-xl font-extrabold">ASC Personal Book — AI Engine & Backup</h3>
                 <button onclick="closeCustomiseModal()" class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-[#FAF6EE] dark:bg-[#25221E]">✕</button>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#FAF6EE] dark:bg-[#25221E] border border-[#D4CEC2] space-y-2">
+                <div class="flex items-center justify-between">
+                    <label class="text-xs font-extrabold">Gemini AI API Key (For GitHub Pages / External Hosting)</label>
+                    <a href="https://aistudio.google.com/apikey" target="_blank" class="text-[11px] font-extrabold text-indigo-700 dark:text-indigo-400 underline">Get Free Key ↗</a>
+                </div>
+                <p class="text-[11px] text-[#6E6960]">Inside Canvas this works automatically with a blank key. On your external <code>github.io</code> site, paste your free Google AI Studio key once to enable Vision OCR, Parmar Note Generation, AI Quizzes, and the Personal Tutor.</p>
+                <div class="flex gap-2">
+                    <input type="password" id="gemini-api-key-input" placeholder="AIzaSy..." class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-[#1E1C19] border border-[#181818] text-xs font-mono">
+                    <button onclick="saveGeminiApiKey()" class="bb-btn-gold px-4 py-2 text-xs">Save Key</button>
+                </div>
             </div>
             <p class="text-xs text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
                 All your notes, OCR extractions, quiz logs, and mastery flags are saved automatically in <strong>IndexedDB + localStorage</strong>. Export a JSON backup anytime to move between PC and mobile.
@@ -1021,6 +1061,39 @@
                     ⬆️ Restore JSON Backup
                     <input type="file" accept=".json" onchange="importFullBackup(event)" class="hidden">
                 </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- Personal AI SSC Tutor Modal -->
+    <div id="ai-tutor-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bb-card w-full max-w-2xl p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-[#EFE9DC] dark:border-[#2E2A25] pb-3">
+                <div class="flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-xl bg-[#181818] text-[#E5A93B] flex items-center justify-center font-extrabold">✨</span>
+                    <div>
+                        <h3 class="font-display text-lg font-extrabold">Personal AI SSC Mentor (Parmar & Blackbook Style)</h3>
+                        <p class="text-[11px] text-[#6E6960]">Ask any GS concept, Polity Article, Grammar rule, or request instant PYQs</p>
+                    </div>
+                </div>
+                <button onclick="closeAITutorModal()" class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-[#FAF6EE] dark:bg-[#25221E]">✕</button>
+            </div>
+
+            <div id="ai-tutor-chat-log" class="space-y-3 max-h-80 overflow-y-auto p-3 rounded-2xl bg-[#FAF6EE] dark:bg-[#25221E] border border-[#D4CEC2] text-xs leading-relaxed">
+                <div class="p-3 rounded-xl bg-white dark:bg-[#1E1C19] border border-[#D4CEC2]">
+                    <strong>✨ Mentor:</strong> Namaste Akash! Ask me to explain any GS topic with SSC PYQ tricks, compare confusing Polity Articles, break down English Grammar traps, or quiz you on your active chapter.
+                </div>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5">
+                <button onclick="quickAskAITutor('Explain my active GS chapter in crisp Parmar SSC bullet points with PYQ traps')" class="bb-pill px-3 py-1 text-[11px] font-extrabold bg-white dark:bg-[#1E1C19]">📚 Summarize Active Chapter</button>
+                <button onclick="quickAskAITutor('Give me 5 memory tricks for the hardest SSC facts in my active chapter')" class="bb-pill px-3 py-1 text-[11px] font-extrabold bg-white dark:bg-[#1E1C19]">🧠 Memory Tricks</button>
+                <button onclick="quickAskAITutor('Explain the difference between Writs in Article 32 with SSC CGL examples')" class="bb-pill px-3 py-1 text-[11px] font-extrabold bg-white dark:bg-[#1E1C19]">⚖️ Art 32 Writs</button>
+            </div>
+
+            <div class="flex gap-2">
+                <input type="text" id="ai-tutor-input" onkeydown="if(event.key==='Enter') sendAITutorMessage()" placeholder="Ask anything for SSC CGL / CHSL / CPO / MTS..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1E1C19] border-2 border-[#181818] text-xs font-bold">
+                <button id="ai-tutor-send-btn" onclick="sendAITutorMessage()" class="bb-btn-gold px-5 py-2.5 text-xs">Ask AI</button>
             </div>
         </div>
     </div>
@@ -1386,6 +1459,7 @@
 
         let state = {
             appSchemaVersion: CURRENT_SCHEMA_VERSION,
+            geminiApiKey: '',
             theme: 'light',
             lang: 'EN',
             lastView: 'home',
@@ -2250,12 +2324,22 @@
             if (file.type.startsWith('image/') || /\.(png|jpg|jpeg|webp)$/i.test(name)) {
                 if (statusEl) {
                     statusEl.classList.remove('hidden');
-                    statusEl.textContent = '⏳ Running OCR on image (extracting text)...';
+                    statusEl.textContent = '✨ Running Gemini Vision AI OCR on image...';
+                }
+                try {
+                    const aiText = await extractImageWithGeminiVision(file);
+                    if (aiText && aiText.length > 10) return aiText;
+                } catch (visionErr) {
+                    console.warn('Gemini Vision fallback to Tesseract:', visionErr);
+                }
+
+                if (statusEl) {
+                    statusEl.textContent = '⏳ Running local OCR fallback on image...';
                 }
                 const result = await Tesseract.recognize(file, 'eng', {
                     logger: m => {
                         if (m.status === 'recognizing text' && statusEl) {
-                            statusEl.textContent = `⏳ OCR Scanning Image: ${Math.round((m.progress || 0) * 100)}%`;
+                            statusEl.textContent = `⏳ Local OCR Scanning Image: ${Math.round((m.progress || 0) * 100)}%`;
                         }
                     }
                 });
@@ -2356,15 +2440,15 @@
                     subject,
                     topic,
                     exam: 'Real-Time Notes MCQ',
-                    q: `Complete the statement from ${topic}: "${maskedLine}"`,
+                    q: `Fill in the blank based on ${topic}: "${maskedLine}"`,
                     options: opts,
                     ans: opts.indexOf(cleanTarget),
-                    exp: `Exact note: ${line}`
+                    exp: `From your notes on ${topic}: ${line}`
                 };
             });
         }
 
-        function generateRealtimeQuizFromStudio() {
+        async function generateRealtimeQuizFromStudio() {
             const chId = document.getElementById('studio-chapter-select').value;
             const raw = document.getElementById('studio-notes-textarea').value.trim();
             const ch = state.chapters.find(c => c.id === chId) || state.chapters[0];
@@ -2377,6 +2461,17 @@
                 ch.notes.push(...lines);
                 ch.isUploaded = true;
                 saveAppState();
+            }
+            showToast('✨ AI is crafting authentic SSC PYQ-level questions from your notes...');
+            try {
+                const aiQs = await generateAIExamQuestions(raw, ch ? ch.subject : 'General Studies', ch ? ch.title : 'Uploaded Notes', 10);
+                if (aiQs && aiQs.length) {
+                    switchView('pyq');
+                    beginPYQSession(aiQs, 'practice');
+                    return;
+                }
+            } catch (e) {
+                console.warn('AI quiz fallback to local generator:', e);
             }
             const qs = buildRealtimeMCQsFromNotes(lines, ch ? ch.subject : 'Custom Notes', ch ? ch.title : 'Uploaded File');
             if (!qs.length) {
@@ -2910,7 +3005,245 @@
         }
 
         function openCustomiseModal() {
+            const keyInp = document.getElementById('gemini-api-key-input');
+            if (keyInp) keyInp.value = state.geminiApiKey || '';
             document.getElementById('customise-modal').classList.remove('hidden');
+        }
+
+        function closeCustomiseModal() {
+            document.getElementById('customise-modal').classList.add('hidden');
+        }
+
+        function saveGeminiApiKey() {
+            const val = (document.getElementById('gemini-api-key-input')?.value || '').trim();
+            state.geminiApiKey = val;
+            saveAppState();
+            showToast(val ? 'Gemini API Key saved to persistent memory!' : 'Cleared custom API key.');
+        }
+
+        // =====================================================================
+        // 11. GEMINI AI ENGINE (VISION OCR, PARMAR NOTES, PYQ QUIZ & TUTOR)
+        // =====================================================================
+        async function callGeminiAPI(payload, retries = 3) {
+            const apiKey = state.geminiApiKey || "";
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+            for (let attempt = 0; attempt < retries; attempt++) {
+                try {
+                    const res = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!res.ok) {
+                        const errBody = await res.text();
+                        throw new Error(`HTTP ${res.status}: ${errBody}`);
+                    }
+                    return await res.json();
+                } catch (err) {
+                    if (attempt === retries - 1) throw err;
+                    await new Promise(r => setTimeout(r, Math.pow(2, attempt) * 1000));
+                }
+            }
+        }
+
+        function fileToBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const res = String(reader.result || '');
+                    resolve(res.split(',')[1] || '');
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function extractImageWithGeminiVision(file) {
+            const base64Data = await fileToBase64(file);
+            const mimeType = file.type || 'image/png';
+            const payload = {
+                contents: [{
+                    role: 'user',
+                    parts: [
+                        { text: 'Extract ALL text, tables, formulas, dates, and handwritten or printed notes from this image accurately. Format the output as clean, crisp, structured SSC exam study bullet points without omitting any factual detail.' },
+                        { inlineData: { mimeType, data: base64Data } }
+                    ]
+                }]
+            };
+            const data = await callGeminiAPI(payload);
+            return (data?.candidates?.[0]?.content?.parts?.[0]?.text || '').trim();
+        }
+
+        async function polishNotesWithAI() {
+            const ta = document.getElementById('studio-notes-textarea');
+            const raw = (ta?.value || '').trim();
+            if (!raw) {
+                showToast('Paste or upload raw notes first!');
+                return;
+            }
+            const chId = document.getElementById('studio-chapter-select').value;
+            const ch = state.chapters.find(c => c.id === chId);
+            showToast('✨ AI is structuring your notes in Parmar SSC crisp style...');
+            try {
+                const payload = {
+                    contents: [{
+                        parts: [{ text: `Transform the following study material for "${ch ? ch.title : 'SSC Exam'}" into ultra-crisp, high-yield Parmar SSC style revision bullet points. Highlight key years, Articles, exceptions, mnemonics, and SSC PYQ traps:\n\n${raw}` }]
+                    }],
+                    systemInstruction: {
+                        parts: [{ text: 'You are an elite SSC CGL General Studies mentor like Parmar SSC. Output crisp, exam-focused bullet lines (one fact per line, no fluff).' }]
+                    }
+                };
+                const data = await callGeminiAPI(payload);
+                const polished = (data?.candidates?.[0]?.content?.parts?.[0]?.text || '').trim();
+                if (polished) {
+                    ta.value = polished;
+                    showToast('✅ Notes polished into crisp Parmar SSC bullets! Click Save Notes to Memory.');
+                }
+            } catch (e) {
+                showToast('⚠️ Add your free Gemini API key in Customise & Backup if running on GitHub Pages.');
+            }
+        }
+
+        async function generateAIChapterNotes() {
+            const ch = state.chapters.find(c => c.id === state.activeChapterId);
+            if (!ch) return;
+            showToast(`✨ Generating high-yield Parmar SSC notes for "${ch.title}"...`);
+            try {
+                const payload = {
+                    contents: [{
+                        parts: [{ text: `Generate 10 comprehensive, ultra-crisp, high-yield SSC CGL/CHSL/CPO/MTS revision points for the topic "${ch.title}" under "${ch.subject}". Include exact Articles, years, founders, exceptions, and frequently asked TCS PYQ facts. Output each bullet point on a new line.` }]
+                    }],
+                    systemInstruction: {
+                        parts: [{ text: 'You are Parmar SSC GS Faculty. Give dense, factual, zero-fluff exam points.' }]
+                    }
+                };
+                const data = await callGeminiAPI(payload);
+                const text = (data?.candidates?.[0]?.content?.parts?.[0]?.text || '').trim();
+                if (text) {
+                    const lines = text.split(/\n+/).map(l => l.replace(/^[-•*\d.)]+\s*/, '').trim()).filter(l => l.length > 10);
+                    ch.notes.push(...lines);
+                    ch.isUploaded = true;
+                    saveAppState();
+                    renderGSSyllabus();
+                    showToast(`✅ Added ${lines.length} AI Parmar-style points to "${ch.title}"!`);
+                }
+            } catch (e) {
+                showToast('⚠️ Could not reach Gemini AI—check your API key in Customise & Backup.');
+            }
+        }
+
+        async function generateAIExamQuestions(sourceText, subject, topic, count = 10) {
+            const payload = {
+                contents: [{
+                    parts: [{ text: `Based on the following study material and authentic SSC CGL/CHSL/CPO/MTS PYQ patterns for "${topic}" (${subject}), generate ${count} challenging TCS-pattern multiple-choice questions (including statement-based, match-the-following style, and conceptual PYQ traps).\n\nMaterial:\n${sourceText.slice(0, 8000)}` }]
+                }],
+                generationConfig: {
+                    responseMimeType: 'application/json',
+                    responseSchema: {
+                        type: 'ARRAY',
+                        items: {
+                            type: 'OBJECT',
+                            properties: {
+                                q: { type: 'STRING' },
+                                options: { type: 'ARRAY', items: { type: 'STRING' } },
+                                ans: { type: 'INTEGER' },
+                                exp: { type: 'STRING' },
+                                exam: { type: 'STRING' }
+                            },
+                            required: ['q', 'options', 'ans', 'exp']
+                        }
+                    }
+                }
+            };
+            const data = await callGeminiAPI(payload);
+            const jsonText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '[]';
+            const parsed = JSON.parse(jsonText);
+            return parsed.filter(item => Array.isArray(item.options) && item.options.length === 4).map((item, idx) => ({
+                id: `ai-q-${Date.now()}-${idx}`,
+                subject,
+                topic,
+                exam: item.exam || 'AI SSC PYQ Pattern',
+                q: item.q,
+                options: item.options,
+                ans: Math.min(3, Math.max(0, Number(item.ans) || 0)),
+                exp: item.exp
+            }));
+        }
+
+        async function quizActiveChapter() {
+            const ch = state.chapters.find(c => c.id === state.activeChapterId);
+            if (!ch) return;
+            if (!ch.notes.length) {
+                showToast('Click "AI Generate Parmar Notes" or upload notes first!');
+                return;
+            }
+            showToast(`✨ AI is generating real SSC PYQ-level MCQs for "${ch.title}"...`);
+            try {
+                const aiQs = await generateAIExamQuestions(ch.notes.join('\n'), ch.subject, ch.title, 10);
+                if (aiQs.length) {
+                    switchView('pyq');
+                    beginPYQSession(aiQs, 'practice');
+                    return;
+                }
+            } catch (e) {
+                console.warn('Fallback to local MCQ builder:', e);
+            }
+            const qs = buildRealtimeMCQsFromNotes(ch.notes, ch.subject, ch.title);
+            switchView('pyq');
+            beginPYQSession(qs, 'practice');
+        }
+
+        function openAITutorModal() {
+            document.getElementById('ai-tutor-modal').classList.remove('hidden');
+            document.getElementById('ai-tutor-input')?.focus();
+        }
+
+        function closeAITutorModal() {
+            document.getElementById('ai-tutor-modal').classList.add('hidden');
+        }
+
+        function quickAskAITutor(promptText) {
+            const inp = document.getElementById('ai-tutor-input');
+            if (inp) inp.value = promptText;
+            sendAITutorMessage();
+        }
+
+        async function sendAITutorMessage() {
+            const inp = document.getElementById('ai-tutor-input');
+            const log = document.getElementById('ai-tutor-chat-log');
+            const btn = document.getElementById('ai-tutor-send-btn');
+            const question = (inp?.value || '').trim();
+            if (!question || !log) return;
+
+            const activeCh = state.chapters.find(c => c.id === state.activeChapterId);
+            const activeW = state.words.find(w => w.id === state.activeWordId);
+            const contextInfo = `Active GS Chapter: ${activeCh ? activeCh.title + ' (' + activeCh.subject + ')' : 'None'}. Active Vocab: ${activeW ? activeW.word : 'None'}.`;
+
+            log.innerHTML += `<div class="p-3 rounded-xl bg-[#FEF7E0] dark:bg-[#2E2514] border border-[#E5A93B] ml-6"><strong>You:</strong> ${escapeHtml(question)}</div>`;
+            inp.value = '';
+            btn.disabled = true;
+            btn.textContent = 'Thinking...';
+            log.scrollTop = log.scrollHeight;
+
+            try {
+                const payload = {
+                    contents: [{
+                        parts: [{ text: `${contextInfo}\n\nStudent Question: ${question}` }]
+                    }],
+                    systemInstruction: {
+                        parts: [{ text: 'You are Akash\'s personal SSC CGL/CHSL/CPO/MTS AI Mentor (combining Parmar SSC GS precision and Blackbook English Vocabulary clarity). Give structured, high-yield answers with memory tricks, Hindi meanings where helpful, and real SSC PYQ traps.' }]
+                    }
+                };
+                const data = await callGeminiAPI(payload);
+                const reply = (data?.candidates?.[0]?.content?.parts?.[0]?.text || 'No response received.').trim();
+                log.innerHTML += `<div class="p-3 rounded-xl bg-white dark:bg-[#1E1C19] border border-[#D4CEC2] mr-4 whitespace-pre-line"><strong>✨ Mentor:</strong>\n${escapeHtml(reply)}</div>`;
+            } catch (err) {
+                log.innerHTML += `<div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-300 text-rose-800 dark:text-rose-200"><strong>⚠️ Connection Notice:</strong> If you are viewing this on your external GitHub Pages link, click <em>Customise & Backup</em> on the Home page and paste your free Google AI Studio Gemini API key.</div>`;
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Ask AI';
+                log.scrollTop = log.scrollHeight;
+            }
         }
 
         function closeCustomiseModal() {
