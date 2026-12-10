@@ -1,0 +1,3008 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASC Personal Book — Akash's SSC Command Center</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- PDF.js for client-side PDF text extraction -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <!-- Tesseract.js for client-side Image/PNG/JPG OCR text extraction -->
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <!-- Google Fonts: Fraunces (Serif Display) & Plus Jakarta Sans (Clean UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Fraunces"', 'Georgia', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF6EE;
+            color: #181818;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+        html.dark body {
+            background-color: #141311;
+            color: #F4EFE6;
+        }
+        .font-display {
+            font-family: 'Fraunces', Georgia, serif;
+        }
+        .bb-card {
+            background-color: #FFFFFF;
+            border: 2px solid #181818;
+            border-radius: 18px;
+            box-shadow: 0 3px 0 #181818;
+            transition: transform 0.14s ease, box-shadow 0.14s ease;
+        }
+        html.dark .bb-card {
+            background-color: #1E1C19;
+            border-color: #46413B;
+            box-shadow: 0 3px 0 #0A0908;
+        }
+        .bb-card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 0 #181818;
+        }
+        html.dark .bb-card-hover:hover {
+            box-shadow: 0 5px 0 #0A0908;
+        }
+        .bb-btn-gold {
+            background-color: #E5A93B;
+            color: #181818;
+            border: 2px solid #181818;
+            border-radius: 12px;
+            font-weight: 800;
+            box-shadow: 0 2px 0 #181818;
+            transition: all 0.12s ease;
+        }
+        .bb-btn-gold:hover {
+            background-color: #DC9B24;
+            transform: translateY(-1px);
+        }
+        .bb-btn-gold:active {
+            transform: translateY(1px);
+            box-shadow: none;
+        }
+        .bb-pill {
+            border: 1.5px solid #D4CEC2;
+            border-radius: 9999px;
+            transition: all 0.12s ease;
+        }
+        .bb-pill:hover {
+            border-color: #181818;
+        }
+        html.dark .bb-pill {
+            border-color: #3E3A35;
+        }
+        html.dark .bb-pill:hover {
+            border-color: #E5A93B;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#E5A93B]/30">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-[#FAF6EE]/95 dark:bg-[#141311]/95 backdrop-blur border-b-2 border-[#181818] dark:border-[#3A3630]">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+            <!-- Brand Identity -->
+            <div class="flex items-center gap-2.5 shrink-0 cursor-pointer" onclick="switchView('home')">
+                <div class="w-10 h-10 rounded-xl bg-[#E5A93B] border-2 border-[#181818] flex items-center justify-center shadow-[0_2px_0_#181818]">
+                    <span class="font-display font-extrabold text-lg text-[#181818] tracking-tight">ASC</span>
+                </div>
+                <div class="leading-none">
+                    <div class="font-display font-extrabold text-base sm:text-lg tracking-tight">ASC Personal Book</div>
+                    <div class="text-[10px] font-extrabold tracking-widest uppercase text-[#9E6B14] dark:text-[#E5A93B] mt-0.5">AKASH SSC HUB</div>
+                </div>
+            </div>
+
+            <!-- Main Navigation Pills -->
+            <nav class="hidden lg:flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                <button onclick="switchView('home')" id="nav-home" class="nav-tab px-3.5 py-2 rounded-full text-xs font-extrabold flex items-center gap-1.5 bg-[#1E1C1A] text-white">
+                    <span>🏠</span> Home
+                </button>
+                <button onclick="switchView('gs')" id="nav-gs" class="nav-tab px-3.5 py-2 rounded-full text-xs font-extrabold flex items-center gap-1.5 text-[#3A3732] dark:text-[#D4CFC5] hover:bg-[#EFE9DC] dark:hover:bg-[#24211E]">
+                    <span>GS Syllabus</span>
+                    <span class="px-1.5 py-0.5 rounded-md bg-[#E5A93B]/25 text-[#8A5A0A] dark:text-[#E5A93B] text-[10px] font-extrabold">117</span>
+                </button>
+                <button onclick="switchView('english')" id="nav-english" class="nav-tab px-3.5 py-2 rounded-full text-xs font-extrabold flex items-center gap-1.5 text-[#3A3732] dark:text-[#D4CFC5] hover:bg-[#EFE9DC] dark:hover:bg-[#24211E]">
+                    <span>Vocabulary & Grammar</span>
+                </button>
+                <button onclick="switchView('comp')" id="nav-comp" class="nav-tab px-3.5 py-2 rounded-full text-xs font-extrabold flex items-center gap-1.5 text-[#3A3732] dark:text-[#D4CFC5] hover:bg-[#EFE9DC] dark:hover:bg-[#24211E]">
+                    <span>Comprehension</span>
+                </button>
+                <button onclick="switchView('upload')" id="nav-upload" class="nav-tab px-3.5 py-2 rounded-full text-xs font-extrabold flex items-center gap-1.5 text-[#3A3732] dark:text-[#D4CFC5] hover:bg-[#EFE9DC] dark:hover:bg-[#24211E]">
+                    <span>Upload & Live Fetch</span>
+                </button>
+                <button onclick="switchView('pyq')" id="nav-pyq" class="nav-tab px-3.5 py-2 rounded-full text-xs font-extrabold flex items-center gap-1.5 text-[#3A3732] dark:text-[#D4CFC5] hover:bg-[#EFE9DC] dark:hover:bg-[#24211E]">
+                    <span>PYQ Tests</span>
+                </button>
+                <button onclick="switchView('vault')" id="nav-vault" class="nav-tab px-3.5 py-2 rounded-full text-xs font-extrabold flex items-center gap-1.5 text-[#3A3732] dark:text-[#D4CFC5] hover:bg-[#EFE9DC] dark:hover:bg-[#24211E]">
+                    <span>Saved & Mistakes</span>
+                    <span id="nav-mistakes-badge" class="px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[10px] font-extrabold">0</span>
+                </button>
+            </nav>
+
+            <!-- Right Utilities -->
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <button onclick="openGlobalSearch()" title="Search (Ctrl+K)" class="w-9 h-9 rounded-full bg-white dark:bg-[#1E1C19] border border-[#D4CEC2] dark:border-[#3E3A35] flex items-center justify-center text-sm hover:border-[#181818]">
+                    🔍
+                </button>
+
+                <div class="px-2.5 py-1.5 rounded-full bg-white dark:bg-[#1E1C19] border border-[#D4CEC2] dark:border-[#3E3A35] flex items-center gap-1 text-xs font-extrabold" title="Daily Study Streak">
+                    <span>🔥</span>
+                    <span id="header-streak">1</span>
+                </div>
+
+                <!-- EN / HI Toggle -->
+                <div class="flex items-center bg-white dark:bg-[#1E1C19] border border-[#181818] dark:border-[#46413B] rounded-full p-0.5 text-[11px] font-extrabold">
+                    <button id="lang-en-btn" onclick="setLanguage('EN')" class="px-2 py-0.5 rounded-full bg-[#181818] text-white">EN</button>
+                    <button id="lang-hi-btn" onclick="setLanguage('HI')" class="px-2 py-0.5 rounded-full text-[#57534E] dark:text-[#A8A29E]">HI</button>
+                </div>
+
+                <!-- Theme Toggle -->
+                <button onclick="toggleTheme()" title="Toggle Light/Dark Mode" class="w-9 h-9 rounded-full bg-white dark:bg-[#1E1C19] border border-[#D4CEC2] dark:border-[#3E3A35] flex items-center justify-center text-sm hover:border-[#181818]">
+                    <span id="theme-icon">🌙</span>
+                </button>
+
+                <!-- Profile Pill -->
+                <button onclick="openCustomiseModal()" class="hidden sm:flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-full bg-white dark:bg-[#1E1C19] border-2 border-[#181818] dark:border-[#46413B] text-xs font-extrabold">
+                    <span class="w-6 h-6 rounded-full bg-indigo-600 text-white flex items-center justify-center text-[11px] font-extrabold">A</span>
+                    <span>Akash</span>
+                    <span class="px-1.5 py-0.5 rounded-full bg-[#181818] text-[#E5A93B] text-[9px] tracking-wider uppercase">👑 PRO</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Quick Strip -->
+        <div class="lg:hidden flex items-center gap-1.5 px-3 py-2 overflow-x-auto no-scrollbar border-t border-[#E5DEC9] dark:border-[#2C2924] bg-[#F5EFE2] dark:bg-[#191714]">
+            <button onclick="switchView('home')" class="px-3 py-1 rounded-full text-xs font-bold bg-white dark:bg-[#24211D] border border-[#D4CEC2] shrink-0">🏠 Home</button>
+            <button onclick="switchView('gs')" class="px-3 py-1 rounded-full text-xs font-bold bg-white dark:bg-[#24211D] border border-[#D4CEC2] shrink-0">📚 GS (117)</button>
+            <button onclick="switchView('english')" class="px-3 py-1 rounded-full text-xs font-bold bg-white dark:bg-[#24211D] border border-[#D4CEC2] shrink-0">🔤 Vocab & Grammar</button>
+            <button onclick="switchView('comp')" class="px-3 py-1 rounded-full text-xs font-bold bg-white dark:bg-[#24211D] border border-[#D4CEC2] shrink-0">📖 Comprehension</button>
+            <button onclick="switchView('upload')" class="px-3 py-1 rounded-full text-xs font-bold bg-white dark:bg-[#24211D] border border-[#D4CEC2] shrink-0">📥 Upload / OCR</button>
+            <button onclick="switchView('pyq')" class="px-3 py-1 rounded-full text-xs font-bold bg-white dark:bg-[#24211D] border border-[#D4CEC2] shrink-0">⚡ PYQ Tests</button>
+            <button onclick="switchView('vault')" class="px-3 py-1 rounded-full text-xs font-bold bg-white dark:bg-[#24211D] border border-[#D4CEC2] shrink-0">🛡️ Vault</button>
+        </div>
+    </header>
+
+    <!-- Sub-header Breadcrumb & Memory Bar -->
+    <div class="bg-[#F5EFE2]/80 dark:bg-[#191714] border-b border-[#E5DEC9] dark:border-[#2C2924]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-1.5 text-[#6E6960] dark:text-[#A39E93] font-semibold">
+                <span class="cursor-pointer hover:underline" onclick="switchView('home')">ASC Personal Book</span>
+                <span>›</span>
+                <span id="breadcrumb-current" class="text-[#181818] dark:text-white font-extrabold">Personal Command Center</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <span id="memory-status-pill" class="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-[10px] font-extrabold border border-emerald-300 dark:border-emerald-800">
+                    💾 Dual Memory Active
+                </span>
+                <span id="top-mastery-summary" class="text-[11px] font-bold text-[#6E6960] dark:text-[#A39E93]">0/117 GS Chapters • 0 Vocab Mastered</span>
+                <button onclick="exportFullBackup()" class="text-[11px] font-extrabold underline hover:text-[#9E6B14]">Export JSON</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- ===================================================================== -->
+        <!-- VIEW 1: HOME DASHBOARD                                                -->
+        <!-- ===================================================================== -->
+        <section id="view-home" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight">Welcome to ASC Personal Book</h1>
+                    <p class="text-sm text-[#57534E] dark:text-[#A8A29E] mt-1">
+                        Pick up right where you stopped, or start today's work. Every item is ranked by how often SSC asked it, backed by persistent memory.
+                    </p>
+                </div>
+                <button onclick="openCustomiseModal()" class="bb-pill px-4 py-2 bg-white dark:bg-[#1E1C19] text-xs font-extrabold self-start sm:self-auto flex items-center gap-1.5">
+                    <span>⚙️</span> Customise & Backup
+                </button>
+            </div>
+
+            <!-- Row 1: Today's Work + Your Week -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <div class="bb-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="space-y-1.5">
+                        <h2 class="text-xl font-extrabold">Today’s work</h2>
+                        <p class="text-xs sm:text-sm text-[#57534E] dark:text-[#A8A29E] max-w-md">
+                            Revise Blackbook words, upload PDF/Image notes for GS chapters, or practice real SSC PYQs.
+                        </p>
+                    </div>
+                    <button onclick="resumeLastStudy()" class="bb-btn-gold px-7 py-3 text-sm shrink-0">
+                        Start
+                    </button>
+                </div>
+
+                <div class="bb-card p-6 flex flex-col justify-between gap-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#9E6B14] dark:text-[#E5A93B]">YOUR WEEK</span>
+                        <span id="week-streak-label" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-[#FEF7E0] dark:bg-[#2B2518] text-[#9E6B14] border border-[#E5A93B]">1 day streak</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-[#57534E] dark:text-[#A8A29E]">Study 5 days a week to keep your SSC preparation streak alive.</p>
+                    <div id="week-day-pills" class="flex items-center gap-2 pt-1"></div>
+                </div>
+            </div>
+
+            <!-- Row 2: My Study + Daily & Tests -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <div class="bb-card p-6 space-y-5">
+                    <h2 class="text-lg font-extrabold">My study</h2>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+                        <button onclick="switchView('vault')" class="group flex flex-col items-center gap-2 p-2 rounded-2xl hover:bg-[#FAF6EE] dark:hover:bg-[#25221E]">
+                            <div class="w-14 h-14 rounded-2xl bg-[#FEF7E0] border border-[#E5A93B] flex items-center justify-center text-2xl group-hover:scale-105 transition-transform">📋</div>
+                            <div>
+                                <div class="text-xs font-extrabold">My revision</div>
+                                <div id="home-revise-sub" class="text-[11px] text-[#6E6960] dark:text-[#A39E93]">0 to revise</div>
+                            </div>
+                        </button>
+
+                        <button onclick="startPYQQuiz('daily')" class="group flex flex-col items-center gap-2 p-2 rounded-2xl hover:bg-[#FAF6EE] dark:hover:bg-[#25221E]">
+                            <div class="w-14 h-14 rounded-2xl bg-[#FFE4E6] border border-rose-300 flex items-center justify-center text-2xl group-hover:scale-105 transition-transform">🎯</div>
+                            <div>
+                                <div class="text-xs font-extrabold">Daily Challenge</div>
+                                <div class="text-[11px] text-[#6E6960] dark:text-[#A39E93]">10 real PYQs</div>
+                            </div>
+                        </button>
+
+                        <button onclick="resumeLastStudy()" class="group flex flex-col items-center gap-2 p-2 rounded-2xl hover:bg-[#FAF6EE] dark:hover:bg-[#25221E]">
+                            <div class="w-14 h-14 rounded-2xl bg-[#DCFCE7] border border-emerald-300 flex items-center justify-center text-2xl group-hover:scale-105 transition-transform">▶️</div>
+                            <div>
+                                <div class="text-xs font-extrabold">Continue</div>
+                                <div id="home-continue-sub" class="text-[11px] text-[#6E6960] dark:text-[#A39E93] truncate max-w-[115px]">Polity · Art 12–35</div>
+                            </div>
+                        </button>
+
+                        <button onclick="switchView('pyq')" class="group flex flex-col items-center gap-2 p-2 rounded-2xl hover:bg-[#FAF6EE] dark:hover:bg-[#25221E]">
+                            <div class="w-14 h-14 rounded-2xl bg-[#DBEAFE] border border-blue-300 flex items-center justify-center text-2xl group-hover:scale-105 transition-transform">📊</div>
+                            <div>
+                                <div class="text-xs font-extrabold">Quiz history</div>
+                                <div id="home-accuracy-sub" class="text-[11px] text-[#6E6960] dark:text-[#A39E93]">0% accuracy</div>
+                            </div>
+                        </button>
+                    </div>
+
+                    <div class="pt-3 border-t border-dashed border-[#D4CEC2] dark:border-[#3E3A35] flex flex-wrap items-center gap-2">
+                        <button onclick="switchView('vault')" class="bb-pill px-3 py-1.5 text-xs font-extrabold bg-white dark:bg-[#25221E] flex items-center gap-1.5">
+                            Saved <span id="pill-saved-count" class="px-1.5 py-0.2 rounded-full bg-[#181818] text-white text-[10px]">0</span>
+                        </button>
+                        <button onclick="switchView('vault')" class="bb-pill px-3 py-1.5 text-xs font-extrabold bg-white dark:bg-[#25221E] flex items-center gap-1.5">
+                            Mistakes <span id="pill-weak-count" class="px-1.5 py-0.2 rounded-full bg-rose-600 text-white text-[10px]">0</span>
+                        </button>
+                        <button onclick="switchView('upload')" class="bb-pill px-3 py-1.5 text-xs font-extrabold bg-white dark:bg-[#25221E]">Upload PDF/Img</button>
+                        <button onclick="switchView('gs')" class="bb-pill px-3 py-1.5 text-xs font-extrabold bg-white dark:bg-[#25221E]">117 GS Chapters</button>
+                        <button onclick="openCustomiseModal()" class="bb-pill px-3 py-1.5 text-xs font-extrabold bg-white dark:bg-[#25221E]">Backup</button>
+                    </div>
+                </div>
+
+                <div class="bb-card p-6 space-y-5">
+                    <h2 class="text-lg font-extrabold">Daily & tests</h2>
+                    <div class="grid grid-cols-3 gap-3 text-center">
+                        <button onclick="switchView('upload')" class="group flex flex-col items-center gap-2 p-2 rounded-2xl hover:bg-[#FAF6EE] dark:hover:bg-[#25221E]">
+                            <div class="w-14 h-14 rounded-2xl bg-[#FFEDD5] border border-orange-300 flex items-center justify-center text-2xl group-hover:scale-105 transition-transform">📄</div>
+                            <span class="text-xs font-extrabold">PDF / OCR Notes</span>
+                        </button>
+
+                        <button onclick="switchView('comp')" class="group flex flex-col items-center gap-2 p-2 rounded-2xl hover:bg-[#FAF6EE] dark:hover:bg-[#25221E]">
+                            <div class="w-14 h-14 rounded-2xl bg-[#F3E8FF] border border-purple-300 flex items-center justify-center text-2xl group-hover:scale-105 transition-transform">📰</div>
+                            <span class="text-xs font-extrabold">RC & Cloze</span>
+                        </button>
+
+                        <button onclick="switchView('pyq')" class="group flex flex-col items-center gap-2 p-2 rounded-2xl hover:bg-[#FAF6EE] dark:hover:bg-[#25221E]">
+                            <div class="w-14 h-14 rounded-2xl bg-[#DBEAFE] border border-blue-300 flex items-center justify-center text-2xl group-hover:scale-105 transition-transform">🏅</div>
+                            <span class="text-xs font-extrabold">CBT Mocks</span>
+                        </button>
+
+                        <button onclick="switchView('gs')" class="group flex flex-col items-center gap-2 p-2 rounded-2xl hover:bg-[#FAF6EE] dark:hover:bg-[#25221E]">
+                            <div class="w-14 h-14 rounded-2xl bg-[#FEF9C3] border border-yellow-300 flex items-center justify-center text-2xl group-hover:scale-105 transition-transform">📚</div>
+                            <span class="text-xs font-extrabold">Parmar GS</span>
+                        </button>
+
+                        <button onclick="switchView('upload')" class="relative group flex flex-col items-center gap-2 p-2 rounded-2xl hover:bg-[#FAF6EE] dark:hover:bg-[#25221E]">
+                            <span class="absolute -top-1 right-2 px-1.5 py-0.2 rounded bg-emerald-600 text-white text-[9px] font-extrabold">LIVE</span>
+                            <div class="w-14 h-14 rounded-2xl bg-[#DCFCE7] border border-emerald-300 flex items-center justify-center text-2xl group-hover:scale-105 transition-transform">🌐</div>
+                            <span class="text-xs font-extrabold">Web Extractor</span>
+                        </button>
+
+                        <button onclick="switchView('english')" class="group flex flex-col items-center gap-2 p-2 rounded-2xl hover:bg-[#FAF6EE] dark:hover:bg-[#25221E]">
+                            <div class="w-14 h-14 rounded-2xl bg-[#FFE4E6] border border-rose-300 flex items-center justify-center text-2xl group-hover:scale-105 transition-transform">🔬</div>
+                            <span class="text-xs font-extrabold">Vocab X-Ray</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 3: Subject & Module Cards -->
+            <div class="pt-2 space-y-4">
+                <h2 class="font-display text-2xl font-extrabold">ASC Personal Book Modules</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div onclick="switchView('english')" class="bb-card bb-card-hover p-6 cursor-pointer flex flex-col justify-between gap-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-[#DCFCE7] border border-emerald-400 flex items-center justify-center text-2xl shrink-0">📗</div>
+                            <div>
+                                <h3 class="text-lg font-extrabold">Vocabulary</h3>
+                                <p class="text-xs text-[#57534E] dark:text-[#A8A29E] mt-0.5">OWS, Idioms, Syno-Anto, Spelling & Homonyms</p>
+                                <p id="home-vocab-stat" class="text-[11px] font-bold text-[#6E6960] mt-2">25-word chapters · Real PYQs & Tricks</p>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="w-full h-2 rounded-full bg-[#EFE9DC] dark:bg-[#2E2A25] overflow-hidden mb-2">
+                                <div id="home-vocab-bar" class="h-full bg-emerald-600 rounded-full" style="width: 10%"></div>
+                            </div>
+                            <span class="text-xs font-extrabold">Start →</span>
+                        </div>
+                    </div>
+
+                    <div onclick="switchView('gs')" class="bb-card bb-card-hover p-6 cursor-pointer flex flex-col justify-between gap-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-[#FFEDD5] border border-orange-400 flex items-center justify-center text-2xl shrink-0">🏛️</div>
+                            <div>
+                                <h3 class="text-lg font-extrabold">General Studies (117 Chapters)</h3>
+                                <p class="text-xs text-[#57534E] dark:text-[#A8A29E] mt-0.5">Geography, History, Polity, Econ, Science & Static</p>
+                                <p id="home-gs-stat" class="text-[11px] font-bold text-[#6E6960] mt-2">Parmar-style crisp notes + custom uploads</p>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="w-full h-2 rounded-full bg-[#EFE9DC] dark:bg-[#2E2A25] overflow-hidden mb-2">
+                                <div id="home-gs-bar" class="h-full bg-[#E5A93B] rounded-full" style="width: 5%"></div>
+                            </div>
+                            <span class="text-xs font-extrabold">Start →</span>
+                        </div>
+                    </div>
+
+                    <div onclick="openEnglishWordByTitle('Philanthropist')" class="bb-card bb-card-hover p-6 cursor-pointer flex flex-col justify-between">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#9E6B14] dark:text-[#E5A93B]">WORD OF THE DAY</span>
+                            <span class="px-2 py-0.5 rounded-full bg-[#FEF7E0] border border-[#E5A93B] text-[10px] font-extrabold text-[#9E6B14]">Asked 30x</span>
+                        </div>
+                        <div class="my-2">
+                            <div class="font-display text-3xl font-extrabold">Philanthropist</div>
+                            <p class="text-xs sm:text-sm text-[#57534E] dark:text-[#A8A29E] mt-1">A person who loves mankind and donates money and time (परोपकारी)</p>
+                        </div>
+                        <span class="text-xs font-extrabold text-[#9E6B14]">Open 3-Column Study Card →</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- VIEW 2: GS SYLLABUS (ALL 117 CHAPTERS + PARMAR NOTES + LIVE FETCH)    -->
+        <!-- ===================================================================== -->
+        <section id="view-gs" class="hidden space-y-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <h1 class="font-display text-3xl font-extrabold">Complete SSC General Studies Syllabus (117 Chapters)</h1>
+                    <p class="text-xs sm:text-sm text-[#57534E] dark:text-[#A8A29E] mt-1">
+                        Click any chapter to study Parmar-style crisp notes, upload PDF/Image/TXT notes, fetch live encyclopedia summaries, or launch a real-time quiz.
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <input type="text" id="gs-search-input" oninput="renderGSSyllabus()" placeholder="🔍 Filter 117 chapters..." class="px-3.5 py-2 rounded-xl bg-white dark:bg-[#1E1C19] border-2 border-[#181818] dark:border-[#46413B] text-xs font-semibold w-52">
+                    <select id="gs-status-filter" onchange="renderGSSyllabus()" class="px-3 py-2 rounded-xl bg-white dark:bg-[#1E1C19] border-2 border-[#181818] dark:border-[#46413B] text-xs font-bold">
+                        <option value="all">All 117 Chapters</option>
+                        <option value="has-notes">Has Notes / Uploaded</option>
+                        <option value="mastered">Mastered</option>
+                        <option value="revise">Needs Revision</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 6 Subject Tabs -->
+            <div id="gs-subject-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+            <!-- Split Layout: Left Chapter List & Right Active Chapter Reader -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div id="gs-chapter-list" class="lg:col-span-5 space-y-4 max-h-[75vh] overflow-y-auto pr-1"></div>
+
+                <div class="lg:col-span-7 bb-card p-6 space-y-5 sticky top-24">
+                    <div class="flex flex-wrap items-start justify-between gap-3 border-b border-[#EFE9DC] dark:border-[#2E2A25] pb-4">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span id="gs-reader-badge" class="px-2.5 py-0.5 rounded-full bg-[#FEF7E0] border border-[#E5A93B] text-[11px] font-extrabold text-[#9E6B14]">Polity</span>
+                                <span id="gs-reader-submod" class="text-xs font-bold text-[#6E6960] dark:text-[#A39E93]">Constitutional Framework</span>
+                            </div>
+                            <h2 id="gs-reader-title" class="font-display text-2xl sm:text-3xl font-extrabold mt-1">Select a Chapter</h2>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button id="gs-bookmark-btn" onclick="toggleCurrentChapterStatus('saved')" class="bb-pill px-3 py-1.5 text-xs font-extrabold bg-white dark:bg-[#25221E]">☆ Save</button>
+                            <button id="gs-revise-btn" onclick="toggleCurrentChapterStatus('revise')" class="bb-pill px-3 py-1.5 text-xs font-extrabold bg-white dark:bg-[#25221E]">🔁 Revise</button>
+                            <button id="gs-master-btn" onclick="toggleCurrentChapterStatus('mastered')" class="bb-pill px-3 py-1.5 text-xs font-extrabold bg-white dark:bg-[#25221E]">✅ Mastered</button>
+                        </div>
+                    </div>
+
+                    <div id="gs-reader-notes" class="space-y-2.5 text-xs sm:text-sm leading-relaxed"></div>
+
+                    <div class="pt-4 border-t border-[#EFE9DC] dark:border-[#2E2A25] flex flex-wrap items-center gap-2.5">
+                        <button onclick="openUploadForActiveChapter()" class="bb-btn-gold px-4 py-2 text-xs">
+                            📥 Upload PDF/Img/TXT Notes Here
+                        </button>
+                        <button onclick="fetchLiveGSForActiveChapter()" class="px-4 py-2 rounded-xl bg-white dark:bg-[#25221E] border-2 border-[#181818] dark:border-[#46413B] text-xs font-extrabold hover:bg-[#FAF6EE]">
+                            🌐 Fetch Live Facts Online
+                        </button>
+                        <button onclick="quizActiveChapter()" class="px-4 py-2 rounded-xl bg-[#181818] text-white text-xs font-extrabold hover:opacity-90">
+                            ⚡ Generate Exam Quiz from Notes
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- VIEW 3: VOCABULARY & GRAMMAR                                          -->
+        <!-- ===================================================================== -->
+        <section id="view-english" class="hidden space-y-6">
+            <!-- Mode 1: Vocabulary Section Overview -->
+            <div id="english-overview-pane" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-8 space-y-5">
+                    <div>
+                        <h1 class="font-display text-3xl font-extrabold">ASC Personal Book of English Vocabulary</h1>
+                        <p class="text-xs sm:text-sm text-[#57534E] dark:text-[#A8A29E] mt-1">Pick a section to study in 25-word chapters, or upload your Blackbook PDF/TXT/Image lists.</p>
+                    </div>
+
+                    <div class="bb-card p-4 bg-[#ECFDF5] dark:bg-[#17261E] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-xl bg-white dark:bg-[#1E1C19] border border-emerald-400 flex items-center justify-center text-xl">▶️</div>
+                            <div>
+                                <div class="text-sm font-extrabold">Continue: B1 · Top Idioms & OWS · Chapter 1.1</div>
+                                <div id="eng-continue-hint" class="text-xs text-[#57534E] dark:text-[#A8A29E]">Next word: Catch a Tartar</div>
+                            </div>
+                        </div>
+                        <button onclick="openEnglishCategoryList('All')" class="bb-btn-gold px-5 py-2 text-xs shrink-0">Continue</button>
+                    </div>
+
+                    <div id="english-category-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+
+                    <!-- 100 Golden Grammar Rules Preview Card -->
+                    <div class="bb-card p-6 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#9E6B14]">GRAMMAR MODULE</span>
+                                <h2 class="font-display text-xl font-extrabold">100 Golden Rules & SSC Error-Spotting PYQs</h2>
+                            </div>
+                            <button onclick="openGrammarPane()" class="bb-btn-gold px-4 py-2 text-xs">Open Grammar Rules & PYQs</button>
+                        </div>
+                        <p class="text-xs text-[#57534E] dark:text-[#A8A29E]">Subject-Verb Agreement, Conditionals, Fixed Prepositions, Active/Passive Voice & Direct/Indirect Narration.</p>
+                    </div>
+                </div>
+
+                <!-- Right Column: Most Asked Right Now -->
+                <div class="lg:col-span-4 space-y-5">
+                    <div class="bb-card p-5 space-y-4">
+                        <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#9E6B14]">MOST ASKED RIGHT NOW</div>
+                        <div id="most-asked-leaderboard" class="divide-y divide-[#EFE9DC] dark:divide-[#2E2A25]"></div>
+                    </div>
+
+                    <div class="bb-card p-5 space-y-3">
+                        <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#9E6B14]">QUICK BULK / LIVE ADD</div>
+                        <p class="text-xs text-[#57534E] dark:text-[#A8A29E]">Type any word to fetch meaning, example, and synonyms live into your deck.</p>
+                        <div class="flex gap-2">
+                            <input type="text" id="quick-live-word-input" placeholder="e.g., Ephemeral" class="flex-1 px-3 py-2 rounded-xl bg-[#FAF6EE] dark:bg-[#25221E] border border-[#181818] text-xs font-semibold">
+                            <button onclick="fetchLiveWordToDeck()" class="bb-btn-gold px-3.5 py-2 text-xs">Fetch</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mode 2: 25-Item Chapter List View -->
+            <div id="english-chapter-list-pane" class="hidden space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <button onclick="closeEnglishChapterListPane()" class="w-10 h-10 rounded-xl bg-white dark:bg-[#1E1C19] border-2 border-[#181818] flex items-center justify-center font-extrabold">←</button>
+                        <div>
+                            <h2 id="eng-ch-list-title" class="font-display text-2xl sm:text-3xl font-extrabold">One Word Substitution · Chapter 1.1</h2>
+                            <p id="eng-ch-list-sub" class="text-xs text-[#6E6960]">Chapter 1.1 · 25 items per chapter</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="quizCurrentEnglishBatch()" class="bb-btn-gold px-4 py-2 text-xs">⚡ Quiz this chapter (25 questions)</button>
+                        <button onclick="toggleHideEnglishMeanings()" id="eng-hide-meanings-btn" class="bb-pill px-3.5 py-2 bg-white dark:bg-[#1E1C19] text-xs font-extrabold">🙈 Hide meanings</button>
+                        <button onclick="nextEnglishBatch()" class="bb-pill px-3.5 py-2 bg-white dark:bg-[#1E1C19] text-xs font-extrabold">Next chapter ›</button>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="setEnglishListStatusFilter('all')" id="eng-filter-all" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-[#181818] text-white">All</button>
+                    <button onclick="setEnglishListStatusFilter('new')" id="eng-filter-new" class="bb-pill px-3.5 py-1.5 text-xs font-extrabold bg-white dark:bg-[#1E1C19]">New</button>
+                    <button onclick="setEnglishListStatusFilter('mastered')" id="eng-filter-mastered" class="bb-pill px-3.5 py-1.5 text-xs font-extrabold bg-white dark:bg-[#1E1C19]">Mastered</button>
+                    <button onclick="setEnglishListStatusFilter('weak')" id="eng-filter-weak" class="bb-pill px-3.5 py-1.5 text-xs font-extrabold bg-white dark:bg-[#1E1C19]">Weak</button>
+                </div>
+
+                <div id="eng-25-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+                <!-- Bottom Chapter Completion Quiz Prompt -->
+                <div class="bb-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#ECFDF5] dark:bg-[#17261E]">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-emerald-600 text-white flex items-center justify-center text-xl">💡</div>
+                        <div>
+                            <div class="text-sm font-extrabold">Test what you’ve learned</div>
+                            <div class="text-xs text-[#57534E] dark:text-[#A8A29E]">A quick revision quiz from the words in this chapter</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="quizCurrentEnglishBatch()" class="bb-btn-gold px-5 py-2 text-xs">Start quiz</button>
+                        <button onclick="nextEnglishBatch()" class="bb-pill px-4 py-2 bg-white dark:bg-[#1E1C19] text-xs font-extrabold">Next chapter ›</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mode 3: 3-Column Blackbook Detail Study View -->
+            <div id="english-study-pane" class="hidden space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5">
+                        <button onclick="closeEnglishStudyPane()" class="w-10 h-10 rounded-xl bg-white dark:bg-[#1E1C19] border-2 border-[#181818] flex items-center justify-center font-extrabold">←</button>
+                        <span id="study-breadcrumb-pill" class="px-3 py-1.5 rounded-full bg-white dark:bg-[#1E1C19] border border-[#D4CEC2] text-xs font-extrabold">Idioms · Chapter 1.1</span>
+                        <span id="study-counter-pill" class="px-4 py-1.5 rounded-full bg-[#FEF7E0] border border-[#181818] text-xs font-extrabold text-[#181818]">1 / 25</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button id="study-save-btn" onclick="toggleWordFlag('saved')" class="bb-pill px-3.5 py-1.5 bg-white dark:bg-[#1E1C19] text-xs font-extrabold">🔖 Save (S)</button>
+                        <button id="study-weak-btn" onclick="toggleWordFlag('weak')" class="bb-pill px-3.5 py-1.5 bg-white dark:bg-[#1E1C19] text-xs font-extrabold">⚠️ Weak (W)</button>
+                        <button id="study-master-btn" onclick="toggleWordFlag('mastered')" class="bb-pill px-3.5 py-1.5 bg-white dark:bg-[#1E1C19] text-xs font-extrabold">✅ Mastered (M)</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                    <!-- Left Column -->
+                    <div class="lg:col-span-5 space-y-3.5">
+                        <div class="bb-card p-6 space-y-3">
+                            <div class="flex items-start justify-between gap-2">
+                                <h2 id="study-word-title" class="font-display text-3xl sm:text-4xl font-extrabold leading-tight">Catch a Tartar</h2>
+                                <span id="study-asked-badge" class="px-3 py-1 rounded-xl bg-[#FEF7E0] border-2 border-[#181818] text-xs font-extrabold text-[#181818] shrink-0">Asked 7x</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button onclick="speakCurrentWord()" class="w-9 h-9 rounded-full border-2 border-[#181818] bg-[#FAF6EE] flex items-center justify-center text-sm">🔊</button>
+                                <span id="study-pos-badge" class="px-3 py-1 rounded-full border border-[#D4CEC2] text-xs font-bold text-[#57534E]">Idiom · Informal</span>
+                            </div>
+                            <p id="study-meaning-en" class="text-sm sm:text-base font-bold pt-1">To find oneself dealing with someone unexpectedly powerful or formidable</p>
+                            <p id="study-meaning-hi" class="text-xs sm:text-sm font-bold text-[#9E6B14] dark:text-[#E5A93B]">हिन्दी: किसी अत्यधिक शक्तिशाली या विकट व्यक्ति से पाला पड़ना</p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-[#DBEAFE] dark:bg-[#17253B] border-2 border-[#181818] space-y-1">
+                            <div class="text-[10px] font-extrabold uppercase tracking-wider text-blue-800 dark:text-blue-300">EXAMPLE</div>
+                            <p id="study-example" class="text-xs sm:text-sm font-semibold">The fraudsters thought the old shopkeeper would be easy to cheat, but they caught a Tartar.</p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-[#FEF3C7] dark:bg-[#2E2412] border-2 border-[#181818] space-y-1">
+                            <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-300">USAGE</div>
+                            <p id="study-usage" class="text-xs sm:text-sm font-semibold">Use it when someone underestimates an opponent and gets overpowered.</p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-[#DCFCE7] dark:bg-[#14291D] border-2 border-[#181818] space-y-1">
+                            <div class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">TRICK</div>
+                            <p id="study-trick" class="text-xs sm:text-sm font-semibold">Imagine trying to catch a fierce warrior and suddenly realizing he is stronger than you.</p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-[#F3E8FF] dark:bg-[#251833] border-2 border-[#181818] space-y-1">
+                            <div class="text-[10px] font-extrabold uppercase tracking-wider text-purple-800 dark:text-purple-300">ORIGIN / ROOT</div>
+                            <p id="study-origin" class="text-xs sm:text-sm font-semibold">Historical reference to fierce Tatar warriors.</p>
+                        </div>
+                    </div>
+
+                    <!-- Middle Column: Try The Real PYQ -->
+                    <div class="lg:col-span-4 space-y-4">
+                        <div class="bb-card p-5 space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#9E6B14]">TRY THE REAL PYQ</span>
+                                <span id="study-pyq-tag" class="px-2.5 py-0.5 rounded-full bg-[#FEF7E0] border border-[#E5A93B] text-[10px] font-extrabold text-[#9E6B14]">SSC CGL PYQ</span>
+                            </div>
+                            <p id="study-pyq-q" class="text-xs sm:text-sm font-extrabold leading-relaxed">Select the most appropriate meaning of the idiom: Catch a Tartar</p>
+                            <div id="study-pyq-options" class="space-y-2.5"></div>
+                            <div id="study-pyq-feedback" class="hidden p-3 rounded-xl text-xs font-bold"></div>
+                            <p class="text-[11px] text-[#6E6960]">Press 1 to 4 on keyboard to answer</p>
+                        </div>
+
+                        <div class="bb-card p-5 space-y-2.5 bg-[#ECFDF5] dark:bg-[#15241C]">
+                            <div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">SYNONYMS / ANTONYMS</div>
+                            <div id="study-syno-pills" class="flex flex-wrap gap-1.5"></div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Batch List -->
+                    <div class="lg:col-span-3 space-y-4">
+                        <div class="bb-card p-4 space-y-3">
+                            <div id="study-chapter-header" class="text-[11px] font-extrabold uppercase tracking-wider text-[#9E6B14]">CHAPTER 1.1 · 25 ITEMS</div>
+                            <div id="study-chapter-items" class="space-y-1.5 max-h-[430px] overflow-y-auto pr-1"></div>
+                        </div>
+                        <div class="text-[11px] text-[#6E6960] text-center font-semibold">
+                            ← → card · 1–4 answer · S save · W weak · M master
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sticky Prev / Next Bar -->
+                <div class="grid grid-cols-12 gap-3 pt-2">
+                    <button onclick="navigateStudyWord(-1)" class="col-span-4 sm:col-span-3 py-3 rounded-2xl bg-white dark:bg-[#1E1C19] border-2 border-[#181818] font-extrabold text-sm hover:bg-[#FAF6EE]">‹ Prev</button>
+                    <button onclick="navigateStudyWord(1)" class="col-span-8 sm:col-span-9 bb-btn-gold py-3 text-sm">Next ›</button>
+                </div>
+            </div>
+
+            <!-- Mode 4: Grammar Rules & Error Spotting Pane -->
+            <div id="english-grammar-pane" class="hidden space-y-5">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <button onclick="closeGrammarPane()" class="w-10 h-10 rounded-xl bg-white dark:bg-[#1E1C19] border-2 border-[#181818] flex items-center justify-center font-extrabold">←</button>
+                        <div>
+                            <h2 class="font-display text-2xl font-extrabold">100 Golden Grammar Rules & SSC PYQs</h2>
+                            <p class="text-xs text-[#6E6960]">Rule-by-rule breakdown with SSC error-spotting traps</p>
+                        </div>
+                    </div>
+                    <button onclick="startGrammarPYQDrill()" class="bb-btn-gold px-4 py-2 text-xs">⚡ Practice Grammar PYQs</button>
+                </div>
+                <div id="grammar-rules-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- VIEW 4: COMPREHENSION STUDIO (RC & CLOZE TEST)                        -->
+        <!-- ===================================================================== -->
+        <section id="view-comp" class="hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div>
+                    <h1 class="font-display text-3xl font-extrabold">Comprehension Studio (RC & Cloze Test)</h1>
+                    <p class="text-xs sm:text-sm text-[#57534E] dark:text-[#A8A29E] mt-1">
+                        Read the passage on the left and solve SSC PYQ questions on the right. Answering highlights the exact supporting sentence in the passage.
+                    </p>
+                </div>
+                <div id="comp-passage-tabs" class="flex items-center gap-2"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-6 bb-card p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span id="comp-tag" class="px-2.5 py-0.5 rounded-full bg-[#FEF7E0] border border-[#E5A93B] text-[11px] font-extrabold text-[#9E6B14]">SSC CGL Tier-II RC</span>
+                        <span class="text-xs font-bold text-[#6E6960]">Supporting lines highlight on answer</span>
+                    </div>
+                    <h2 id="comp-title" class="font-display text-xl font-extrabold">Passage Title</h2>
+                    <div id="comp-passage-body" class="space-y-3 text-sm leading-relaxed"></div>
+                </div>
+
+                <div class="lg:col-span-6 space-y-4" id="comp-questions-container"></div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- VIEW 5: UPLOAD NOTES (TXT / PDF / PNG / JPG) & REAL-TIME QUIZ STUDIO  -->
+        <!-- ===================================================================== -->
+        <section id="view-upload" class="hidden space-y-6">
+            <div>
+                <h1 class="font-display text-3xl font-extrabold">Upload Notes (TXT, PDF, Image/PNG) & Real-Time Quiz Studio</h1>
+                <p class="text-xs sm:text-sm text-[#57534E] dark:text-[#A8A29E] mt-1">
+                    Upload your GS or Blackbook notes in <strong>.txt, .md, .csv, .pdf, or .png/.jpg</strong> format. The extractor reads your file in-browser, saves it permanently to your memory, and builds an instant SSC exam-level quiz in real time.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Left: Multi-Format GS Notes Uploader + Real-Time Quiz Generator -->
+                <div class="bb-card p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#9E6B14]">STEP 1 · GS NOTES & OCR EXTRACTOR</span>
+                        <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">TXT · PDF · PNG · JPG</span>
+                    </div>
+                    <h2 class="font-display text-xl font-extrabold">Upload File or Paste Notes</h2>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="text-[11px] font-extrabold uppercase text-[#6E6960]">Subject</label>
+                            <select id="studio-subject-select" onchange="populateStudioChapterDropdown()" class="w-full mt-1 px-3 py-2 rounded-xl bg-[#FAF6EE] dark:bg-[#25221E] border border-[#181818] text-xs font-bold"></select>
+                        </div>
+                        <div>
+                            <label class="text-[11px] font-extrabold uppercase text-[#6E6960]">Chapter (117 Syllabus)</label>
+                            <select id="studio-chapter-select" class="w-full mt-1 px-3 py-2 rounded-xl bg-[#FAF6EE] dark:bg-[#25221E] border border-[#181818] text-xs font-bold"></select>
+                        </div>
+                    </div>
+
+                    <div class="p-3.5 rounded-xl bg-[#FAF6EE] dark:bg-[#25221E] border-2 border-dashed border-[#181818] dark:border-[#46413B] space-y-2">
+                        <label class="text-xs font-extrabold block">Choose .txt, .md, .pdf, .png, or .jpg file:</label>
+                        <input type="file" id="studio-file-input" accept=".txt,.md,.csv,.pdf,image/png,image/jpeg,image/webp" onchange="handleStudioFileUpload(event)" class="text-xs font-semibold w-full">
+                        <div id="studio-extract-status" class="hidden text-xs font-extrabold text-amber-700 dark:text-amber-300"></div>
+                    </div>
+
+                    <textarea id="studio-notes-textarea" rows="6" placeholder="Extracted text from your PDF/Image/TXT will appear here—or paste Parmar SSC notes directly..." class="w-full p-3.5 rounded-xl bg-[#FAF6EE] dark:bg-[#25221E] border border-[#181818] text-xs font-medium leading-relaxed"></textarea>
+
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="saveStudioChapterNotes()" class="bb-btn-gold px-4 py-2.5 text-xs">💾 Save Notes to Memory</button>
+                        <button onclick="generateRealtimeQuizFromStudio()" class="px-4 py-2.5 rounded-xl bg-[#181818] text-white text-xs font-extrabold hover:opacity-90">
+                            ⚡ Generate Real-Time SSC Quiz Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right: Bulk Blackbook Importer + Live Online Extractor -->
+                <div class="space-y-5">
+                    <div class="bb-card p-6 space-y-3.5">
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#9E6B14]">STEP 2 · BULK BLACKBOOK VOCAB IMPORTER</span>
+                        <h2 class="font-display text-xl font-extrabold">Import Blackbook Lines (TXT / PDF / Image / Paste)</h2>
+                        <p class="text-xs text-[#57534E] dark:text-[#A8A29E]">
+                            Format: <code class="bg-[#FAF6EE] dark:bg-[#25221E] px-1.5 py-0.5 rounded font-bold">Word | Meaning | Hindi | Category | RepeatCount</code>
+                        </p>
+                        <input type="file" accept=".txt,.csv,.md,.pdf,image/png,image/jpeg" onchange="handleVocabFileUpload(event)" class="text-xs font-semibold w-full">
+                        <textarea id="bulk-vocab-textarea" rows="4" placeholder="A Trojan Horse | A hidden danger or enemy | छिपा हुआ खतरा | Idioms | 12&#10;Panacea | A cure for all diseases | रामबाण इलाज | One Word Substitution | 28" class="w-full p-3 rounded-xl bg-[#FAF6EE] dark:bg-[#25221E] border border-[#181818] text-xs font-medium"></textarea>
+                        <button onclick="importBulkBlackbookVocab()" class="bb-btn-gold px-4 py-2 text-xs">Import into Blackbook Chapters</button>
+                    </div>
+
+                    <div class="bb-card p-6 space-y-3.5">
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#9E6B14]">STEP 3 · LIVE ONLINE EXTRACTOR</span>
+                        <h2 class="font-display text-xl font-extrabold">Bulk Dictionary & Live GS Fetch</h2>
+                        <div class="flex gap-2">
+                            <input type="text" id="bulk-live-words-input" placeholder="e.g., Stoic, Ubiquitous, Pragmatic" class="flex-1 px-3 py-2 rounded-xl bg-[#FAF6EE] dark:bg-[#25221E] border border-[#181818] text-xs font-semibold">
+                            <button onclick="bulkFetchLiveWords()" class="bb-btn-gold px-4 py-2 text-xs shrink-0">Fetch All</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Uploaded Memory Bank Tracker -->
+            <div class="bb-card p-6 space-y-3">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-display text-lg font-extrabold">Your Saved & Uploaded Memory Bank</h3>
+                    <span id="uploaded-bank-count" class="text-xs font-extrabold text-[#9E6B14]">0 custom uploads saved</span>
+                </div>
+                <div id="uploaded-bank-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- VIEW 6: REAL SSC PYQ & TCS CBT MOCK ARENA                             -->
+        <!-- ===================================================================== -->
+        <section id="view-pyq" class="hidden space-y-6">
+            <!-- Quiz Setup Card -->
+            <div id="pyq-setup-card" class="max-w-3xl mx-auto bb-card p-6 sm:p-8 space-y-6">
+                <div class="text-center space-y-2">
+                    <span class="px-3 py-1 rounded-full bg-[#FEF7E0] border border-[#E5A93B] text-[11px] font-extrabold text-[#9E6B14]">SSC CGL · CHSL · MTS · GD · CPO</span>
+                    <h1 class="font-display text-3xl font-extrabold">Real SSC PYQ & Notes Mock Arena</h1>
+                    <p class="text-xs sm:text-sm text-[#57534E] dark:text-[#A8A29E]">
+                        Select any individual GS topic, Blackbook 25-word chapter, or your uploaded notes. Wrong answers are automatically saved to your Mistakes Vault.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="text-[11px] font-extrabold uppercase text-[#6E6960]">1. SUBJECT / SOURCE</label>
+                        <select id="pyq-subject-select" onchange="onPYQSubjectChange()" class="w-full mt-1.5 px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#25221E] border-2 border-[#181818] text-xs font-extrabold">
+                            <option value="ALL">All Subjects Mixed (GS + English)</option>
+                            <option value="UPLOADED">My Uploaded Notes (Real-Time MCQs)</option>
+                            <option value="Geography">Geography (21 Chapters)</option>
+                            <option value="History">History (25 Chapters)</option>
+                            <option value="Indian Polity">Indian Polity (16 Chapters)</option>
+                            <option value="Economics">Economics (11 Chapters)</option>
+                            <option value="General Science & Environment">General Science & Environment (31 Chapters)</option>
+                            <option value="Static GK">Static GK (13 Chapters)</option>
+                            <option value="English Vocabulary">English Vocabulary (25-Word Chapters)</option>
+                            <option value="English Grammar">English Grammar (100 Golden Rules)</option>
+                            <option value="MISTAKES">My Mistakes Vault Only</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="text-[11px] font-extrabold uppercase text-[#6E6960]">2. SPECIFIC TOPIC / CHAPTER</label>
+                        <select id="pyq-topic-select" class="w-full mt-1.5 px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#25221E] border-2 border-[#181818] text-xs font-extrabold">
+                            <option value="ALL">All Topics in Selected Subject</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="text-[11px] font-extrabold uppercase text-[#6E6960]">3. TARGET SSC EXAM</label>
+                        <select id="pyq-exam-select" class="w-full mt-1.5 px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#25221E] border-2 border-[#181818] text-xs font-extrabold">
+                            <option value="ALL">All SSC Exams (CGL / CHSL / MTS / GD / CPO)</option>
+                            <option value="SSC CGL">SSC CGL (Tier-I & Tier-II)</option>
+                            <option value="SSC CHSL">SSC CHSL</option>
+                            <option value="SSC MTS">SSC MTS & Havaldar</option>
+                            <option value="SSC GD">SSC GD Constable</option>
+                            <option value="SSC CPO">SSC CPO</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="text-[11px] font-extrabold uppercase text-[#6E6960]">4. QUESTIONS & MODE</label>
+                        <div class="grid grid-cols-2 gap-2 mt-1.5">
+                            <select id="pyq-count-select" class="px-3 py-2.5 rounded-xl bg-white dark:bg-[#25221E] border-2 border-[#181818] text-xs font-extrabold">
+                                <option value="10">10 Questions</option>
+                                <option value="25" selected>25 Questions</option>
+                                <option value="50">50 Questions</option>
+                            </select>
+                            <select id="pyq-mode-select" class="px-3 py-2.5 rounded-xl bg-white dark:bg-[#25221E] border-2 border-[#181818] text-xs font-extrabold">
+                                <option value="cbt">TCS CBT Exam Mode</option>
+                                <option value="practice">Instant Practice Mode</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-[#FAF6EE] dark:bg-[#25221E] border border-[#D4CEC2] dark:border-[#3E3A35] text-xs font-bold">
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" id="pyq-neg-check" checked class="w-4 h-4 accent-[#181818]">
+                        <span>SSC Negative Marking (+2 / -0.50)</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" id="pyq-timer-check" checked class="w-4 h-4 accent-[#181818]">
+                        <span>CBT Countdown Timer (36s per Q)</span>
+                    </label>
+                </div>
+
+                <button onclick="startPYQQuiz('standard')" class="w-full bb-btn-gold py-3.5 text-sm sm:text-base">
+                    Start Selected Quiz
+                </button>
+
+                <!-- Persistent Quiz History Log -->
+                <div class="pt-4 border-t border-[#EFE9DC] dark:border-[#2E2A25] space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#9E6B14]">SAVED QUIZ HISTORY & MEMORY LOG</span>
+                        <span id="quiz-history-count" class="text-[11px] font-bold text-[#6E6960]">0 tests logged</span>
+                    </div>
+                    <div id="pyq-history-list" class="space-y-2 max-h-48 overflow-y-auto"></div>
+                </div>
+            </div>
+
+            <!-- Active TCS CBT Exam Arena -->
+            <div id="pyq-active-arena" class="hidden space-y-4">
+                <div class="bg-[#181818] text-white px-4 py-3 rounded-2xl flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="px-2.5 py-1 rounded-lg bg-[#E5A93B] text-[#181818] font-display font-extrabold text-xs">ASC CBT</span>
+                        <div>
+                            <div id="cbt-test-title" class="text-xs sm:text-sm font-extrabold">SSC PYQ Mock Test</div>
+                            <div class="text-[10px] text-gray-300">Candidate: Akash · +2.00 / -0.50</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-extrabold">
+                            Time Left: <span id="pyq-timer-badge" class="text-[#E5A93B]">15:00</span>
+                        </div>
+                        <button onclick="submitCBTExam()" class="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">
+                            Submit Test
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                    <div class="lg:col-span-8 bb-card p-6 space-y-5">
+                        <div class="flex items-center justify-between border-b border-[#EFE9DC] dark:border-[#2E2A25] pb-3">
+                            <span id="pyq-q-counter" class="text-xs font-extrabold uppercase tracking-wider text-[#9E6B14]">Question No. 1</span>
+                            <span id="pyq-q-badge" class="px-2.5 py-0.5 rounded-full bg-[#FEF7E0] border border-[#E5A93B] text-[10px] font-extrabold text-[#9E6B14]">SSC CGL PYQ</span>
+                        </div>
+
+                        <p id="pyq-q-text" class="text-base sm:text-lg font-extrabold leading-relaxed"></p>
+                        <div id="pyq-options-box" class="space-y-2.5"></div>
+                        <div id="pyq-explanation-box" class="hidden p-4 rounded-xl bg-[#FAF6EE] dark:bg-[#25221E] border border-[#D4CEC2] text-xs leading-relaxed"></div>
+
+                        <div class="pt-4 border-t border-[#EFE9DC] dark:border-[#2E2A25] flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <button onclick="markForReviewAndNext()" class="px-3.5 py-2 rounded-xl bg-purple-600 text-white text-xs font-extrabold">Mark for Review & Next</button>
+                                <button onclick="clearCurrentResponse()" class="bb-pill px-3.5 py-2 text-xs font-extrabold bg-white dark:bg-[#25221E]">Clear Response</button>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button onclick="stepCBTQuestion(-1)" class="bb-pill px-4 py-2 text-xs font-extrabold bg-white dark:bg-[#25221E]">‹ Back</button>
+                                <button onclick="stepCBTQuestion(1)" class="px-5 py-2 rounded-xl bg-emerald-700 text-white text-xs font-extrabold">Save & Next ›</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-4 bb-card p-5 space-y-4">
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-[#9E6B14]">QUESTION PALETTE</div>
+                        <div class="grid grid-cols-2 gap-2 text-[11px] font-bold">
+                            <div class="flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-emerald-600 inline-block"></span> Answered</div>
+                            <div class="flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-rose-600 inline-block"></span> Not Answered</div>
+                            <div class="flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-gray-200 dark:bg-gray-700 inline-block"></span> Not Visited</div>
+                            <div class="flex items-center gap-1.5"><span class="w-4 h-4 rounded bg-purple-600 inline-block"></span> Marked</div>
+                        </div>
+                        <div id="cbt-palette-grid" class="grid grid-cols-5 gap-2 pt-2"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Post-Quiz Analytics Screen -->
+            <div id="pyq-analytics-screen" class="hidden space-y-6">
+                <div class="bb-card p-6 sm:p-8 space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#EFE9DC] dark:border-[#2E2A25] pb-5">
+                        <div>
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#9E6B14]">POST-QUIZ ANALYTICS</span>
+                            <h2 id="res-headline" class="font-display text-3xl font-extrabold mt-1">Test Completed!</h2>
+                            <p id="res-subline" class="text-xs sm:text-sm text-[#57534E] dark:text-[#A8A29E] mt-1"></p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="px-5 py-3 rounded-2xl bg-[#FEF7E0] border-2 border-[#181818] text-center">
+                                <div id="res-score-big" class="font-display text-2xl font-extrabold text-[#181818]">0 / 50</div>
+                                <div class="text-[10px] font-extrabold uppercase text-[#9E6B14]">Net SSC Score</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+                        <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-300">
+                            <div id="res-right-cnt" class="text-xl font-extrabold text-emerald-700">0</div>
+                            <div class="text-[11px] font-bold">Right (+2)</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-300">
+                            <div id="res-wrong-cnt" class="text-xl font-extrabold text-rose-700">0</div>
+                            <div class="text-[11px] font-bold">Wrong (-0.50)</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-gray-50 dark:bg-gray-800/40 border border-gray-300">
+                            <div id="res-skip-cnt" class="text-xl font-extrabold">0</div>
+                            <div class="text-[11px] font-bold">Skipped</div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-blue-50 dark:bg-blue-950/30 border border-blue-300">
+                            <div id="res-avg-time" class="text-xl font-extrabold text-blue-700">0s</div>
+                            <div class="text-[11px] font-bold">Avg Time / Q</div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-[#9E6B14]">QUESTION BY QUESTION (TAP TO INSPECT SOLUTION)</div>
+                        <div id="res-q-grid" class="flex flex-wrap gap-2"></div>
+                        <div id="res-inspector-box" class="hidden mt-3 p-4 rounded-2xl bg-[#FAF6EE] dark:bg-[#25221E] border-2 border-[#181818] text-xs space-y-1.5"></div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <button onclick="retestSkippedOrWrong()" class="bb-btn-gold px-5 py-2.5 text-xs">🔁 Try Skipped & Wrong Again</button>
+                        <button onclick="resetPYQArena()" class="bb-pill px-5 py-2.5 bg-white dark:bg-[#1E1C19] text-xs font-extrabold">Back to Quiz Setup</button>
+                        <button onclick="switchView('vault')" class="bb-pill px-5 py-2.5 bg-white dark:bg-[#1E1C19] text-xs font-extrabold">Open Mistakes Vault →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- VIEW 7: SAVED & MISTAKES VAULT                                        -->
+        <!-- ===================================================================== -->
+        <section id="view-vault" class="hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <h1 class="font-display text-3xl font-extrabold">My Saved Items & Mistakes Vault</h1>
+                    <p class="text-xs sm:text-sm text-[#57534E] dark:text-[#A8A29E] mt-1">
+                        Every question you miss in a quiz and every GS chapter or Blackbook word you bookmark is stored here in your personal memory.
+                    </p>
+                </div>
+                <button onclick="startPYQQuiz('mistakes')" class="bb-btn-gold px-5 py-2.5 text-xs">
+                    ⚡ Re-Test All Mistakes Now
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bb-card p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h2 class="font-display text-xl font-extrabold text-rose-700 dark:text-rose-400">Wrong Answers Log</h2>
+                        <span id="vault-mistakes-count" class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-xs font-extrabold">0</span>
+                    </div>
+                    <div id="vault-mistakes-list" class="space-y-3 max-h-[60vh] overflow-y-auto pr-1"></div>
+                </div>
+
+                <div class="bb-card p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h2 class="font-display text-xl font-extrabold">Bookmarked Chapters & Words</h2>
+                        <span id="vault-saved-count" class="px-2.5 py-0.5 rounded-full bg-[#FEF7E0] border border-[#E5A93B] text-xs font-extrabold text-[#9E6B14]">0</span>
+                    </div>
+                    <div id="vault-saved-list" class="space-y-2.5 max-h-[60vh] overflow-y-auto pr-1"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Global Search Modal (Ctrl+K) -->
+    <div id="global-search-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-start justify-center pt-16 px-4">
+        <div class="bb-card w-full max-w-xl p-5 space-y-4">
+            <div class="flex items-center gap-2 border-b border-[#EFE9DC] dark:border-[#2E2A25] pb-3">
+                <span>🔍</span>
+                <input type="text" id="global-search-input" oninput="runGlobalSearch()" placeholder="Search 117 GS chapters, Blackbook words, or idioms..." class="flex-1 bg-transparent text-sm font-bold focus:outline-none">
+                <button onclick="closeGlobalSearch()" class="text-xs font-extrabold px-2 py-1 rounded-lg bg-[#FAF6EE] dark:bg-[#25221E]">ESC</button>
+            </div>
+            <div id="global-search-results" class="space-y-2 max-h-80 overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <!-- Customise & JSON Backup Modal -->
+    <div id="customise-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bb-card w-full max-w-lg p-6 space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="font-display text-xl font-extrabold">ASC Personal Book — Backup & Memory</h3>
+                <button onclick="closeCustomiseModal()" class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-[#FAF6EE] dark:bg-[#25221E]">✕</button>
+            </div>
+            <p class="text-xs text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
+                All your notes, OCR extractions, quiz logs, and mastery flags are saved automatically in <strong>IndexedDB + localStorage</strong>. Export a JSON backup anytime to move between PC and mobile.
+            </p>
+            <div class="flex flex-wrap gap-2.5 pt-2">
+                <button onclick="exportFullBackup()" class="bb-btn-gold px-4 py-2 text-xs">⬇️ Export Full JSON Backup</button>
+                <label class="bb-pill px-4 py-2 bg-white dark:bg-[#25221E] text-xs font-extrabold cursor-pointer">
+                    ⬆️ Restore JSON Backup
+                    <input type="file" accept=".json" onchange="importFullBackup(event)" class="hidden">
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast-box" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-2xl bg-[#181818] text-white border-2 border-[#E5A93B] text-xs font-extrabold shadow-xl"></div>
+
+    <script>
+        // =====================================================================
+        // 1. CONSTANTS, SCHEMA & COMPLETE 117 GS SYLLABUS
+        // =====================================================================
+        const STORAGE_KEY = 'blackbook_personal_akash_v1';
+        const CURRENT_SCHEMA_VERSION = 4;
+
+        if (window.pdfjsLib) {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        }
+
+        const GS_SYLLABUS_SCHEMA = [
+            {
+                subject: 'Geography',
+                icon: '🌍',
+                subModules: [
+                    {
+                        name: 'Physical & World Geography (9 Chapters)',
+                        chapters: [
+                            'Solar System & Universe', 'Latitudes, Longitudes & Time Zones', "Earth's Interior & Seismic Waves",
+                            'Plate Tectonics, Earthquakes & Volcanoes', 'Rocks & Rock Cycle', 'Geomorphology & Landforms',
+                            'Atmosphere Structure & Insolation', 'Planetary Winds, Cyclones & Ocean Currents', 'World Maps, Straits & Continents'
+                        ]
+                    },
+                    {
+                        name: 'Indian Geography (12 Chapters)',
+                        chapters: [
+                            "India's Location, Frontiers & Neighbours", 'The Himalayas & Northern Mountain Ranges',
+                            'Peninsular Plateaus & Coastal Plains', 'Northern Plains & Indian Islands',
+                            'Himalayan River Systems (Indus, Ganga, Brahmaputra)', 'Peninsular River Systems',
+                            'Major Dams, Reservoirs & Lakes of India', 'Indian Monsoon & Climatic Regions',
+                            'Natural Vegetation & Forests of India', 'Soils of India (ICAR Classification)',
+                            'Minerals & Energy Resources', 'National Parks, Biosphere Reserves & Transport'
+                        ]
+                    }
+                ]
+            },
+            {
+                subject: 'History',
+                icon: '📜',
+                subModules: [
+                    {
+                        name: 'Ancient History (11 Chapters)',
+                        chapters: [
+                            'Prehistoric Period & Stone Age', 'Indus Valley Civilization (Harappan)',
+                            'Vedic Age (Rigvedic & Later Vedic)', 'Jainism & Buddhism',
+                            'Mahajanapadas & Rise of Magadha', 'Mauryan Empire & Ashokan Edicts',
+                            'Post-Mauryan Kingdoms (Shunga, Kushana, Satavahana)', 'Gupta Empire (Golden Age)',
+                            'Post-Gupta Era & Harshavardhana', 'Sangam Age & South Indian Kingdoms',
+                            'Imperial Cholas & Tripartite Struggle'
+                        ]
+                    },
+                    {
+                        name: 'Medieval History (5 Chapters)',
+                        chapters: [
+                            'Delhi Sultanate (Slave to Lodi Dynasty)', 'Vijayanagara & Bahmani Kingdoms',
+                            'Mughal Empire (Babur to Aurangzeb)', 'Maratha Empire & Shivaji',
+                            'Bhakti & Sufi Movements'
+                        ]
+                    },
+                    {
+                        name: 'Modern History (9 Chapters)',
+                        chapters: [
+                            'Advent of Europeans & British Expansion', 'Socio-Religious Reform Movements',
+                            'The Revolt of 1857', 'Indian National Congress (INC) & Moderate/Extremist Phases',
+                            'Partition of Bengal & Swadeshi Movement', 'Gandhian Era & Non-Cooperation Movement',
+                            'Simon Commission, Civil Disobedience & Round Table Conferences',
+                            'Quit India Movement & INA', 'Governor-Generals & Viceroys of India'
+                        ]
+                    }
+                ]
+            },
+            {
+                subject: 'Indian Polity',
+                icon: '🏛️',
+                subModules: [
+                    {
+                        name: 'Constitutional Framework (9 Chapters)',
+                        chapters: [
+                            'Historical Background & Regulating Acts', 'Making & Salient Features of Constitution',
+                            'The Preamble of India', 'Union & Its Territory and Citizenship (Art 1–11)',
+                            'Fundamental Rights (Articles 12–35)', 'Directive Principles of State Policy (DPSP)',
+                            'Fundamental Duties (Article 51A)', 'Important Constitutional Amendments',
+                            'Schedules & Borrowed Sources of Constitution'
+                        ]
+                    },
+                    {
+                        name: 'Government & Bodies (7 Chapters)',
+                        chapters: [
+                            'President & Vice-President of India', 'Prime Minister & Union Council of Ministers',
+                            'Parliament (Lok Sabha, Rajya Sabha & Bills)', 'State Legislature, Governor & Chief Minister',
+                            'Judiciary (Supreme Court & High Courts)', 'Local Government (Panchayati Raj & Municipalities)',
+                            'Constitutional & Non-Constitutional Bodies (ECI, CAG, UPSC, NITI)'
+                        ]
+                    }
+                ]
+            },
+            {
+                subject: 'Economics',
+                icon: '₹',
+                subModules: [
+                    {
+                        name: 'Macro & Fiscal Policy (6 Chapters)',
+                        chapters: [
+                            'Basics of Economy & Sectors', 'Demand, Supply & Elasticity',
+                            'National Income Accounting (GDP, GNP, NNP)', 'Inflation, Deflation & Unemployment',
+                            'Union Budget, Fiscal Deficit & Taxation (GST)', 'RBI & Monetary Policy Tools'
+                        ]
+                    },
+                    {
+                        name: 'Banking & Planning (5 Chapters)',
+                        chapters: [
+                            'Money, Banking System & Financial Markets', 'Balance of Payments, Foreign Trade & Poverty',
+                            'Five-Year Plans of India (1951–2017)', 'Industrial Policy & Navratna/Maharatna PSUs',
+                            'Key Economic Indices, Committees & Reports'
+                        ]
+                    }
+                ]
+            },
+            {
+                subject: 'General Science & Environment',
+                icon: '🧪',
+                subModules: [
+                    {
+                        name: 'Physics (8 Chapters)',
+                        chapters: [
+                            'Units, Measurements & Motion', 'Force & Newton’s Laws of Motion',
+                            'Gravitation, Work, Power & Energy', 'Sound Waves & Acoustics',
+                            'Light: Reflection, Mirrors & Refraction', 'Human Eye & Optical Instruments',
+                            'Electricity, Ohm’s Law & Circuits', 'Magnetism & Electromagnetic Induction'
+                        ]
+                    },
+                    {
+                        name: 'Chemistry (7 Chapters)',
+                        chapters: [
+                            'Matter, States & Separation Techniques', 'Atomic Structure & Radioactivity',
+                            'Modern Periodic Table & Trends', 'Chemical Bonding & Reactions',
+                            'Metals, Non-Metals, Alloys & Ores', 'Acids, Bases, Salts & pH Scale',
+                            'Carbon Compounds, Polymers & Everyday Chemistry'
+                        ]
+                    },
+                    {
+                        name: 'Biology (11 Chapters)',
+                        chapters: [
+                            'Cell Structure & Organelles', 'Plant & Animal Tissues',
+                            'Diversity in Living Organisms (Plant & Animal Kingdoms)', 'Human Nervous System & Sense Organs',
+                            'Endocrine System & Hormones', 'Reproduction in Plants & Animals',
+                            'Human Digestive & Respiratory Systems', 'Circulatory & Excretory Systems',
+                            'Human Diseases (Bacterial, Viral, Protozoan, Deficiency)', 'Nutrients, Vitamins & Minerals',
+                            'Genetics, Heredity & Evolution'
+                        ]
+                    },
+                    {
+                        name: 'Environment (5 Chapters)',
+                        chapters: [
+                            'Environmental Basics & Biodiversity', 'Ecosystems, Food Chains & Food Webs',
+                            'Energy Transfer & 10% Law', 'Biogeochemical Cycles (Carbon, Nitrogen, Water)',
+                            'Environmental Conventions, Protocols & Acts'
+                        ]
+                    }
+                ]
+            },
+            {
+                subject: 'Static GK',
+                icon: '🥁',
+                subModules: [
+                    {
+                        name: 'Culture & Society (6 Chapters)',
+                        chapters: [
+                            '8 Classical Dances of India & Exponents', 'State-Wise Folk & Tribal Dances',
+                            'Census of India 2011 (Key Facts)', 'Musical Instruments & Maestros',
+                            'Indian Classical Music & Gharanas', 'Famous Fairs & Festivals of India'
+                        ]
+                    },
+                    {
+                        name: 'General Facts (7 Chapters)',
+                        chapters: [
+                            'Important National & International Days', 'Famous Books & Authors (Ancient to Modern)',
+                            'Sports Terms, Trophies & Olympic/Asian Records', 'International & National Organisations HQ',
+                            'Flagship Government Schemes', 'National & International Awards & Honours',
+                            'UNESCO World Heritage Sites & Ramsar Sites in India'
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        const PRELOADED_CHAPTER_NOTES = {
+            'Solar System & Universe': [
+                'Mercury & Venus have NO natural satellites; Venus is the hottest planet due to dense CO2 atmosphere (Earth’s Twin, rotates East to West).',
+                'Jupiter has the shortest rotation (~9.9 hrs); Saturn has the lowest density (< water) and prominent rings.',
+                'Asteroid belt lies between Mars and Jupiter; Kuiper belt lies beyond Neptune.'
+            ],
+            'Indus Valley Civilization (Harappan)': [
+                'Harappa (1921, Daya Ram Sahni, Ravi river): Granaries, sandstone male torso.',
+                'Mohenjo-daro (1922, R.D. Banerji, Indus): Great Bath, Bronze Dancing Girl, Pashupati Seal.',
+                'Lothal (Bhogava river, Gujarat): Artificial brick dockyard, rice husk, double burial.',
+                'Dholavira (Luni, Gujarat): 3-tier city planning, advanced water reservoir, UNESCO site.'
+            ],
+            'Fundamental Rights (Articles 12–35)': [
+                'Part III (Articles 12–35) — Magna Carta of India, borrowed from USA.',
+                'Art 14: Equality before law (UK) & Equal protection of laws (USA). Art 17: Abolition of Untouchability. Art 18: Abolition of Titles.',
+                'Art 19: 6 Freedoms (Speech, Assembly, Association, Movement, Residence, Profession).',
+                'Art 21: Protection of Life & Personal Liberty; Art 21A (86th CAA 2002): Free education 6–14 yrs.',
+                'Art 32: Right to Constitutional Remedies (Heart & Soul — Dr. B.R. Ambedkar) — 5 Writs: Habeas Corpus, Mandamus, Prohibition, Certiorari, Quo-Warranto.'
+            ],
+            'Five-Year Plans of India (1951–2017)': [
+                '1st FYP (1951–56): Harrod-Domar Model, priority to Agriculture & Irrigation (Bhakra Nangal, Hirakud).',
+                '2nd FYP (1956–61): P.C. Mahalanobis Model, Rapid Industrialization (Bhilai, Durgapur, Rourkela steel plants).',
+                '5th FYP (1974–78): Garibi Hatao slogan, Minimum Needs Programme, terminated 1 year early by Janata Govt.',
+                '12th FYP (2012–17): Faster, More Inclusive and Sustainable Growth (Final FYP before NITI Aayog).'
+            ],
+            'Acids, Bases, Salts & pH Scale': [
+                'Vinegar: Acetic acid; Lemon/Orange: Citric acid; Tamarind/Grapes: Tartaric acid; Curd: Lactic acid; Ant sting: Formic (Methanoic) acid.',
+                'Baking Soda: NaHCO3 (Sodium bicarbonate); Washing Soda: Na2CO3·10H2O; Bleaching Powder: CaOCl2; Plaster of Paris: CaSO4·½H2O.',
+                'Human blood pH: 7.35–7.45; Acid rain pH < 5.6; Tooth decay starts when mouth pH < 5.5.'
+            ],
+            '8 Classical Dances of India & Exponents': [
+                'Bharatanatyam (Tamil Nadu): Rukmini Devi Arundale, Yamini Krishnamurthy, Padma Subrahmanyam.',
+                'Kathak (Uttar Pradesh): Pandit Birju Maharaj, Sitara Devi, Lachhu Maharaj.',
+                'Kathakali & Mohiniyattam (Kerala); Kuchipudi (Andhra Pradesh — Siddhendra Yogi); Odissi (Odisha — Kelucharan Mohapatra); Manipuri (Manipur — Jhaveri Sisters); Sattriya (Assam — Srimanta Sankardev).'
+            ]
+        };
+
+        const DEFAULT_BLACKBOOK_WORDS = [
+            { id: 'bb-1', word: 'Catch a Tartar', category: 'Idioms', pos: 'Idiom · Informal', asked: 7, meaningEn: 'To find oneself dealing with someone unexpectedly powerful or formidable', meaningHi: 'किसी अत्यधिक शक्तिशाली या विकट व्यक्ति से पाला पड़ना', example: 'The fraudsters thought the old shopkeeper would be easy to cheat, but they caught a Tartar.', usage: 'Use it when someone underestimates an opponent and gets overpowered.', trick: 'Imagine trying to catch a fierce warrior and realizing he is stronger than you.', origin: 'Historical reference to fierce Tatar warriors.', synonyms: ['Meet one’s match', 'Bite off more than one can chew'], pyqExam: 'SSC CGL 2023', pyqQ: 'Select the most appropriate meaning of the idiom: Catch a Tartar', pyqOptions: ['To encounter a person who proves too strong for the assailant', 'To catch a rare fish', 'To celebrate victory early', 'To live in luxury'], pyqAns: 0, saved: false, weak: false, mastered: false },
+            { id: 'bb-2', word: 'Beat around the bush', category: 'Idioms', pos: 'Idiom', asked: 50, meaningEn: 'To avoid talking about what is important; to speak indirectly', meaningHi: 'घुमा-फिरा कर बात करना', example: 'Stop beating around the bush and tell me why you resigned.', usage: 'Used when someone delays getting to the main point.', trick: 'Hunters beat bushes around prey instead of striking the prey directly.', origin: 'Medieval bird-hunting practice.', synonyms: ['Prevaricate', 'Equivocate'], pyqExam: 'SSC CGL / CHSL (50x)', pyqQ: 'Select the most appropriate meaning of: Beat around the bush', pyqOptions: ['Avoid coming to the point', 'Search carefully in a forest', 'Work very hard', 'Speak aggressively'], pyqAns: 0, saved: true, weak: false, mastered: false },
+            { id: 'bb-3', word: 'Hit the nail on the head', category: 'Idioms', pos: 'Idiom', asked: 47, meaningEn: 'To describe exactly what is causing a situation or problem', meaningHi: 'सटीक बात कहना या सही निदान करना', example: 'Your analysis of the economic slowdown hit the nail on the head.', usage: 'Used to praise a completely accurate statement.', trick: 'Hitting a nail squarely on its flat head drives it straight in.', origin: 'Carpentry metaphor.', synonyms: ['Be spot on', 'Strike the right note'], pyqExam: 'SSC MTS / CGL (47x)', pyqQ: 'What does the idiom "Hit the nail on the head" mean?', pyqOptions: ['Say or do something exactly right', 'Hurt oneself while working', 'Make a foolish mistake', 'Start a quarrel'], pyqAns: 0, saved: false, weak: false, mastered: false },
+            { id: 'bb-4', word: 'A blessing in disguise', category: 'Idioms', pos: 'Idiom', asked: 38, meaningEn: 'An apparent misfortune that eventually has good results', meaningHi: 'दुख के भेष में सुख / छिपा हुआ वरदान', example: 'Missing that flight proved to be a blessing in disguise.', usage: 'Used when a setback turns into a hidden advantage.', trick: 'A good gift wearing a disguise of bad luck.', origin: '18th-century English hymn.', synonyms: ['Silver lining', 'Hidden fortune'], pyqExam: 'SSC CHSL (38x)', pyqQ: 'Meaning of "A blessing in disguise":', pyqOptions: ['A good thing that seemed bad at first', 'A priest in plain clothes', 'An unexpected tragedy', 'A secret enemy'], pyqAns: 0, saved: false, weak: false, mastered: false },
+            { id: 'bb-5', word: 'Burn the midnight oil', category: 'Idioms', pos: 'Idiom', asked: 34, meaningEn: 'To read, study, or work late into the night', meaningHi: 'देर रात तक जागकर कठिन परिश्रम/पढ़ाई करना', example: 'SSC aspirants burn the midnight oil before Tier-II.', usage: 'Describes late-night dedicated effort.', trick: 'Before electricity, students burned oil lamps past midnight.', origin: '17th-century scholarship.', synonyms: ['Work late', 'Toil'], pyqExam: 'SSC CGL (34x)', pyqQ: 'Select the meaning of "Burn the midnight oil":', pyqOptions: ['Work or study late into the night', 'Waste fuel carelessly', 'Sleep early', 'Start a fire'], pyqAns: 0, saved: false, weak: false, mastered: false },
+            { id: 'bb-6', word: 'Philanthropist', category: 'One Word Substitution', pos: 'Noun', asked: 30, meaningEn: 'A person who loves mankind and promotes human welfare through donations', meaningHi: 'परोपकारी / मानव प्रेमी', example: 'Ratan Tata was widely admired as a generous philanthropist.', usage: 'Formal noun for charitable benefactors.', trick: 'Phil (love) + Anthrop (mankind) = Lover of mankind.', origin: 'Greek philanthropos.', synonyms: ['Altruist', 'Benefactor', 'Humanitarian'], pyqExam: 'SSC CGL / CPO (30x)', pyqQ: 'One who loves mankind and works for their welfare:', pyqOptions: ['Philanthropist', 'Misanthrope', 'Mercenary', 'Ascetic'], pyqAns: 0, saved: true, weak: false, mastered: false },
+            { id: 'bb-7', word: 'Epitaph', category: 'One Word Substitution', pos: 'Noun', asked: 30, meaningEn: 'Words inscribed on a tomb or gravestone in memory of the dead', meaningHi: 'समाधि-लेख', example: 'The poet composed his own moving epitaph.', usage: 'Used specifically for tomb inscriptions.', trick: 'Epi (upon) + Taphos (tomb) = Written upon a tomb.', origin: 'Greek epitaphios.', synonyms: ['Inscription', 'Elegy'], pyqExam: 'SSC CGL / CHSL (30x)', pyqQ: 'Words written on a tomb in memory of the person buried there:', pyqOptions: ['Epitaph', 'Epilogue', 'Epigram', 'Epitome'], pyqAns: 0, saved: false, weak: false, mastered: false },
+            { id: 'bb-8', word: 'Panacea', category: 'One Word Substitution', pos: 'Noun', asked: 29, meaningEn: 'A solution or remedy for all difficulties or diseases', meaningHi: 'रामबाण इलाज / सर्व-रोग-हर औषधि', example: 'There is no single panacea for unemployment.', usage: 'Often followed by "for".', trick: 'Pan (all) + Akos (cure) = Cure for all.', origin: 'Greek goddess Panakeia.', synonyms: ['Cure-all', 'Elixir', 'Universal remedy'], pyqExam: 'SSC CGL (29x)', pyqQ: 'A remedy for all diseases:', pyqOptions: ['Panacea', 'Placebo', 'Antidote', 'Narcotic'], pyqAns: 0, saved: false, weak: false, mastered: false },
+            { id: 'bb-9', word: 'Stoic', category: 'One Word Substitution', pos: 'Noun / Adj', asked: 26, meaningEn: 'A person who endures pain or hardship without showing feelings or complaining', meaningHi: 'सुख-दुख में समान रहने वाला / उदासीन', example: 'She remained stoic despite severe setbacks.', usage: 'Describes calm endurance.', trick: 'Ancient Stoic philosophers taught self-control over emotion.', origin: 'Stoa Poikile (Painted Porch in Athens).', synonyms: ['Impassive', 'Uncomplaining', 'Fortitudinous'], pyqExam: 'SSC CPO (26x)', pyqQ: 'One who is indifferent to pleasure or pain:', pyqOptions: ['Stoic', 'Epicurean', 'Cynic', 'Hedonist'], pyqAns: 0, saved: false, weak: false, mastered: false },
+            { id: 'bb-10', word: 'Obsolete', category: 'One Word Substitution', pos: 'Adjective', asked: 25, meaningEn: 'No longer produced or used; out of date', meaningHi: 'अप्रचलित / पुराना', example: 'Floppy disks have become completely obsolete.', usage: 'Applied to outdated technology or words.', trick: 'Ob (away) + Solere (be accustomed) = Gone out of custom.', origin: 'Latin obsoletus.', synonyms: ['Archaic', 'Outdated', 'Antiquated'], pyqExam: 'SSC MTS (25x)', pyqQ: 'That which is no longer in use:', pyqOptions: ['Obsolete', 'Contemporary', 'Inevitable', 'Invincible'], pyqAns: 0, saved: false, weak: false, mastered: false },
+            { id: 'bb-11', word: 'Abandon', category: 'Syno-Anto', pos: 'Verb', asked: 35, meaningEn: 'To leave completely and finally; to give up', meaningHi: 'त्याग देना / छोड़ देना', example: 'The crew had to abandon the sinking vessel.', usage: 'Followed by a direct object.', trick: 'A + Ban + Don = Put under a ban and leave.', origin: 'Old French abandoner.', synonyms: ['Forsake', 'Desert', 'Relinquish'], pyqExam: 'SSC CGL (35x)', pyqQ: 'Select the most appropriate SYNONYM of: Abandon', pyqOptions: ['Forsake', 'Retain', 'Cherish', 'Pursue'], pyqAns: 0, saved: false, weak: false, mastered: false },
+            { id: 'bb-12', word: 'Candid', category: 'Syno-Anto', pos: 'Adjective', asked: 35, meaningEn: 'Truthful and straightforward; frank', meaningHi: 'स्पष्टवादी / निष्कपट', example: 'She gave a candid interview about her preparation.', usage: 'Positive tone for honesty.', trick: 'Roman candidates wore pure white (candidus) togas.', origin: 'Latin candidus (white, pure).', synonyms: ['Frank', 'Outspoken', 'Forthright'], pyqExam: 'SSC CHSL (35x)', pyqQ: 'Select the most appropriate SYNONYM of: Candid', pyqOptions: ['Frank', 'Devious', 'Secretive', 'Guarded'], pyqAns: 0, saved: false, weak: false, mastered: false },
+            { id: 'bb-13', word: 'Frugal', category: 'Syno-Anto', pos: 'Adjective', asked: 28, meaningEn: 'Sparing or economical with regard to money or food', meaningHi: 'मितव्ययी / किफायती', example: 'He led a frugal lifestyle to save for his startup.', usage: 'Positive alternative to "stingy".', trick: 'Frugal sounds like "fruitful use" of every rupee.', origin: 'Latin frugalis.', synonyms: ['Thrifty', 'Economical', 'Prudent'], pyqExam: 'SSC CGL (28x)', pyqQ: 'Select the ANTONYM of: Frugal', pyqOptions: ['Extravagant', 'Thrifty', 'Sparing', 'Miserly'], pyqAns: 0, saved: false, weak: false, mastered: false },
+            { id: 'bb-14', word: 'Compliment / Complement', category: 'Homonyms', pos: 'Pair', asked: 18, meaningEn: 'Compliment = polite praise; Complement = something that completes or enhances', meaningHi: 'Compliment = प्रशंसा; Complement = पूरक', example: 'Thank you for the compliment; that tie complements your suit.', usage: 'Notice "i" in praise (I like praise) vs "e" in complete.', trick: 'ComplEment = ComplEte.', origin: 'Latin complere.', synonyms: ['Praise / Supplement'], pyqExam: 'SSC CGL Tier-II', pyqQ: 'Fill in the blank: Good punctuation is a vital ______ to clear writing.', pyqOptions: ['complement', 'compliment', 'complaint', 'compliant'], pyqAns: 0, saved: false, weak: false, mastered: false },
+            { id: 'bb-15', word: 'Perseverance', category: 'Spelling', pos: 'Noun', asked: 22, meaningEn: 'Persistence in doing something despite difficulty or delay in achieving success', meaningHi: 'दृढ़ता / लगन', example: 'Success in SSC demands daily perseverance.', usage: 'Double E in PER-SE-VER-ANCE (no "a" after v).', trick: 'PER + SEVER + ANCE.', origin: 'Latin perseverantia.', synonyms: ['Tenacity', 'Persistence', 'Steadfastness'], pyqExam: 'SSC CPO / Steno', pyqQ: 'Select the correctly spelt word:', pyqOptions: ['Perseverance', 'Perseverence', 'Persaverance', 'Persevarance'], pyqAns: 0, saved: false, weak: false, mastered: false }
+        ];
+
+        const GOLDEN_GRAMMAR_RULES = [
+            { ruleNo: 'Rule 01', topic: 'Subject-Verb Agreement', title: 'Each, Every, Everyone, Someone + Singular Verb', desc: 'Indefinite pronouns like Each, Every, Everyone, Someone, Nobody always take a SINGULAR verb and singular pronoun (his/her).', trap: 'SSC Trap: "Each of the students have submitted..." ❌ → "has submitted" ✅' },
+            { ruleNo: 'Rule 02', topic: 'Conditionals', title: 'Third Conditional (Unfulfilled Past)', desc: 'Structure: If + Subject + had + V3, Subject + would have + V3.', trap: 'SSC Trap: "If he would have worked hard, he would have passed." ❌ → "If he had worked hard..." ✅' },
+            { ruleNo: 'Rule 03', topic: 'Inversion', title: 'Hardly / Scarcely ... when & No sooner ... than', desc: 'When a sentence starts with Hardly, Scarcely, or No sooner, use helping verb BEFORE subject (Inversion).', trap: 'SSC Trap: "No sooner did the bell rang when..." ❌ → "No sooner did the bell ring than..." ✅' },
+            { ruleNo: 'Rule 04', topic: 'Fixed Prepositions', title: 'Prefer, Senior, Junior, Superior, Prior + TO', desc: 'Latin comparatives ending in -ior and the verb "Prefer" take "to", NEVER "than" or "more".', trap: 'SSC Trap: "I prefer coffee than tea." ❌ → "I prefer coffee to tea." ✅' }
+        ];
+
+        const COMPREHENSION_PASSAGES = [
+            {
+                id: 'rc-1',
+                tag: 'SSC CGL Tier-II RC',
+                title: 'Digital Public Infrastructure & Financial Inclusion',
+                sentences: [
+                    'Over the past decade, India has pioneered a low-cost Digital Public Infrastructure (DPI) built on open-source interoperable protocols.',
+                    'By linking biometric identity with bank accounts and instant mobile payments, transaction costs dropped dramatically for rural households.',
+                    'Unlike proprietary walled gardens, open DPI enables private fintech startups to innovate on top of public rails without monopolistic lock-in.',
+                    'Consequently, small street vendors who once relied on informal moneylenders now build verifiable digital credit histories.'
+                ],
+                questions: [
+                    {
+                        q: 'Why did transaction costs fall sharply for rural households according to the passage?',
+                        options: ['Because private banks waived all loan interest', 'By linking biometric identity with bank accounts and instant mobile payments', 'Due to elimination of paper currency', 'Because foreign banks entered rural areas'],
+                        ans: 1,
+                        highlightIdx: 1,
+                        exp: 'Sentence 2 explicitly states that linking biometric identity with bank accounts and instant mobile payments dropped transaction costs.'
+                    },
+                    {
+                        q: 'How does open DPI benefit private fintech startups?',
+                        options: ['It gives them government subsidies', 'It allows them to innovate on public rails without monopolistic lock-in', 'It bans foreign competitors', 'It removes KYC requirements'],
+                        ans: 1,
+                        highlightIdx: 2,
+                        exp: 'Sentence 3 explains that open DPI allows private startups to innovate on public rails without monopolistic lock-in.'
+                    }
+                ]
+            },
+            {
+                id: 'rc-2',
+                tag: 'SSC CHSL Cloze & Inference',
+                title: 'Wetlands as Ecological Shock Absorbers',
+                sentences: [
+                    'Coastal and inland wetlands act as natural sponges that absorb excess monsoon runoff and mitigate urban flooding.',
+                    'Beyond flood control, mangrove forests sequester carbon up to four times faster than mature tropical rainforests.',
+                    'However, unchecked concretization of urban lakes has stripped several cities of their primary drainage buffers.',
+                    'Protecting Ramsar sites is therefore not merely an aesthetic conservation goal but an urgent economic necessity.'
+                ],
+                questions: [
+                    {
+                        q: 'What ecological advantage do mangrove forests hold over tropical rainforests?',
+                        options: ['They grow in deserts', 'They sequester carbon up to four times faster', 'They require zero rainfall', 'They produce timber faster'],
+                        ans: 1,
+                        highlightIdx: 1,
+                        exp: 'Sentence 2 highlights that mangroves sequester carbon up to four times faster than mature tropical rainforests.'
+                    }
+                ]
+            }
+        ];
+
+        const STATIC_PYQ_BANK = [
+            { id: 'pyq-1', subject: 'Indian Polity', topic: 'Fundamental Rights (Articles 12–35)', exam: 'SSC CGL', q: 'Which Article of the Indian Constitution abolishes Untouchability and forbids its practice in any form?', options: ['Article 15', 'Article 16', 'Article 17', 'Article 18'], ans: 2, exp: 'Article 17 abolishes Untouchability. Article 18 abolishes titles.' },
+            { id: 'pyq-2', subject: 'Indian Polity', topic: 'Fundamental Rights (Articles 12–35)', exam: 'SSC CHSL', q: 'Which writ is issued by a higher court to a lower court or tribunal to prevent it from exceeding its jurisdiction?', options: ['Habeas Corpus', 'Mandamus', 'Prohibition', 'Quo-Warranto'], ans: 2, exp: 'Prohibition ("to forbid") is issued by a higher court to a lower court to prevent excess of jurisdiction.' },
+            { id: 'pyq-3', subject: 'History', topic: 'Indus Valley Civilization (Harappan)', exam: 'SSC CGL', q: 'At which Indus Valley site was an artificial brick dockyard discovered?', options: ['Kalibangan', 'Lothal', 'Banawali', 'Rakhigarhi'], ans: 1, exp: 'Lothal (situated on the Bhogava river in Gujarat) featured a famous brick-built dockyard.' },
+            { id: 'pyq-4', subject: 'Geography', topic: 'Solar System & Universe', exam: 'SSC MTS', q: 'Which planet in our Solar System rotates from East to West and is the hottest planet?', options: ['Mercury', 'Mars', 'Venus', 'Uranus'], ans: 2, exp: 'Venus rotates clockwise (East to West) and has a dense CO2 greenhouse atmosphere making it hotter than Mercury.' },
+            { id: 'pyq-5', subject: 'Economics', topic: 'Five-Year Plans of India (1951–2017)', exam: 'SSC CGL', q: 'The Second Five-Year Plan (1956–61) of India was based on which economic model?', options: ['Harrod-Domar Model', 'P.C. Mahalanobis Model', 'Gadgil Formula', 'Rao-Manmohan Model'], ans: 1, exp: 'The 2nd FYP was drafted under P.C. Mahalanobis focusing on heavy industries.' },
+            { id: 'pyq-6', subject: 'General Science & Environment', topic: 'Acids, Bases, Salts & pH Scale', exam: 'SSC GD', q: 'Which acid is injected into the skin when an ant stings?', options: ['Acetic Acid', 'Tartaric Acid', 'Methanoic (Formic) Acid', 'Oxalic Acid'], ans: 2, exp: 'Ant sting injects Methanoic (Formic) acid (HCOOH), neutralized by mild base like baking soda.' },
+            { id: 'pyq-7', subject: 'Static GK', topic: '8 Classical Dances of India & Exponents', exam: 'SSC CPO', q: 'Sattriya classical dance was introduced in the 15th century AD by which saint-scholar in Assam?', options: ['Srimanta Sankardev', 'Siddhendra Yogi', 'Rukmini Devi', 'Birju Maharaj'], ans: 0, exp: 'Mahapurusha Srimanta Sankardev introduced Sattriya in Assam.' },
+            { id: 'pyq-8', subject: 'English Grammar', topic: 'English Grammar', exam: 'SSC CGL', q: 'Identify the segment with a grammatical error: "No sooner did the chief guest arrived / than the band / began to play."', options: ['No sooner did the chief guest arrived', 'than the band', 'began to play', 'No error'], ans: 0, exp: 'After "did", always use base verb V1 ("arrive", not "arrived").' },
+            { id: 'pyq-9', subject: 'English Grammar', topic: 'English Grammar', exam: 'SSC CHSL', q: 'Select the correct option: "My elder brother is senior ______ me by four years."', options: ['than', 'to', 'from', 'over'], ans: 1, exp: 'Latin comparatives (senior, junior, superior, inferior, prior) take preposition "to".' }
+        ];
+
+        // =====================================================================
+        // 2. DUAL PERSISTENT MEMORY ENGINE (INDEXEDDB + LOCALSTORAGE)
+        // =====================================================================
+        const IDB_NAME = 'asc_personal_book_memory_db';
+        const IDB_STORE = 'state_store';
+
+        function openMemoryDB() {
+            return new Promise((resolve, reject) => {
+                if (!('indexedDB' in window)) return reject(new Error('No IndexedDB'));
+                const req = indexedDB.open(IDB_NAME, 1);
+                req.onupgradeneeded = () => {
+                    const db = req.result;
+                    if (!db.objectStoreNames.contains(IDB_STORE)) {
+                        db.createObjectStore(IDB_STORE);
+                    }
+                };
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        async function writeMemoryDB(data) {
+            try {
+                const db = await openMemoryDB();
+                const tx = db.transaction(IDB_STORE, 'readwrite');
+                tx.objectStore(IDB_STORE).put(data, STORAGE_KEY);
+            } catch (e) {
+                console.warn('IndexedDB write skipped:', e);
+            }
+        }
+
+        async function readMemoryDB() {
+            try {
+                const db = await openMemoryDB();
+                return await new Promise((resolve) => {
+                    const tx = db.transaction(IDB_STORE, 'readonly');
+                    const req = tx.objectStore(IDB_STORE).get(STORAGE_KEY);
+                    req.onsuccess = () => resolve(req.result || null);
+                    req.onerror = () => resolve(null);
+                });
+            } catch (e) {
+                return null;
+            }
+        }
+
+        let state = {
+            appSchemaVersion: CURRENT_SCHEMA_VERSION,
+            theme: 'light',
+            lang: 'EN',
+            lastView: 'home',
+            lastStudyMode: 'gs',
+            streak: { count: 1, lastDate: new Date().toDateString(), activeDays: [new Date().getDay()] },
+            chapters: [],
+            activeSubject: 'Indian Polity',
+            activeChapterId: null,
+            words: [],
+            activeWordId: 'bb-1',
+            activeEnglishCat: 'All',
+            activeEnglishBatch: 0,
+            mistakes: [],
+            quizStats: { attempted: 0, correct: 0 },
+            quizHistory: []
+        };
+
+        function buildInitialChapters() {
+            const list = [];
+            let idx = 1;
+            GS_SYLLABUS_SCHEMA.forEach(sec => {
+                sec.subModules.forEach(sub => {
+                    sub.chapters.forEach(title => {
+                        list.push({
+                            id: `gs-${idx++}`,
+                            subject: sec.subject,
+                            subModule: sub.name,
+                            title,
+                            notes: [...(PRELOADED_CHAPTER_NOTES[title] || [])],
+                            isUploaded: false,
+                            saved: false,
+                            revise: false,
+                            mastered: false
+                        });
+                    });
+                });
+            });
+            return list;
+        }
+
+        function migrateSavedState(saved) {
+            const freshChapters = buildInitialChapters();
+            const existingMap = new Map((saved.chapters || []).map(c => [c.title, c]));
+            const mergedChapters = freshChapters.map(fc => {
+                const old = existingMap.get(fc.title);
+                if (!old) return fc;
+                return {
+                    ...fc,
+                    notes: (old.notes && old.notes.length) ? old.notes : fc.notes,
+                    isUploaded: !!old.isUploaded,
+                    saved: !!old.saved,
+                    revise: !!old.revise,
+                    mastered: !!old.mastered
+                };
+            });
+
+            const existingWords = new Map((saved.words || []).map(w => [w.word.toLowerCase(), w]));
+            DEFAULT_BLACKBOOK_WORDS.forEach(dw => {
+                if (!existingWords.has(dw.word.toLowerCase())) {
+                    existingWords.set(dw.word.toLowerCase(), { ...dw });
+                }
+            });
+
+            return {
+                ...saved,
+                appSchemaVersion: CURRENT_SCHEMA_VERSION,
+                chapters: mergedChapters,
+                words: Array.from(existingWords.values()),
+                mistakes: Array.isArray(saved.mistakes) ? saved.mistakes : [],
+                quizHistory: Array.isArray(saved.quizHistory) ? saved.quizHistory : []
+            };
+        }
+
+        async function initAppState() {
+            try {
+                let parsed = await readMemoryDB();
+                if (!parsed) {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (raw) parsed = JSON.parse(raw);
+                }
+
+                if (parsed) {
+                    const migrated = migrateSavedState(parsed);
+                    state = { ...state, ...migrated };
+                } else {
+                    state.chapters = buildInitialChapters();
+                    state.words = [...DEFAULT_BLACKBOOK_WORDS];
+                    state.appSchemaVersion = CURRENT_SCHEMA_VERSION;
+                }
+
+                if (!state.activeChapterId || !state.chapters.some(c => c.id === state.activeChapterId)) {
+                    const fr = state.chapters.find(c => c.title.includes('Fundamental Rights')) || state.chapters[0];
+                    state.activeChapterId = fr.id;
+                    state.activeSubject = fr.subject;
+                }
+
+                const todayStr = new Date().toDateString();
+                const dayIdx = new Date().getDay();
+                if (!state.streak.activeDays) state.streak.activeDays = [dayIdx];
+                if (!state.streak.activeDays.includes(dayIdx)) state.streak.activeDays.push(dayIdx);
+                if (state.streak.lastDate !== todayStr) {
+                    const yest = new Date(Date.now() - 86400000).toDateString();
+                    state.streak.count = (state.streak.lastDate === yest) ? state.streak.count + 1 : 1;
+                    state.streak.lastDate = todayStr;
+                }
+
+                applyTheme(state.theme);
+                applyLanguage(state.lang);
+                saveAppState();
+            } catch (err) {
+                console.error(err);
+                state.chapters = buildInitialChapters();
+                state.words = [...DEFAULT_BLACKBOOK_WORDS];
+            }
+        }
+
+        function saveAppState() {
+            writeMemoryDB(state);
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                console.warn('localStorage quota warning, IndexedDB still active');
+            }
+            refreshGlobalCounters();
+        }
+
+        function refreshGlobalCounters() {
+            const masteredGS = state.chapters.filter(c => c.mastered).length;
+            const masteredVocab = state.words.filter(w => w.mastered).length;
+            const savedCount = state.chapters.filter(c => c.saved).length + state.words.filter(w => w.saved).length;
+            const reviseCount = state.chapters.filter(c => c.revise).length + state.words.filter(w => w.weak).length;
+            const mistakesCount = state.mistakes.length;
+
+            const topSum = document.getElementById('top-mastery-summary');
+            if (topSum) topSum.textContent = `${masteredGS}/${state.chapters.length} GS Chapters • ${masteredVocab} Vocab Mastered`;
+
+            const streakEl = document.getElementById('header-streak');
+            if (streakEl) streakEl.textContent = state.streak.count;
+
+            const badgeEl = document.getElementById('nav-mistakes-badge');
+            if (badgeEl) badgeEl.textContent = mistakesCount;
+
+            const revEl = document.getElementById('home-revise-sub');
+            if (revEl) revEl.textContent = `${reviseCount} to revise`;
+
+            const savEl = document.getElementById('pill-saved-count');
+            if (savEl) savEl.textContent = savedCount;
+
+            const wkEl = document.getElementById('pill-weak-count');
+            if (wkEl) wkEl.textContent = mistakesCount;
+
+            const accEl = document.getElementById('home-accuracy-sub');
+            if (accEl) {
+                const acc = state.quizStats.attempted > 0 ? Math.round((state.quizStats.correct / state.quizStats.attempted) * 100) : 0;
+                accEl.textContent = `${acc}% accuracy`;
+            }
+
+            const vBar = document.getElementById('home-vocab-bar');
+            if (vBar) vBar.style.width = `${Math.min(100, Math.max(6, Math.round((masteredVocab / Math.max(1, state.words.length)) * 100)))}%`;
+            const gsBar = document.getElementById('home-gs-bar');
+            if (gsBar) gsBar.style.width = `${Math.min(100, Math.max(4, Math.round((masteredGS / Math.max(1, state.chapters.length)) * 100)))}%`;
+        }
+
+        // =====================================================================
+        // 3. NAVIGATION, THEME & LANGUAGE
+        // =====================================================================
+        let currentView = 'home';
+        function switchView(viewName) {
+            currentView = viewName;
+            state.lastView = viewName;
+            if (viewName === 'gs' || viewName === 'english') {
+                state.lastStudyMode = viewName;
+            }
+            saveAppState();
+
+            const views = ['home', 'gs', 'english', 'comp', 'upload', 'pyq', 'vault'];
+            const labels = {
+                home: 'Personal Command Center',
+                gs: 'GS Syllabus (117 Chapters)',
+                english: 'ASC Personal Book Vocabulary & Grammar',
+                comp: 'Comprehension Studio (RC & Cloze)',
+                upload: 'Upload Notes (TXT / PDF / Image) & Extractor',
+                pyq: 'Real SSC PYQ & TCS CBT Arena',
+                vault: 'Saved & Mistakes Vault'
+            };
+
+            views.forEach(v => {
+                const sec = document.getElementById(`view-${v}`);
+                const btn = document.getElementById(`nav-${v}`);
+                if (!sec) return;
+                if (v === viewName) {
+                    sec.classList.remove('hidden');
+                    if (btn) {
+                        btn.classList.add('bg-[#1E1C1A]', 'text-white');
+                        btn.classList.remove('text-[#3A3732]', 'dark:text-[#D4CFC5]', 'hover:bg-[#EFE9DC]', 'dark:hover:bg-[#24211E]');
+                    }
+                } else {
+                    sec.classList.add('hidden');
+                    if (btn) {
+                        btn.classList.remove('bg-[#1E1C1A]', 'text-white');
+                        btn.classList.add('text-[#3A3732]', 'dark:text-[#D4CFC5]', 'hover:bg-[#EFE9DC]', 'dark:hover:bg-[#24211E]');
+                    }
+                }
+            });
+
+            document.getElementById('breadcrumb-current').textContent = labels[viewName] || viewName;
+
+            if (viewName === 'home') renderHomeDashboard();
+            if (viewName === 'gs') renderGSSyllabus();
+            if (viewName === 'english') renderEnglishOverview();
+            if (viewName === 'comp') renderComprehensionStudio();
+            if (viewName === 'upload') populateStudioDropdowns();
+            if (viewName === 'pyq') {
+                onPYQSubjectChange();
+                renderPYQHistoryList();
+            }
+            if (viewName === 'vault') renderVault();
+            applyLanguage(state.lang);
+        }
+
+        function toggleTheme() {
+            state.theme = state.theme === 'dark' ? 'light' : 'dark';
+            applyTheme(state.theme);
+            saveAppState();
+        }
+
+        function applyTheme(t) {
+            const html = document.documentElement;
+            const icon = document.getElementById('theme-icon');
+            if (t === 'dark') {
+                html.classList.add('dark');
+                if (icon) icon.textContent = '☀️';
+            } else {
+                html.classList.remove('dark');
+                if (icon) icon.textContent = '🌙';
+            }
+        }
+
+        function setLanguage(lang) {
+            state.lang = lang;
+            applyLanguage(lang);
+            saveAppState();
+        }
+
+        function applyLanguage(lang) {
+            const enBtn = document.getElementById('lang-en-btn');
+            const hiBtn = document.getElementById('lang-hi-btn');
+            if (enBtn && hiBtn) {
+                if (lang === 'HI') {
+                    hiBtn.className = 'px-2 py-0.5 rounded-full bg-[#181818] text-white';
+                    enBtn.className = 'px-2 py-0.5 rounded-full text-[#57534E] dark:text-[#A8A29E]';
+                } else {
+                    enBtn.className = 'px-2 py-0.5 rounded-full bg-[#181818] text-white';
+                    hiBtn.className = 'px-2 py-0.5 rounded-full text-[#57534E] dark:text-[#A8A29E]';
+                }
+            }
+        }
+
+        function renderHomeDashboard() {
+            refreshGlobalCounters();
+            const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            const today = new Date().getDay();
+            const activeDays = state.streak.activeDays || [today];
+            const weekWrap = document.getElementById('week-day-pills');
+            if (weekWrap) {
+                weekWrap.innerHTML = days.map((d, idx) => {
+                    const isDone = activeDays.includes(idx);
+                    return `<div class="flex-1 py-2 rounded-xl text-center text-xs font-extrabold border ${isDone ? 'bg-[#E5A93B] border-[#181818] text-[#181818]' : 'bg-[#FAF6EE] dark:bg-[#25221E] border-[#D4CEC2] dark:border-[#3E3A35] text-[#6E6960]'}">${d}</div>`;
+                }).join('');
+            }
+            const wLabel = document.getElementById('week-streak-label');
+            if (wLabel) wLabel.textContent = `${state.streak.count} day streak`;
+
+            const activeCh = state.chapters.find(c => c.id === state.activeChapterId) || state.chapters[0];
+            const activeW = state.words.find(w => w.id === state.activeWordId) || state.words[0];
+            const contSub = document.getElementById('home-continue-sub');
+            if (contSub) {
+                if (state.lastStudyMode === 'english' && activeW) {
+                    contSub.textContent = `Vocab · ${activeW.word}`;
+                } else if (activeCh) {
+                    contSub.textContent = `${activeCh.subject} · ${activeCh.title}`;
+                }
+            }
+        }
+
+        function resumeLastStudy() {
+            if (state.lastStudyMode === 'english') {
+                const w = state.words.find(item => item.id === state.activeWordId) || state.words[0];
+                if (w) {
+                    openEnglishWordByTitle(w.word);
+                    return;
+                }
+            }
+            switchView('gs');
+        }
+
+        // =====================================================================
+        // 4. GS 117 CHAPTERS SYLLABUS & READER
+        // =====================================================================
+        function renderGSSyllabus() {
+            const tabsEl = document.getElementById('gs-subject-tabs');
+            if (tabsEl) {
+                tabsEl.innerHTML = GS_SYLLABUS_SCHEMA.map(sec => {
+                    const count = state.chapters.filter(c => c.subject === sec.subject).length;
+                    const active = state.activeSubject === sec.subject;
+                    return `<button onclick="selectGSSubject('${sec.subject}')" class="px-4 py-2 rounded-full text-xs font-extrabold shrink-0 border-2 transition-all ${active ? 'bg-[#181818] text-white border-[#181818]' : 'bg-white dark:bg-[#1E1C19] border-[#D4CEC2] dark:border-[#3E3A35] hover:border-[#181818]'}">
+                        ${sec.icon} ${sec.subject} (${count})
+                    </button>`;
+                }).join('');
+            }
+
+            const query = (document.getElementById('gs-search-input')?.value || '').trim().toLowerCase();
+            const statusFilter = document.getElementById('gs-status-filter')?.value || 'all';
+
+            let filtered = state.chapters.filter(c => query ? true : c.subject === state.activeSubject);
+            if (query) {
+                filtered = filtered.filter(c => c.title.toLowerCase().includes(query) || c.subject.toLowerCase().includes(query) || c.notes.some(n => n.toLowerCase().includes(query)));
+            }
+            if (statusFilter === 'has-notes') filtered = filtered.filter(c => c.notes.length > 0);
+            if (statusFilter === 'mastered') filtered = filtered.filter(c => c.mastered);
+            if (statusFilter === 'revise') filtered = filtered.filter(c => c.revise);
+
+            const listEl = document.getElementById('gs-chapter-list');
+            if (listEl) {
+                if (!filtered.length) {
+                    listEl.innerHTML = `<div class="bb-card p-5 text-xs text-center font-bold text-[#6E6960]">No chapters match your current filter.</div>`;
+                } else {
+                    const grouped = {};
+                    filtered.forEach(c => {
+                        if (!grouped[c.subModule]) grouped[c.subModule] = [];
+                        grouped[c.subModule].push(c);
+                    });
+
+                    listEl.innerHTML = Object.entries(grouped).map(([subName, items]) => `
+                        <div class="space-y-2">
+                            <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#9E6B14] px-1">${escapeHtml(subName)}</div>
+                            ${items.map(ch => {
+                                const isSelected = ch.id === state.activeChapterId;
+                                return `<div onclick="openGSChapter('${ch.id}')" class="p-3.5 rounded-2xl border-2 cursor-pointer transition-all ${isSelected ? 'bg-[#FEF7E0] dark:bg-[#2A2418] border-[#181818] shadow-[0_2px_0_#181818]' : 'bg-white dark:bg-[#1E1C19] border-[#D4CEC2] dark:border-[#3E3A35] hover:border-[#181818]'}">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-xs sm:text-sm font-extrabold">${escapeHtml(ch.title)}</span>
+                                        <div class="flex items-center gap-1 shrink-0">
+                                            ${ch.isUploaded ? '<span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[9px] font-extrabold">UPLOADED</span>' : ''}
+                                            ${ch.notes.length ? `<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[9px] font-extrabold">${ch.notes.length} pts</span>` : ''}
+                                            ${ch.mastered ? '<span>✅</span>' : ''}
+                                        </div>
+                                    </div>
+                                </div>`;
+                            }).join('')}
+                        </div>
+                    `).join('');
+                }
+            }
+
+            const activeCh = state.chapters.find(c => c.id === state.activeChapterId) || filtered[0] || state.chapters[0];
+            if (activeCh) {
+                document.getElementById('gs-reader-badge').textContent = activeCh.subject;
+                document.getElementById('gs-reader-submod').textContent = activeCh.subModule;
+                document.getElementById('gs-reader-title').textContent = activeCh.title;
+
+                const notesBox = document.getElementById('gs-reader-notes');
+                if (activeCh.notes.length) {
+                    notesBox.innerHTML = activeCh.notes.map((pt, i) => `
+                        <div class="p-3 rounded-xl bg-[#FAF6EE] dark:bg-[#25221E] border border-[#E5DEC9] dark:border-[#3A3630] flex items-start gap-2.5">
+                            <span class="w-5 h-5 rounded-full bg-[#E5A93B] text-[#181818] text-[10px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
+                            <span>${escapeHtml(pt)}</span>
+                        </div>
+                    `).join('');
+                } else {
+                    notesBox.innerHTML = `
+                        <div class="p-5 rounded-2xl bg-[#FAF6EE] dark:bg-[#25221E] border border-dashed border-[#D4CEC2] text-center space-y-2">
+                            <p class="font-bold text-[#57534E] dark:text-[#A8A29E]">No notes saved in this chapter yet.</p>
+                            <p class="text-xs text-[#6E6960]">Upload a TXT, PDF, or PNG/Image file for this chapter or fetch live facts online below.</p>
+                        </div>
+                    `;
+                }
+
+                document.getElementById('gs-bookmark-btn').textContent = activeCh.saved ? '★ Saved' : '☆ Save';
+                document.getElementById('gs-revise-btn').textContent = activeCh.revise ? '🔁 In Revision' : '🔁 Revise';
+                document.getElementById('gs-master-btn').textContent = activeCh.mastered ? '✅ Mastered' : '✅ Master';
+            }
+        }
+
+        function selectGSSubject(sub) {
+            state.activeSubject = sub;
+            const firstInSub = state.chapters.find(c => c.subject === sub);
+            if (firstInSub) state.activeChapterId = firstInSub.id;
+            saveAppState();
+            renderGSSyllabus();
+        }
+
+        function openGSChapter(chId) {
+            state.activeChapterId = chId;
+            state.lastStudyMode = 'gs';
+            const ch = state.chapters.find(c => c.id === chId);
+            if (ch) state.activeSubject = ch.subject;
+            saveAppState();
+            renderGSSyllabus();
+        }
+
+        function toggleCurrentChapterStatus(field) {
+            const ch = state.chapters.find(c => c.id === state.activeChapterId);
+            if (!ch) return;
+            ch[field] = !ch[field];
+            saveAppState();
+            renderGSSyllabus();
+            showToast(`Updated ${ch.title}`);
+        }
+
+        function openUploadForActiveChapter() {
+            const ch = state.chapters.find(c => c.id === state.activeChapterId);
+            switchView('upload');
+            if (ch) {
+                document.getElementById('studio-subject-select').value = ch.subject;
+                populateStudioChapterDropdown();
+                document.getElementById('studio-chapter-select').value = ch.id;
+            }
+        }
+
+        async function fetchLiveGSForActiveChapter() {
+            const ch = state.chapters.find(c => c.id === state.activeChapterId);
+            if (!ch) return;
+            showToast(`Fetching live facts for "${ch.title}"...`);
+            try {
+                const cleanTopic = ch.title.replace(/\(.*?\)/g, '').split('&')[0].trim();
+                const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(cleanTopic)}`);
+                if (!res.ok) throw new Error('Not found');
+                const data = await res.json();
+                if (data.extract) {
+                    const sentences = data.extract.split('. ').filter(s => s.trim().length > 20).slice(0, 4).map(s => s.endsWith('.') ? s : s + '.');
+                    ch.notes.push(...sentences);
+                    saveAppState();
+                    renderGSSyllabus();
+                    showToast(`Added ${sentences.length} live facts!`);
+                }
+            } catch (e) {
+                showToast('Could not fetch Wikipedia summary—try uploading your PDF/TXT/Image notes!');
+            }
+        }
+
+        function quizActiveChapter() {
+            const ch = state.chapters.find(c => c.id === state.activeChapterId);
+            if (!ch) return;
+            const qs = buildRealtimeMCQsFromNotes(ch.notes, ch.subject, ch.title);
+            if (!qs.length) {
+                showToast('Add or upload notes to this chapter first to generate real-time MCQs!');
+                return;
+            }
+            switchView('pyq');
+            beginPYQSession(qs, 'practice');
+        }
+
+        // =====================================================================
+        // 5. ENGLISH VOCABULARY (25-WORD CHAPTERS & 3-COLUMN DETAIL) + GRAMMAR
+        // =====================================================================
+        let hideEnglishMeanings = false;
+        let englishListStatusFilter = 'all';
+
+        function renderEnglishOverview() {
+            document.getElementById('english-overview-pane').classList.remove('hidden');
+            document.getElementById('english-chapter-list-pane').classList.add('hidden');
+            document.getElementById('english-study-pane').classList.add('hidden');
+            document.getElementById('english-grammar-pane').classList.add('hidden');
+
+            const cats = [
+                { key: 'All', title: 'Complete Blackbook Deck', icon: '📚', desc: 'All high-frequency SSC vocabulary items' },
+                { key: 'One Word Substitution', title: 'One Word Substitution', icon: '📘', desc: 'Most repeated OWS with root tricks' },
+                { key: 'Idioms', title: 'Idioms & Phrases', icon: '💬', desc: 'Top SSC idioms with origin & usage' },
+                { key: 'Syno-Anto', title: 'Syno-Anto', icon: '🔁', desc: 'High-yield synonyms & antonyms' },
+                { key: 'Spelling', title: 'Spelling Traps', icon: '✍️', desc: 'Frequently misspelt SSC words' },
+                { key: 'Homonyms', title: 'Homonyms & Confusables', icon: '🎭', desc: 'Tricky word pairs asked in Tier-II' }
+            ];
+
+            const grid = document.getElementById('english-category-grid');
+            if (grid) {
+                grid.innerHTML = cats.map(c => {
+                    const items = c.key === 'All' ? state.words : state.words.filter(w => w.category === c.key);
+                    const done = items.filter(w => w.mastered).length;
+                    const pct = items.length ? Math.round((done / items.length) * 100) : 0;
+                    return `<div onclick="openEnglishCategoryList('${c.key}')" class="bb-card bb-card-hover p-5 cursor-pointer space-y-3">
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-11 h-11 rounded-2xl bg-[#FAF6EE] dark:bg-[#25221E] border border-[#181818] flex items-center justify-center text-xl shrink-0">${c.icon}</div>
+                            <div>
+                                <h3 class="text-base font-extrabold">${c.title}</h3>
+                                <p class="text-xs text-[#6E6960]">${items.length} items · ${c.desc}</p>
+                            </div>
+                        </div>
+                        <div class="space-y-1">
+                            <div class="w-full h-1.5 rounded-full bg-[#EFE9DC] dark:bg-[#2E2A25] overflow-hidden">
+                                <div class="h-full bg-emerald-600 rounded-full" style="width:${pct}%"></div>
+                            </div>
+                            <div class="text-[11px] font-bold text-[#6E6960]">You've mastered ${done} items · ${pct}%</div>
+                        </div>
+                    </div>`;
+                }).join('');
+            }
+
+            const topAsked = [...state.words].sort((a, b) => (b.asked || 1) - (a.asked || 1)).slice(0, 6);
+            const lb = document.getElementById('most-asked-leaderboard');
+            if (lb) {
+                lb.innerHTML = topAsked.map((w, i) => `
+                    <div onclick="openEnglishWordByTitle('${escapeHtml(w.word)}')" class="py-2.5 flex items-center gap-3 cursor-pointer hover:bg-[#FAF6EE] dark:hover:bg-[#25221E] px-2 rounded-xl">
+                        <span class="w-6 h-6 rounded-lg bg-[#FEF7E0] border border-[#E5A93B] text-xs font-extrabold text-[#9E6B14] flex items-center justify-center shrink-0">${i + 1}</span>
+                        <div class="min-w-0 flex-1">
+                            <div class="text-xs font-extrabold truncate">${escapeHtml(w.word)}</div>
+                            <div class="text-[10px] text-[#6E6960]">${escapeHtml(w.category)} · asked ${w.asked || 1}x</div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function openEnglishCategoryList(cat) {
+            state.activeEnglishCat = cat;
+            state.activeEnglishBatch = 0;
+            saveAppState();
+            renderEnglishChapterListPane();
+        }
+
+        function closeEnglishChapterListPane() {
+            renderEnglishOverview();
+        }
+
+        function setEnglishListStatusFilter(f) {
+            englishListStatusFilter = f;
+            renderEnglishChapterListPane();
+        }
+
+        function toggleHideEnglishMeanings() {
+            hideEnglishMeanings = !hideEnglishMeanings;
+            const btn = document.getElementById('eng-hide-meanings-btn');
+            if (btn) btn.textContent = hideEnglishMeanings ? '👁️ Show meanings' : '🙈 Hide meanings';
+            renderEnglishChapterListPane();
+        }
+
+        function getCurrentEnglishBatchItems() {
+            const catItems = state.activeEnglishCat === 'All'
+                ? state.words
+                : state.words.filter(w => w.category === state.activeEnglishCat);
+            const totalBatches = Math.max(1, Math.ceil(catItems.length / 25));
+            if (state.activeEnglishBatch >= totalBatches) state.activeEnglishBatch = 0;
+            const start = state.activeEnglishBatch * 25;
+            return {
+                allCatItems: catItems,
+                batchItems: catItems.slice(start, start + 25),
+                batchIdx: state.activeEnglishBatch,
+                totalBatches,
+                startIndex: start
+            };
+        }
+
+        function renderEnglishChapterListPane() {
+            document.getElementById('english-overview-pane').classList.add('hidden');
+            document.getElementById('english-chapter-list-pane').classList.remove('hidden');
+            document.getElementById('english-study-pane').classList.add('hidden');
+            document.getElementById('english-grammar-pane').classList.add('hidden');
+
+            const { batchItems, batchIdx, totalBatches, startIndex, allCatItems } = getCurrentEnglishBatchItems();
+            document.getElementById('eng-ch-list-title').textContent = `${state.activeEnglishCat} · Chapter 1.${batchIdx + 1}`;
+            document.getElementById('eng-ch-list-sub').textContent = `Chapter 1.${batchIdx + 1} of ${totalBatches} · Items ${startIndex + 1} to ${startIndex + batchItems.length} of ${allCatItems.length}`;
+
+            let visible = batchItems;
+            if (englishListStatusFilter === 'new') visible = batchItems.filter(w => !w.mastered && !w.weak);
+            if (englishListStatusFilter === 'mastered') visible = batchItems.filter(w => w.mastered);
+            if (englishListStatusFilter === 'weak') visible = batchItems.filter(w => w.weak);
+
+            const grid = document.getElementById('eng-25-cards-grid');
+            grid.innerHTML = visible.map((w, idx) => `
+                <div onclick="openEnglishWordById('${w.id}')" class="bb-card bb-card-hover p-4 cursor-pointer flex flex-col justify-between gap-2.5">
+                    <div class="flex items-start justify-between gap-2">
+                        <h3 class="font-display text-lg font-extrabold">${escapeHtml(w.word)}</h3>
+                        <span class="px-2 py-0.5 rounded-full bg-[#FAF6EE] dark:bg-[#25221E] border border-[#D4CEC2] text-[10px] font-extrabold text-[#6E6960]">#${startIndex + idx + 1}</span>
+                    </div>
+                    <p class="text-xs text-[#57534E] dark:text-[#A8A29E] ${hideEnglishMeanings ? 'blur-xs select-none' : ''}">
+                        ${state.lang === 'HI' && w.meaningHi ? escapeHtml(w.meaningHi) : escapeHtml(w.meaningEn)}
+                    </p>
+                    <div class="flex items-center justify-between pt-1">
+                        <div class="flex items-center gap-1.5">
+                            <span class="px-2 py-0.5 rounded-md bg-[#FEF7E0] border border-[#E5A93B] text-[10px] font-extrabold text-[#9E6B14]">SSC ${w.asked || 1}x</span>
+                            ${w.isUploaded ? '<span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[9px] font-extrabold">UPLOADED</span>' : ''}
+                        </div>
+                        <span class="text-xs font-extrabold">${w.mastered ? '✅' : w.weak ? '⚠️' : '→'}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function nextEnglishBatch() {
+            const { totalBatches } = getCurrentEnglishBatchItems();
+            state.activeEnglishBatch = (state.activeEnglishBatch + 1) % totalBatches;
+            saveAppState();
+            renderEnglishChapterListPane();
+        }
+
+        function openEnglishWordById(id) {
+            state.activeWordId = id;
+            state.lastStudyMode = 'english';
+            saveAppState();
+            renderEnglish3ColumnStudy();
+        }
+
+        function openEnglishWordByTitle(title) {
+            const found = state.words.find(w => w.word.toLowerCase() === title.toLowerCase()) || state.words[0];
+            if (!found) return;
+            state.activeEnglishCat = 'All';
+            state.activeWordId = found.id;
+            state.lastStudyMode = 'english';
+            switchView('english');
+            renderEnglish3ColumnStudy();
+        }
+
+        function closeEnglishStudyPane() {
+            renderEnglishChapterListPane();
+        }
+
+        function renderEnglish3ColumnStudy() {
+            document.getElementById('english-overview-pane').classList.add('hidden');
+            document.getElementById('english-chapter-list-pane').classList.add('hidden');
+            document.getElementById('english-study-pane').classList.remove('hidden');
+            document.getElementById('english-grammar-pane').classList.add('hidden');
+
+            const { batchItems, batchIdx } = getCurrentEnglishBatchItems();
+            const w = state.words.find(item => item.id === state.activeWordId) || batchItems[0] || state.words[0];
+            if (!w) return;
+            state.activeWordId = w.id;
+
+            const posInBatch = Math.max(0, batchItems.findIndex(item => item.id === w.id));
+            document.getElementById('study-breadcrumb-pill').textContent = `${w.category} · Ch 1.${batchIdx + 1}`;
+            document.getElementById('study-counter-pill').textContent = `${posInBatch + 1} / ${batchItems.length || state.words.length}`;
+
+            document.getElementById('study-word-title').textContent = w.word;
+            document.getElementById('study-asked-badge').textContent = `Asked ${w.asked || 1}x`;
+            document.getElementById('study-pos-badge').textContent = w.pos || w.category;
+            document.getElementById('study-meaning-en').textContent = w.meaningEn;
+            document.getElementById('study-meaning-hi').textContent = w.meaningHi ? `हिन्दी: ${w.meaningHi}` : '';
+            document.getElementById('study-example').textContent = w.example || `SSC Aspirants frequently encounter "${w.word}" in Tier-I and Tier-II papers.`;
+            document.getElementById('study-usage').textContent = w.usage || 'Commonly tested in SSC One-Word Substitution and Sentence Improvement.';
+            document.getElementById('study-trick').textContent = w.trick || 'Break the word into its root prefix and suffix to lock its meaning.';
+            document.getElementById('study-origin').textContent = w.origin || 'Standard Classical / SSC Blackbook Etymology.';
+
+            document.getElementById('study-save-btn').textContent = w.saved ? '🔖 Saved (S)' : '🔖 Save (S)';
+            document.getElementById('study-weak-btn').textContent = w.weak ? '⚠️ Weak (W)' : '⚠️ Weak (W)';
+            document.getElementById('study-master-btn').textContent = w.mastered ? '✅ Mastered (M)' : '✅ Mastered (M)';
+
+            // PYQ Box
+            document.getElementById('study-pyq-tag').textContent = w.pyqExam || 'SSC PYQ';
+            document.getElementById('study-pyq-q').textContent = w.pyqQ || `Select the most appropriate meaning of: ${w.word}`;
+            const opts = w.pyqOptions || [w.meaningEn, 'To act carelessly', 'A temporary truce', 'Without preparation'];
+            const ansIdx = typeof w.pyqAns === 'number' ? w.pyqAns : 0;
+            const fbEl = document.getElementById('study-pyq-feedback');
+            fbEl.classList.add('hidden');
+
+            document.getElementById('study-pyq-options').innerHTML = opts.map((opt, idx) => `
+                <button onclick="answerStudyCardPYQ(${idx}, ${ansIdx})" id="study-opt-${idx}" class="w-full text-left p-3 rounded-xl border border-[#D4CEC2] dark:border-[#3E3A35] hover:border-[#181818] text-xs font-bold flex items-center gap-2.5 transition-all">
+                    <span class="w-6 h-6 rounded-lg bg-[#FAF6EE] dark:bg-[#25221E] border border-[#D4CEC2] flex items-center justify-center font-extrabold shrink-0">${['A', 'B', 'C', 'D'][idx]}</span>
+                    <span>${escapeHtml(opt)}</span>
+                </button>
+            `).join('');
+
+            const syns = w.synonyms || [w.meaningEn.split(';')[0]];
+            document.getElementById('study-syno-pills').innerHTML = syns.map(s => `<span class="px-2.5 py-1 rounded-full bg-white dark:bg-[#1E1C19] border border-emerald-400 text-xs font-extrabold">${escapeHtml(s)}</span>`).join('');
+
+            // Right Chapter Sidebar
+            const listItems = batchItems.length ? batchItems : state.words.slice(0, 25);
+            document.getElementById('study-chapter-header').textContent = `CHAPTER 1.${batchIdx + 1} · ${listItems.length} ITEMS`;
+            document.getElementById('study-chapter-items').innerHTML = listItems.map((item, idx) => {
+                const isCur = item.id === w.id;
+                return `<div onclick="openEnglishWordById('${item.id}')" class="p-2.5 rounded-xl cursor-pointer flex items-center gap-2.5 text-xs ${isCur ? 'bg-[#FEF7E0] dark:bg-[#2E2616] border border-[#E5A93B] font-extrabold' : 'hover:bg-[#FAF6EE] dark:hover:bg-[#25221E]'}">
+                    <span class="w-5 h-5 rounded-full bg-white dark:bg-[#1E1C19] border border-[#D4CEC2] flex items-center justify-center text-[10px] font-extrabold shrink-0">${idx + 1}</span>
+                    <div class="min-w-0 flex-1">
+                        <div class="truncate font-bold">${escapeHtml(item.word)}</div>
+                        <div class="truncate text-[10px] text-[#6E6960]">${escapeHtml(item.meaningEn)}</div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function answerStudyCardPYQ(chosenIdx, correctIdx) {
+            const fb = document.getElementById('study-pyq-feedback');
+            for (let i = 0; i < 4; i++) {
+                const btn = document.getElementById(`study-opt-${i}`);
+                if (!btn) continue;
+                btn.classList.remove('bg-emerald-100', 'border-emerald-600', 'bg-rose-100', 'border-rose-600');
+                if (i === correctIdx) btn.classList.add('bg-emerald-100', 'border-emerald-600', 'text-emerald-950');
+                else if (i === chosenIdx) btn.classList.add('bg-rose-100', 'border-rose-600', 'text-rose-950');
+            }
+            fb.classList.remove('hidden');
+            if (chosenIdx === correctIdx) {
+                fb.className = 'p-3 rounded-xl text-xs font-bold bg-emerald-100 text-emerald-900 border border-emerald-400';
+                fb.textContent = '✅ Correct! Authentic SSC PYQ nailed.';
+            } else {
+                fb.className = 'p-3 rounded-xl text-xs font-bold bg-rose-100 text-rose-900 border border-rose-400';
+                fb.textContent = '❌ Wrong! Marked as Weak for revision.';
+                const w = state.words.find(item => item.id === state.activeWordId);
+                if (w) { w.weak = true; saveAppState(); }
+            }
+        }
+
+        function navigateStudyWord(dir) {
+            const { batchItems } = getCurrentEnglishBatchItems();
+            const list = batchItems.length ? batchItems : state.words;
+            const curIdx = list.findIndex(w => w.id === state.activeWordId);
+            const nextIdx = (curIdx + dir + list.length) % list.length;
+            openEnglishWordById(list[nextIdx].id);
+        }
+
+        function toggleWordFlag(flag) {
+            const w = state.words.find(item => item.id === state.activeWordId);
+            if (!w) return;
+            w[flag] = !w[flag];
+            saveAppState();
+            renderEnglish3ColumnStudy();
+            showToast(`${w.word}: ${flag} updated`);
+        }
+
+        function speakCurrentWord() {
+            const w = state.words.find(item => item.id === state.activeWordId);
+            if (!w || !('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(w.word);
+            u.rate = 0.92;
+            window.speechSynthesis.speak(u);
+        }
+
+        function quizCurrentEnglishBatch() {
+            const { batchItems } = getCurrentEnglishBatchItems();
+            const qs = batchItems.map(w => ({
+                id: `vq-${w.id}`,
+                subject: 'English Vocabulary',
+                topic: w.category,
+                exam: w.pyqExam || 'SSC PYQ',
+                q: w.pyqQ || `Select the most appropriate meaning of: ${w.word}`,
+                options: w.pyqOptions || [w.meaningEn, 'To act carelessly', 'A temporary delay', 'Without preparation'],
+                ans: typeof w.pyqAns === 'number' ? w.pyqAns : 0,
+                exp: `${w.word}: ${w.meaningEn} (${w.meaningHi || ''})`
+            }));
+            switchView('pyq');
+            beginPYQSession(qs, 'practice');
+        }
+
+        function openGrammarPane() {
+            document.getElementById('english-overview-pane').classList.add('hidden');
+            document.getElementById('english-chapter-list-pane').classList.add('hidden');
+            document.getElementById('english-study-pane').classList.add('hidden');
+            document.getElementById('english-grammar-pane').classList.remove('hidden');
+
+            document.getElementById('grammar-rules-container').innerHTML = GOLDEN_GRAMMAR_RULES.map(r => `
+                <div class="bb-card p-5 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-0.5 rounded-full bg-[#FEF7E0] border border-[#E5A93B] text-[10px] font-extrabold text-[#9E6B14]">${r.ruleNo} · ${r.topic}</span>
+                    </div>
+                    <h3 class="font-display text-lg font-extrabold">${escapeHtml(r.title)}</h3>
+                    <p class="text-xs text-[#57534E] dark:text-[#A8A29E] leading-relaxed">${escapeHtml(r.desc)}</p>
+                    <div class="p-3 rounded-xl bg-[#FAF6EE] dark:bg-[#25221E] border border-[#D4CEC2] text-xs font-bold">${escapeHtml(r.trap)}</div>
+                </div>
+            `).join('');
+        }
+
+        function closeGrammarPane() {
+            renderEnglishOverview();
+        }
+
+        function startGrammarPYQDrill() {
+            const qs = STATIC_PYQ_BANK.filter(q => q.subject === 'English Grammar');
+            switchView('pyq');
+            beginPYQSession(qs, 'practice');
+        }
+
+        // =====================================================================
+        // 6. COMPREHENSION STUDIO (RC & CLOZE)
+        // =====================================================================
+        let activeCompIdx = 0;
+        let activeCompHighlight = -1;
+
+        function renderComprehensionStudio() {
+            const tabs = document.getElementById('comp-passage-tabs');
+            tabs.innerHTML = COMPREHENSION_PASSAGES.map((p, i) => `
+                <button onclick="selectCompPassage(${i})" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold border-2 ${i === activeCompIdx ? 'bg-[#181818] text-white border-[#181818]' : 'bg-white dark:bg-[#1E1C19] border-[#D4CEC2]'}">
+                    Passage ${i + 1}
+                </button>
+            `).join('');
+
+            const p = COMPREHENSION_PASSAGES[activeCompIdx];
+            document.getElementById('comp-tag').textContent = p.tag;
+            document.getElementById('comp-title').textContent = p.title;
+            document.getElementById('comp-passage-body').innerHTML = p.sentences.map((s, idx) => `
+                <p class="p-2 rounded-xl transition-all ${idx === activeCompHighlight ? 'bg-[#FEF7E0] dark:bg-[#2F2614] border-l-4 border-[#E5A93B] font-bold' : ''}">${escapeHtml(s)}</p>
+            `).join('');
+
+            document.getElementById('comp-questions-container').innerHTML = p.questions.map((qObj, qIdx) => `
+                <div class="bb-card p-5 space-y-3">
+                    <div class="text-xs font-extrabold text-[#9E6B14]">Question ${qIdx + 1}</div>
+                    <p class="text-sm font-extrabold">${escapeHtml(qObj.q)}</p>
+                    <div class="space-y-2">
+                        ${qObj.options.map((opt, oIdx) => `
+                            <button onclick="answerCompQuestion(${qIdx}, ${oIdx})" class="w-full text-left p-2.5 rounded-xl border border-[#D4CEC2] hover:border-[#181818] text-xs font-bold">
+                                ${['A', 'B', 'C', 'D'][oIdx]}. ${escapeHtml(opt)}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="comp-exp-${qIdx}" class="hidden p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-400 text-xs font-bold"></div>
+                </div>
+            `).join('');
+        }
+
+        function selectCompPassage(idx) {
+            activeCompIdx = idx;
+            activeCompHighlight = -1;
+            renderComprehensionStudio();
+        }
+
+        function answerCompQuestion(qIdx, oIdx) {
+            const p = COMPREHENSION_PASSAGES[activeCompIdx];
+            const qObj = p.questions[qIdx];
+            activeCompHighlight = qObj.highlightIdx;
+            renderComprehensionStudio();
+            const expEl = document.getElementById(`comp-exp-${qIdx}`);
+            if (expEl) {
+                expEl.classList.remove('hidden');
+                expEl.textContent = (oIdx === qObj.ans ? '✅ Correct! ' : '❌ Incorrect. ') + qObj.exp;
+            }
+        }
+
+        // =====================================================================
+        // 7. MULTI-FORMAT UPLOAD (TXT / PDF / PNG / JPG) & REAL-TIME QUIZ GEN
+        // =====================================================================
+        function populateStudioDropdowns() {
+            const subSel = document.getElementById('studio-subject-select');
+            if (!subSel) return;
+            subSel.innerHTML = GS_SYLLABUS_SCHEMA.map(s => `<option value="${s.subject}">${s.subject}</option>`).join('');
+            populateStudioChapterDropdown();
+            renderUploadedBank();
+        }
+
+        function populateStudioChapterDropdown() {
+            const sub = document.getElementById('studio-subject-select')?.value;
+            const chSel = document.getElementById('studio-chapter-select');
+            if (!chSel) return;
+            const matching = state.chapters.filter(c => c.subject === sub);
+            chSel.innerHTML = matching.map(c => `<option value="${c.id}">${escapeHtml(c.title)}</option>`).join('');
+        }
+
+        async function extractTextFromAnyFile(file, statusEl) {
+            const name = file.name.toLowerCase();
+            if (name.endsWith('.pdf') || file.type === 'application/pdf') {
+                if (statusEl) {
+                    statusEl.classList.remove('hidden');
+                    statusEl.textContent = '⏳ Extracting text from PDF pages...';
+                }
+                const buffer = await file.arrayBuffer();
+                const pdf = await pdfjsLib.getDocument({ data: buffer }).promise;
+                let fullText = '';
+                for (let p = 1; p <= pdf.numPages; p++) {
+                    if (statusEl) statusEl.textContent = `⏳ Reading PDF page ${p} of ${pdf.numPages}...`;
+                    const page = await pdf.getPage(p);
+                    const content = await page.getTextContent();
+                    fullText += content.items.map(it => it.str).join(' ') + '\n';
+                }
+                return fullText.trim();
+            }
+
+            if (file.type.startsWith('image/') || /\.(png|jpg|jpeg|webp)$/i.test(name)) {
+                if (statusEl) {
+                    statusEl.classList.remove('hidden');
+                    statusEl.textContent = '⏳ Running OCR on image (extracting text)...';
+                }
+                const result = await Tesseract.recognize(file, 'eng', {
+                    logger: m => {
+                        if (m.status === 'recognizing text' && statusEl) {
+                            statusEl.textContent = `⏳ OCR Scanning Image: ${Math.round((m.progress || 0) * 100)}%`;
+                        }
+                    }
+                });
+                return (result.data.text || '').trim();
+            }
+
+            return await file.text();
+        }
+
+        async function handleStudioFileUpload(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const statusEl = document.getElementById('studio-extract-status');
+            try {
+                const extracted = await extractTextFromAnyFile(file, statusEl);
+                document.getElementById('studio-notes-textarea').value = extracted;
+                if (statusEl) {
+                    statusEl.classList.remove('hidden');
+                    statusEl.textContent = `✅ Extracted ${extracted.length} characters from "${file.name}". Ready to save or quiz!`;
+                }
+            } catch (err) {
+                console.error(err);
+                if (statusEl) {
+                    statusEl.classList.remove('hidden');
+                    statusEl.textContent = '⚠️ Could not extract text from this file. Try a clearer image or text PDF.';
+                }
+            }
+        }
+
+        async function handleVocabFileUpload(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            showToast(`Extracting text from ${file.name}...`);
+            try {
+                const extracted = await extractTextFromAnyFile(file, null);
+                document.getElementById('bulk-vocab-textarea').value = extracted;
+                showToast('Extracted text into Blackbook Importer!');
+            } catch (err) {
+                showToast('Error reading file.');
+            }
+        }
+
+        function saveStudioChapterNotes() {
+            const chId = document.getElementById('studio-chapter-select').value;
+            const raw = document.getElementById('studio-notes-textarea').value.trim();
+            const ch = state.chapters.find(c => c.id === chId);
+            if (!ch || !raw) {
+                showToast('Select a chapter and upload or paste notes first.');
+                return;
+            }
+            const lines = raw.split(/\n+|(?<=\.)\s+/).map(l => l.replace(/^[-•*]\s*/, '').trim()).filter(l => l.length > 10);
+            ch.notes.push(...lines);
+            ch.isUploaded = true;
+            state.activeChapterId = ch.id;
+            state.activeSubject = ch.subject;
+            saveAppState();
+            renderUploadedBank();
+            showToast(`Saved ${lines.length} crisp points to "${ch.title}" in persistent memory!`);
+        }
+
+        function buildRealtimeMCQsFromNotes(notesList, subject, topic) {
+            const validNotes = (notesList || []).filter(n => n && n.length > 18);
+            if (!validNotes.length) return [];
+
+            return validNotes.map((line, idx) => {
+                const parts = line.split(/[:–—-]/);
+                if (parts.length >= 2 && parts[0].trim().length >= 3 && parts[0].trim().length <= 55 && parts[1].trim().length >= 8) {
+                    const keyTerm = parts[0].trim();
+                    const factDesc = parts.slice(1).join(' ').trim();
+                    const distractors = validNotes
+                        .filter((_, i) => i !== idx)
+                        .map(other => other.split(/[:–—-]/)[0].trim())
+                        .filter(d => d && d !== keyTerm && d.length <= 55);
+                    while (distractors.length < 3) {
+                        distractors.push(['None of these statements', 'Article 368 Procedure', 'Mauryan Administration'][distractors.length]);
+                    }
+                    const opts = shuffleArray([keyTerm, ...distractors.slice(0, 3)]);
+                    return {
+                        id: `rt-q-${Date.now()}-${idx}`,
+                        subject,
+                        topic,
+                        exam: 'Real-Time Notes MCQ',
+                        q: `With reference to ${topic}, which of the following matches: "${factDesc}"?`,
+                        options: opts,
+                        ans: opts.indexOf(keyTerm),
+                        exp: `From your notes on ${topic}: ${line}`
+                    };
+                }
+
+                // Cloze / Key-fact MCQ for declarative sentences
+                const words = line.split(/\s+/);
+                const targetWord = words.find(w => /^[A-Z0-9][A-Za-z0-9-]{3,}$/.test(w.replace(/[.,;()]/g, ''))) || words[Math.floor(words.length / 2)];
+                const cleanTarget = targetWord.replace(/[.,;()]/g, '');
+                const maskedLine = line.replace(cleanTarget, '________');
+                const opts = shuffleArray([cleanTarget, '1950', 'Article 356', 'Deccan Plateau'].slice(0, 4));
+                return {
+                    id: `rt-q-${Date.now()}-${idx}`,
+                    subject,
+                    topic,
+                    exam: 'Real-Time Notes MCQ',
+                    q: `Complete the statement from ${topic}: "${maskedLine}"`,
+                    options: opts,
+                    ans: opts.indexOf(cleanTarget),
+                    exp: `Exact note: ${line}`
+                };
+            });
+        }
+
+        function generateRealtimeQuizFromStudio() {
+            const chId = document.getElementById('studio-chapter-select').value;
+            const raw = document.getElementById('studio-notes-textarea').value.trim();
+            const ch = state.chapters.find(c => c.id === chId) || state.chapters[0];
+            if (!raw) {
+                showToast('Upload a PDF/Image/TXT or paste notes first!');
+                return;
+            }
+            const lines = raw.split(/\n+|(?<=\.)\s+/).map(l => l.replace(/^[-•*]\s*/, '').trim()).filter(l => l.length > 12);
+            if (ch) {
+                ch.notes.push(...lines);
+                ch.isUploaded = true;
+                saveAppState();
+            }
+            const qs = buildRealtimeMCQsFromNotes(lines, ch ? ch.subject : 'Custom Notes', ch ? ch.title : 'Uploaded File');
+            if (!qs.length) {
+                showToast('Not enough structured lines to create questions.');
+                return;
+            }
+            switchView('pyq');
+            beginPYQSession(qs, 'practice');
+        }
+
+        function importBulkBlackbookVocab() {
+            const raw = document.getElementById('bulk-vocab-textarea').value.trim();
+            if (!raw) {
+                showToast('Paste or upload Blackbook lines first.');
+                return;
+            }
+            const lines = raw.split(/\n+/).map(l => l.trim()).filter(Boolean);
+            let added = 0;
+            lines.forEach((line, i) => {
+                const parts = line.split('|').map(p => p.trim());
+                if (parts.length >= 2 && parts[0]) {
+                    state.words.unshift({
+                        id: `bb-up-${Date.now()}-${i}`,
+                        word: parts[0],
+                        meaningEn: parts[1],
+                        meaningHi: parts[2] || '',
+                        category: parts[3] || 'One Word Substitution',
+                        pos: parts[3] || 'Vocab',
+                        asked: parseInt(parts[4], 10) || 5,
+                        isUploaded: true,
+                        saved: false,
+                        weak: false,
+                        mastered: false
+                    });
+                    added++;
+                }
+            });
+            saveAppState();
+            renderUploadedBank();
+            showToast(`Imported ${added} Blackbook items into memory!`);
+        }
+
+        async function fetchLiveWordToDeck() {
+            const inp = document.getElementById('quick-live-word-input');
+            const word = (inp?.value || '').trim();
+            if (!word) return;
+            await fetchSingleWordOnline(word);
+            if (inp) inp.value = '';
+            renderEnglishOverview();
+        }
+
+        async function bulkFetchLiveWords() {
+            const inp = document.getElementById('bulk-live-words-input');
+            const list = (inp?.value || '').split(',').map(w => w.trim()).filter(Boolean);
+            if (!list.length) return;
+            showToast(`Fetching ${list.length} words online...`);
+            for (const w of list) {
+                await fetchSingleWordOnline(w);
+            }
+            if (inp) inp.value = '';
+            showToast(`Fetched ${list.length} words into your deck!`);
+        }
+
+        async function fetchSingleWordOnline(word) {
+            try {
+                const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word)}`);
+                if (!res.ok) return;
+                const data = await res.json();
+                const entry = data[0];
+                const meaningObj = entry?.meanings?.[0];
+                const defObj = meaningObj?.definitions?.[0];
+                if (defObj?.definition) {
+                    state.words.unshift({
+                        id: `bb-live-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+                        word: entry.word,
+                        category: 'Syno-Anto',
+                        pos: meaningObj.partOfSpeech || 'Word',
+                        asked: 4,
+                        meaningEn: defObj.definition,
+                        example: defObj.example || `Used in SSC comprehension: ${entry.word}.`,
+                        synonyms: (meaningObj.synonyms || []).slice(0, 4),
+                        isUploaded: true,
+                        saved: false,
+                        weak: false,
+                        mastered: false
+                    });
+                    saveAppState();
+                }
+            } catch (e) {
+                console.warn('Dictionary fetch skipped for', word);
+            }
+        }
+
+        function renderUploadedBank() {
+            const uploadedChs = state.chapters.filter(c => c.isUploaded);
+            const uploadedWords = state.words.filter(w => w.isUploaded);
+            const cnt = document.getElementById('uploaded-bank-count');
+            if (cnt) cnt.textContent = `${uploadedChs.length} GS chapters · ${uploadedWords.length} custom words saved`;
+
+            const list = document.getElementById('uploaded-bank-list');
+            if (!list) return;
+            const cards = [
+                ...uploadedChs.map(c => `
+                    <div class="p-3.5 rounded-xl bg-[#FAF6EE] dark:bg-[#25221E] border border-[#D4CEC2] flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="text-xs font-extrabold truncate">${escapeHtml(c.title)}</div>
+                            <div class="text-[10px] text-[#6E6960]">${escapeHtml(c.subject)} · ${c.notes.length} notes saved</div>
+                        </div>
+                        <button onclick="openGSChapter('${c.id}'); switchView('gs');" class="bb-btn-gold px-3 py-1 text-[11px] shrink-0">Study</button>
+                    </div>
+                `),
+                ...uploadedWords.slice(0, 6).map(w => `
+                    <div class="p-3.5 rounded-xl bg-[#FAF6EE] dark:bg-[#25221E] border border-[#D4CEC2] flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="text-xs font-extrabold truncate">${escapeHtml(w.word)}</div>
+                            <div class="text-[10px] text-[#6E6960] truncate">${escapeHtml(w.meaningEn)}</div>
+                        </div>
+                        <button onclick="openEnglishWordById('${w.id}'); switchView('english');" class="bb-btn-gold px-3 py-1 text-[11px] shrink-0">Open</button>
+                    </div>
+                `)
+            ];
+            list.innerHTML = cards.length ? cards.join('') : `<p class="text-xs text-[#6E6960] col-span-full">No uploaded files yet. Upload any TXT, PDF, or PNG/JPG above—it will stay saved in your browser memory.</p>`;
+        }
+
+        // =====================================================================
+        // 8. REAL SSC PYQ & TCS CBT EXAM ARENA + POST-QUIZ ANALYTICS
+        // =====================================================================
+        let activePYQSession = null;
+        let lastCompletedSession = null;
+        let pyqTimerInterval = null;
+
+        function onPYQSubjectChange() {
+            const sub = document.getElementById('pyq-subject-select')?.value || 'ALL';
+            const topicSel = document.getElementById('pyq-topic-select');
+            if (!topicSel) return;
+
+            let optionsHtml = `<option value="ALL">All Topics in Selected Subject</option>`;
+            if (sub === 'English Vocabulary') {
+                const cats = ['One Word Substitution', 'Idioms', 'Syno-Anto', 'Spelling', 'Homonyms'];
+                optionsHtml += cats.map(c => `<option value="${c}">${c}</option>`).join('');
+            } else if (sub === 'UPLOADED') {
+                const upChs = state.chapters.filter(c => c.isUploaded);
+                optionsHtml += upChs.map(c => `<option value="${c.id}">${escapeHtml(c.title)}</option>`).join('');
+            } else if (sub !== 'ALL' && sub !== 'MISTAKES' && sub !== 'English Grammar') {
+                const chs = state.chapters.filter(c => c.subject === sub);
+                optionsHtml += chs.map(c => `<option value="${c.id}">${escapeHtml(c.title)}</option>`).join('');
+            }
+            topicSel.innerHTML = optionsHtml;
+        }
+
+        function buildFullQuestionPool(subFilter, topicFilter, examFilter) {
+            let pool = [...STATIC_PYQ_BANK];
+
+            // Add MCQs generated from preloaded + uploaded GS chapter notes
+            state.chapters.forEach(ch => {
+                if (ch.notes && ch.notes.length) {
+                    const chQs = buildRealtimeMCQsFromNotes(ch.notes, ch.subject, ch.title).map(q => ({ ...q, chapterId: ch.id, isUploaded: ch.isUploaded }));
+                    pool.push(...chQs);
+                }
+            });
+
+            // Add Blackbook Vocabulary PYQs
+            state.words.forEach(w => {
+                pool.push({
+                    id: `vpyq-${w.id}`,
+                    subject: 'English Vocabulary',
+                    topic: w.category,
+                    exam: w.pyqExam || 'SSC CGL',
+                    q: w.pyqQ || `Select the most appropriate meaning of: ${w.word}`,
+                    options: w.pyqOptions || [w.meaningEn, 'To act carelessly', 'A temporary truce', 'Without preparation'],
+                    ans: typeof w.pyqAns === 'number' ? w.pyqAns : 0,
+                    exp: `${w.word}: ${w.meaningEn}`
+                });
+            });
+
+            if (subFilter === 'MISTAKES') return [...state.mistakes];
+            if (subFilter === 'UPLOADED') {
+                pool = pool.filter(q => q.isUploaded);
+                if (topicFilter !== 'ALL') pool = pool.filter(q => q.chapterId === topicFilter);
+                return pool;
+            }
+            if (subFilter !== 'ALL') {
+                pool = pool.filter(q => q.subject === subFilter);
+            }
+            if (topicFilter !== 'ALL') {
+                pool = pool.filter(q => q.chapterId === topicFilter || q.topic === topicFilter);
+            }
+            if (examFilter !== 'ALL') {
+                const examMatched = pool.filter(q => (q.exam || '').includes(examFilter));
+                if (examMatched.length) pool = examMatched;
+            }
+            return pool;
+        }
+
+        function startPYQQuiz(preset) {
+            if (preset === 'daily') {
+                switchView('pyq');
+                const pool = shuffleArray(buildFullQuestionPool('ALL', 'ALL', 'ALL')).slice(0, 10);
+                beginPYQSession(pool, 'practice');
+                return;
+            }
+            if (preset === 'mistakes') {
+                if (!state.mistakes.length) {
+                    showToast('Your Mistakes Vault is clean! No wrong questions logged yet.');
+                    return;
+                }
+                switchView('pyq');
+                beginPYQSession(shuffleArray([...state.mistakes]), 'practice');
+                return;
+            }
+
+            const sub = document.getElementById('pyq-subject-select').value;
+            const topic = document.getElementById('pyq-topic-select').value;
+            const exam = document.getElementById('pyq-exam-select').value;
+            const count = parseInt(document.getElementById('pyq-count-select').value, 10) || 25;
+            const mode = document.getElementById('pyq-mode-select').value;
+
+            let pool = buildFullQuestionPool(sub, topic, exam);
+            if (!pool.length) {
+                showToast('No questions found for this specific topic yet—upload notes or choose All Topics!');
+                return;
+            }
+            pool = shuffleArray(pool).slice(0, count);
+            beginPYQSession(pool, mode);
+        }
+
+        function beginPYQSession(questions, mode) {
+            clearInterval(pyqTimerInterval);
+            const timerEnabled = document.getElementById('pyq-timer-check')?.checked ?? true;
+            activePYQSession = {
+                questions,
+                mode,
+                idx: 0,
+                answers: new Array(questions.length).fill(null),
+                visited: new Array(questions.length).fill(false),
+                marked: new Array(questions.length).fill(false),
+                timeSpent: new Array(questions.length).fill(0),
+                secondsLeft: questions.length * 36
+            };
+            activePYQSession.visited[0] = true;
+
+            document.getElementById('pyq-setup-card').classList.add('hidden');
+            document.getElementById('pyq-analytics-screen').classList.add('hidden');
+            document.getElementById('pyq-active-arena').classList.remove('hidden');
+            document.getElementById('cbt-test-title').textContent = `${questions[0]?.subject || 'SSC'} · ${questions.length} Questions (${mode.toUpperCase()})`;
+
+            renderCBTQuestion();
+
+            if (timerEnabled) {
+                pyqTimerInterval = setInterval(() => {
+                    if (!activePYQSession) return;
+                    activePYQSession.secondsLeft--;
+                    activePYQSession.timeSpent[activePYQSession.idx]++;
+                    const m = String(Math.floor(Math.max(0, activePYQSession.secondsLeft) / 60)).padStart(2, '0');
+                    const s = String(Math.max(0, activePYQSession.secondsLeft) % 60).padStart(2, '0');
+                    document.getElementById('pyq-timer-badge').textContent = `${m}:${s}`;
+                    if (activePYQSession.secondsLeft <= 0) submitCBTExam();
+                }, 1000);
+            } else {
+                document.getElementById('pyq-timer-badge').textContent = 'Untimed';
+            }
+        }
+
+        function renderCBTQuestion() {
+            const s = activePYQSession;
+            if (!s) return;
+            const qObj = s.questions[s.idx];
+            s.visited[s.idx] = true;
+
+            document.getElementById('pyq-q-counter').textContent = `Question No. ${s.idx + 1} of ${s.questions.length}`;
+            document.getElementById('pyq-q-badge').textContent = `${qObj.exam || 'SSC PYQ'} · ${qObj.topic || qObj.subject}`;
+            document.getElementById('pyq-q-text').textContent = qObj.q;
+
+            const chosen = s.answers[s.idx];
+            const expBox = document.getElementById('pyq-explanation-box');
+            expBox.classList.add('hidden');
+
+            document.getElementById('pyq-options-box').innerHTML = qObj.options.map((opt, i) => {
+                let cls = 'border-[#D4CEC2] dark:border-[#3E3A35] bg-white dark:bg-[#25221E]';
+                if (chosen === i) {
+                    cls = 'border-[#181818] bg-[#FEF7E0] dark:bg-[#2E2514] ring-2 ring-[#E5A93B]';
+                }
+                if (s.mode === 'practice' && chosen !== null) {
+                    if (i === qObj.ans) cls = 'border-emerald-600 bg-emerald-100 text-emerald-950';
+                    else if (i === chosen) cls = 'border-rose-600 bg-rose-100 text-rose-950';
+                }
+                return `<button onclick="selectCBTOption(${i})" class="w-full text-left p-3.5 rounded-xl border-2 text-xs sm:text-sm font-bold flex items-center gap-3 transition-all ${cls}">
+                    <span class="w-7 h-7 rounded-lg bg-[#FAF6EE] dark:bg-[#1E1C19] border border-[#D4CEC2] flex items-center justify-center font-extrabold shrink-0">${i + 1}</span>
+                    <span>${escapeHtml(opt)}</span>
+                </button>`;
+            }).join('');
+
+            if (s.mode === 'practice' && chosen !== null) {
+                expBox.classList.remove('hidden');
+                expBox.innerHTML = `<strong>${chosen === qObj.ans ? '✅ Correct!' : '❌ Incorrect!'}</strong> ${escapeHtml(qObj.exp || '')}`;
+            }
+
+            // Palette
+            document.getElementById('cbt-palette-grid').innerHTML = s.questions.map((_, i) => {
+                let bg = 'bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200';
+                if (s.marked[i]) bg = 'bg-purple-600 text-white';
+                else if (s.answers[i] !== null) bg = 'bg-emerald-600 text-white';
+                else if (s.visited[i]) bg = 'bg-rose-600 text-white';
+                const ring = i === s.idx ? 'ring-2 ring-[#181818] dark:ring-[#E5A93B]' : '';
+                return `<button onclick="jumpToCBTQuestion(${i})" class="h-9 rounded-lg text-xs font-extrabold ${bg} ${ring}">${i + 1}</button>`;
+            }).join('');
+        }
+
+        function selectCBTOption(optIdx) {
+            if (!activePYQSession) return;
+            activePYQSession.answers[activePYQSession.idx] = optIdx;
+            renderCBTQuestion();
+        }
+
+        function jumpToCBTQuestion(i) {
+            if (!activePYQSession) return;
+            activePYQSession.idx = i;
+            renderCBTQuestion();
+        }
+
+        function stepCBTQuestion(dir) {
+            if (!activePYQSession) return;
+            const next = activePYQSession.idx + dir;
+            if (next >= 0 && next < activePYQSession.questions.length) {
+                activePYQSession.idx = next;
+                renderCBTQuestion();
+            }
+        }
+
+        function markForReviewAndNext() {
+            if (!activePYQSession) return;
+            activePYQSession.marked[activePYQSession.idx] = true;
+            stepCBTQuestion(1);
+        }
+
+        function clearCurrentResponse() {
+            if (!activePYQSession) return;
+            activePYQSession.answers[activePYQSession.idx] = null;
+            activePYQSession.marked[activePYQSession.idx] = false;
+            renderCBTQuestion();
+        }
+
+        function submitCBTExam() {
+            const s = activePYQSession;
+            if (!s) return;
+            clearInterval(pyqTimerInterval);
+
+            const negEnabled = document.getElementById('pyq-neg-check')?.checked ?? true;
+            let right = 0, wrong = 0, skipped = 0;
+
+            s.questions.forEach((qObj, i) => {
+                const ans = s.answers[i];
+                if (ans === null) {
+                    skipped++;
+                } else if (ans === qObj.ans) {
+                    right++;
+                    state.quizStats.attempted++;
+                    state.quizStats.correct++;
+                } else {
+                    wrong++;
+                    state.quizStats.attempted++;
+                    if (!state.mistakes.some(m => m.q === qObj.q)) {
+                        state.mistakes.unshift(qObj);
+                    }
+                }
+            });
+
+            lastCompletedSession = s;
+            activePYQSession = null;
+
+            const netScore = Number(((right * 2) - (negEnabled ? wrong * 0.5 : 0)).toFixed(2));
+            const maxScore = s.questions.length * 2;
+            const acc = (right + wrong) > 0 ? Math.round((right / (right + wrong)) * 100) : 0;
+            const totalTime = s.timeSpent.reduce((a, b) => a + b, 0);
+            const avgTime = s.questions.length ? Math.round(totalTime / s.questions.length) : 0;
+
+            state.quizHistory.unshift({
+                id: `qh-${Date.now()}`,
+                date: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }),
+                topic: s.questions[0]?.topic || s.questions[0]?.subject || 'Mixed SSC PYQs',
+                total: s.questions.length,
+                right,
+                wrong,
+                skipped,
+                netScore,
+                maxScore,
+                acc
+            });
+            state.quizHistory = state.quizHistory.slice(0, 30);
+            saveAppState();
+            renderPYQHistoryList();
+
+            document.getElementById('pyq-active-arena').classList.add('hidden');
+            document.getElementById('pyq-analytics-screen').classList.remove('hidden');
+
+            document.getElementById('res-headline').textContent = `${right} Right, ${wrong} Wrong, ${skipped} Skipped`;
+            document.getElementById('res-subline').textContent = `Accuracy: ${acc}% · Every wrong answer has been saved to your Mistakes Vault.`;
+            document.getElementById('res-score-big').textContent = `${netScore} / ${maxScore}`;
+            document.getElementById('res-right-cnt').textContent = right;
+            document.getElementById('res-wrong-cnt').textContent = wrong;
+            document.getElementById('res-skip-cnt').textContent = skipped;
+            document.getElementById('res-avg-time').textContent = `${avgTime}s`;
+
+            document.getElementById('res-q-grid').innerHTML = s.questions.map((qObj, i) => {
+                const ans = s.answers[i];
+                let cls = 'bg-gray-200 text-gray-800';
+                if (ans === qObj.ans) cls = 'bg-emerald-600 text-white';
+                else if (ans !== null) cls = 'bg-rose-600 text-white';
+                return `<button onclick="inspectResultQuestion(${i})" class="w-9 h-9 rounded-xl text-xs font-extrabold ${cls}">${i + 1}</button>`;
+            }).join('');
+        }
+
+        function inspectResultQuestion(i) {
+            if (!lastCompletedSession) return;
+            const qObj = lastCompletedSession.questions[i];
+            const userAns = lastCompletedSession.answers[i];
+            const box = document.getElementById('res-inspector-box');
+            box.classList.remove('hidden');
+            box.innerHTML = `
+                <div class="font-extrabold">Q${i + 1}. ${escapeHtml(qObj.q)}</div>
+                <div>Your Answer: <strong>${userAns !== null ? escapeHtml(qObj.options[userAns]) : 'Skipped'}</strong></div>
+                <div class="text-emerald-700 dark:text-emerald-400">Correct Answer: <strong>${escapeHtml(qObj.options[qObj.ans])}</strong></div>
+                <div class="text-[#57534E] dark:text-[#A8A29E]">${escapeHtml(qObj.exp || '')}</div>
+            `;
+        }
+
+        function retestSkippedOrWrong() {
+            if (!lastCompletedSession) return;
+            const retryQs = lastCompletedSession.questions.filter((qObj, i) => lastCompletedSession.answers[i] !== qObj.ans);
+            if (!retryQs.length) {
+                showToast('You answered every single question right!');
+                return;
+            }
+            beginPYQSession(retryQs, 'practice');
+        }
+
+        function resetPYQArena() {
+            clearInterval(pyqTimerInterval);
+            activePYQSession = null;
+            document.getElementById('pyq-active-arena').classList.add('hidden');
+            document.getElementById('pyq-analytics-screen').classList.add('hidden');
+            document.getElementById('pyq-setup-card').classList.remove('hidden');
+            renderPYQHistoryList();
+        }
+
+        function renderPYQHistoryList() {
+            const listEl = document.getElementById('pyq-history-list');
+            const cntEl = document.getElementById('quiz-history-count');
+            const history = state.quizHistory || [];
+            if (cntEl) cntEl.textContent = `${history.length} tests logged`;
+            if (!listEl) return;
+            if (!history.length) {
+                listEl.innerHTML = `<p class="text-xs text-[#6E6960]">No tests completed yet. Your scores, accuracy, and weak topics will be remembered here automatically.</p>`;
+                return;
+            }
+            listEl.innerHTML = history.map(h => `
+                <div class="p-3 rounded-xl bg-[#FAF6EE] dark:bg-[#25221E] border border-[#D4CEC2] dark:border-[#3E3A35] flex items-center justify-between gap-2 text-xs">
+                    <div class="min-w-0">
+                        <div class="font-extrabold truncate">${escapeHtml(h.topic)}</div>
+                        <div class="text-[10px] text-[#6E6960]">${escapeHtml(h.date)} · ${h.right}/${h.total} right (${h.acc}% accuracy)</div>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-lg bg-[#FEF7E0] border border-[#E5A93B] text-[#7A510A] font-extrabold shrink-0">
+                        ${h.netScore}/${h.maxScore}
+                    </span>
+                </div>
+            `).join('');
+        }
+
+        // =====================================================================
+        // 9. SAVED & MISTAKES VAULT + SEARCH + BACKUP
+        // =====================================================================
+        function renderVault() {
+            const mCnt = document.getElementById('vault-mistakes-count');
+            const mList = document.getElementById('vault-mistakes-list');
+            if (mCnt) mCnt.textContent = state.mistakes.length;
+            if (mList) {
+                mList.innerHTML = state.mistakes.length ? state.mistakes.map((m, idx) => `
+                    <div class="p-4 rounded-2xl bg-[#FAF6EE] dark:bg-[#25221E] border border-rose-300 space-y-1.5 text-xs">
+                        <div class="flex items-start justify-between gap-2">
+                            <span class="font-extrabold">${escapeHtml(m.q)}</span>
+                            <button onclick="removeMistake(${idx})" class="text-rose-600 font-extrabold shrink-0">✕</button>
+                        </div>
+                        <div class="text-emerald-700 dark:text-emerald-400 font-bold">Correct: ${escapeHtml(m.options[m.ans])}</div>
+                    </div>
+                `).join('') : `<p class="text-xs text-[#6E6960]">No mistakes logged yet. Any question you miss in a test appears here automatically.</p>`;
+            }
+
+            const savedChs = state.chapters.filter(c => c.saved);
+            const savedWords = state.words.filter(w => w.saved);
+            const sCnt = document.getElementById('vault-saved-count');
+            const sList = document.getElementById('vault-saved-list');
+            if (sCnt) sCnt.textContent = savedChs.length + savedWords.length;
+            if (sList) {
+                const items = [
+                    ...savedChs.map(c => `<div onclick="openGSChapter('${c.id}'); switchView('gs');" class="p-3 rounded-xl bg-[#FAF6EE] dark:bg-[#25221E] border border-[#D4CEC2] cursor-pointer flex justify-between text-xs font-extrabold"><span>📚 ${escapeHtml(c.title)}</span><span class="text-[#9E6B14]">${escapeHtml(c.subject)}</span></div>`),
+                    ...savedWords.map(w => `<div onclick="openEnglishWordById('${w.id}'); switchView('english');" class="p-3 rounded-xl bg-[#FAF6EE] dark:bg-[#25221E] border border-[#D4CEC2] cursor-pointer flex justify-between text-xs font-extrabold"><span>🔤 ${escapeHtml(w.word)}</span><span class="text-[#9E6B14]">${escapeHtml(w.category)}</span></div>`)
+                ];
+                sList.innerHTML = items.length ? items.join('') : `<p class="text-xs text-[#6E6960]">No bookmarked chapters or words yet.</p>`;
+            }
+        }
+
+        function removeMistake(idx) {
+            state.mistakes.splice(idx, 1);
+            saveAppState();
+            renderVault();
+        }
+
+        function openGlobalSearch() {
+            document.getElementById('global-search-modal').classList.remove('hidden');
+            const inp = document.getElementById('global-search-input');
+            inp.value = '';
+            inp.focus();
+            runGlobalSearch();
+        }
+
+        function closeGlobalSearch() {
+            document.getElementById('global-search-modal').classList.add('hidden');
+        }
+
+        function runGlobalSearch() {
+            const q = (document.getElementById('global-search-input')?.value || '').trim().toLowerCase();
+            const box = document.getElementById('global-search-results');
+            if (!box) return;
+            const chMatches = state.chapters.filter(c => c.title.toLowerCase().includes(q) || c.subject.toLowerCase().includes(q)).slice(0, 6);
+            const wMatches = state.words.filter(w => w.word.toLowerCase().includes(q) || w.meaningEn.toLowerCase().includes(q)).slice(0, 6);
+
+            box.innerHTML = [
+                ...chMatches.map(c => `<div onclick="closeGlobalSearch(); openGSChapter('${c.id}'); switchView('gs');" class="p-2.5 rounded-xl hover:bg-[#FAF6EE] dark:hover:bg-[#25221E] cursor-pointer text-xs font-bold flex justify-between"><span>📚 ${escapeHtml(c.title)}</span><span class="text-[#9E6B14]">${escapeHtml(c.subject)}</span></div>`),
+                ...wMatches.map(w => `<div onclick="closeGlobalSearch(); openEnglishWordByTitle('${escapeHtml(w.word)}');" class="p-2.5 rounded-xl hover:bg-[#FAF6EE] dark:hover:bg-[#25221E] cursor-pointer text-xs font-bold flex justify-between"><span>🔤 ${escapeHtml(w.word)}</span><span class="text-[#6E6960]">${escapeHtml(w.category)}</span></div>`)
+            ].join('') || `<p class="text-xs text-[#6E6960]">No matching topics or words.</p>`;
+        }
+
+        function openCustomiseModal() {
+            document.getElementById('customise-modal').classList.remove('hidden');
+        }
+
+        function closeCustomiseModal() {
+            document.getElementById('customise-modal').classList.add('hidden');
+        }
+
+        function exportFullBackup() {
+            const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `ASC_Personal_Book_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Full JSON backup downloaded!');
+        }
+
+        function importFullBackup(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = e => {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    state = { ...state, ...migrateSavedState(imported) };
+                    saveAppState();
+                    renderHomeDashboard();
+                    closeCustomiseModal();
+                    showToast('Backup restored & merged with persistent memory!');
+                } catch (err) {
+                    showToast('Invalid backup JSON file.');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        // =====================================================================
+        // 10. UTILITIES & KEYBOARD SHORTCUTS
+        // =====================================================================
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        }
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            if (!box) return;
+            box.textContent = msg;
+            box.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
+        }
+
+        document.addEventListener('keydown', e => {
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+                e.preventDefault();
+                openGlobalSearch();
+                return;
+            }
+            if (e.key === 'Escape') {
+                closeGlobalSearch();
+                closeCustomiseModal();
+                return;
+            }
+            if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+
+            if (currentView === 'english' && !document.getElementById('english-study-pane').classList.contains('hidden')) {
+                if (e.key === 'ArrowRight') navigateStudyWord(1);
+                if (e.key === 'ArrowLeft') navigateStudyWord(-1);
+                if (['1', '2', '3', '4'].includes(e.key)) {
+                    const btn = document.getElementById(`study-opt-${parseInt(e.key, 10) - 1}`);
+                    if (btn) btn.click();
+                }
+                if (e.key.toLowerCase() === 's') toggleWordFlag('saved');
+                if (e.key.toLowerCase() === 'w') toggleWordFlag('weak');
+                if (e.key.toLowerCase() === 'm') toggleWordFlag('mastered');
+            }
+        });
+
+        window.onload = async function () {
+            await initAppState();
+            renderHomeDashboard();
+        };
+    </script>
+</body>
+</html>
