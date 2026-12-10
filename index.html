@@ -6,7 +6,7 @@
     <title>ASC Personal Book — Akash's SSC Command Center</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- PDF.js for client-side PDF text extraction -->
+    <!-- PDF.js for cliblob:https://web.whatsapp.com/37bbc3c8-0fbf-443f-a22e-f6c3be6cb30f$0ent-side PDF text extraction -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <!-- Tesseract.js for client-side Image/Screenshot OCR fallback -->
     <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
@@ -348,18 +348,18 @@
                 </div>
             </div>
 
-            <!-- 2-Column Chapter List + Visual Notebook Reader -->
+            <!-- 2-Column Chapter List + Visual Notebook Study Sheet -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-                <!-- Left Chapter Directory -->
-                <div class="lg:col-span-4 bb-card p-3 max-h-[75vh] overflow-y-auto custom-scroll space-y-1.5" id="gs-chapter-list"></div>
+                <!-- Left: 117 Chapters Sidebar -->
+                <div class="lg:col-span-4 bb-card p-3.5 max-h-[75vh] overflow-y-auto custom-scroll space-y-1.5" id="gs-chapter-list"></div>
 
-                <!-- Right Visual Notebook Study Sheet Reader -->
+                <!-- Right: Visual Notebook Study Board -->
                 <div class="lg:col-span-8 bb-card p-5 sm:p-6 space-y-4">
                     <div class="flex flex-wrap items-start justify-between gap-3 border-b border-[#E2DDD2] dark:border-[#2E3431] pb-4">
                         <div>
                             <div class="flex items-center gap-2">
-                                <span id="gs-reader-badge" class="px-2.5 py-0.5 rounded-full bg-[#FBF2E1] dark:bg-[#2E261A] text-[11px] font-extrabold text-[#9E6B14] dark:text-[#DFA34A]">Polity</span>
-                                <span id="gs-reader-submod" class="text-xs font-semibold text-[#666B67] dark:text-[#9BA09B]">Constitutional Framework</span>
+                                <span id="gs-reader-badge" class="px-2.5 py-0.5 rounded-full bg-[#E4EFEA] text-[#2F6B55] text-[11px] font-extrabold">Indian Polity</span>
+                                <span id="gs-reader-submod" class="text-xs font-bold text-[#666B67]">Constitutional Framework</span>
                             </div>
                             <h2 id="gs-reader-title" class="font-display text-2xl sm:text-3xl font-extrabold mt-1">Select a Chapter</h2>
                         </div>
@@ -367,22 +367,22 @@
                             <button id="gs-bookmark-btn" onclick="toggleCurrentChapterStatus('saved')" class="bb-pill px-3 py-1.5 text-xs font-bold bg-white dark:bg-[#242927]">☆ Save</button>
                             <button id="gs-revise-btn" onclick="toggleCurrentChapterStatus('revise')" class="bb-pill px-3 py-1.5 text-xs font-bold bg-white dark:bg-[#242927]">🔁 Revise</button>
                             <button id="gs-master-btn" onclick="toggleCurrentChapterStatus('mastered')" class="bb-pill px-3 py-1.5 text-xs font-bold bg-white dark:bg-[#242927]">✅ Mastered</button>
-                            <button onclick="clearCurrentChapterNotes()" title="Delete all notes in this chapter" class="bb-pill px-3 py-1.5 text-xs font-bold bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-900 hover:bg-rose-100">🗑️ Clear Notes</button>
+                            <button onclick="clearCurrentChapterNotes()" title="Delete all notes in this chapter" class="bb-pill px-3 py-1.5 text-xs font-bold bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100">🗑️ Clear Notes</button>
                         </div>
                     </div>
 
-                    <!-- Visual Notebook Grid Container -->
+                    <!-- Illustrated Visual Notebook Grid -->
                     <div id="gs-reader-notes" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs sm:text-sm leading-relaxed"></div>
 
                     <!-- Chapter Action Bar -->
-                    <div class="pt-4 border-t border-[#E2DDD2] dark:border-[#2E3431] flex flex-wrap items-center gap-2.5">
+                    <div class="pt-3 border-t border-[#E2DDD2] dark:border-[#2E3431] flex flex-wrap items-center gap-2.5">
                         <button onclick="openUploadForActiveChapter()" class="bb-btn-gold px-4 py-2 text-xs">
                             📥 Upload PDF/Img/TXT Notes Here
                         </button>
-                        <button onclick="generateAIChapterNotes()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-xs transition">
+                        <button onclick="generateAIChapterNotes()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition">
                             ✨ AI Generate Visual Study Sheet
                         </button>
-                        <button onclick="fetchLiveGSForActiveChapter()" class="px-4 py-2 rounded-xl bg-white dark:bg-[#242927] border border-[#E2DDD2] dark:border-[#2E3431] text-xs font-bold hover:bg-[#EFECE4]">
+                        <button onclick="fetchLiveGSForActiveChapter()" class="bb-pill px-3.5 py-2 text-xs font-bold bg-white dark:bg-[#242927]">
                             🌐 Fetch Live Facts Online
                         </button>
                         <button onclick="quizActiveChapter()" class="bb-btn-dark px-4 py-2 text-xs">
@@ -395,15 +395,28 @@
 
         <!-- ==================== VIEW 3: ENGLISH BLACKBOOK & GRAMMAR STUDIO ==================== -->
         <section id="view-english" class="hidden space-y-5">
-            <!-- Sub-navigation for English -->
-            <div class="bb-card p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="bb-card p-4 flex flex-wrap items-center justify-between gap-2">
                 <div class="flex flex-wrap items-center gap-1.5">
-                    <button onclick="setEnglishSubTab('vocab')" id="eng-tab-vocab" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-[#2F6B55] text-white">📚 Blackbook 25-Word Sets</button>
+                    <button onclick="setEnglishSubTab('vocab')" id="eng-tab-vocab" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-[#2F6B55] text-white">📚 Blackbook Index & Sets</button>
+                    <button onclick="setEnglishSubTab('upload')" id="eng-tab-upload" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#FBF2E1] text-[#9E6B14] border border-[#E5A93B]">📥 Upload & Auto-Sort Pages</button>
                     <button onclick="setEnglishSubTab('grammar')" id="eng-tab-grammar" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#EFECE4] dark:bg-[#242927]">📐 100 Golden Grammar Rules</button>
                     <button onclick="setEnglishSubTab('comp')" id="eng-tab-comp" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#EFECE4] dark:bg-[#242927]">📝 Cloze & Comprehension</button>
                 </div>
-                <div id="eng-cat-pills" class="flex flex-wrap items-center gap-1.5"></div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <select id="eng-subchapter-filter" onchange="filterEnglishSubChapter(this.value)" class="px-2.5 py-1 rounded-xl border border-[#E2DDD2] dark:border-[#2E3431] bg-white dark:bg-[#242927] text-[11px] font-bold max-w-[230px]">
+                        <option value="All">All Sub-Chapters (A0–F6.1)</option>
+                    </select>
+                    <select id="eng-status-filter" onchange="filterEnglishStatus(this.value)" class="px-2.5 py-1 rounded-xl border border-[#E2DDD2] dark:border-[#2E3431] bg-white dark:bg-[#242927] text-[11px] font-bold">
+                        <option value="all">All Status</option>
+                        <option value="unseen">Unseen Only</option>
+                        <option value="seen">👁️ Seen / Studied</option>
+                        <option value="revise">🔁 Needs Revision</option>
+                        <option value="doubt">❓ Saved for Doubt</option>
+                        <option value="mastered">✅ Mastered</option>
+                    </select>
+                </div>
             </div>
+            <div id="eng-cat-pills" class="flex flex-wrap items-center gap-1.5 px-1"></div>
 
             <!-- Vocab 3-Column Study Workspace -->
             <div id="eng-pane-vocab" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
@@ -421,6 +434,44 @@
 
                 <!-- Right Detailed Word Card -->
                 <div id="eng-word-detail" class="lg:col-span-8 bb-card p-5 sm:p-6"></div>
+            </div>
+
+            <!-- In-Section Blackbook Upload & AI Auto-Sorter Pane -->
+            <div id="eng-pane-upload" class="hidden bb-card p-5 sm:p-6 space-y-4">
+                <div class="flex flex-wrap items-start justify-between gap-3 border-b border-[#E2DDD2] dark:border-[#2E3431] pb-4">
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded-full bg-[#FBF2E1] text-[#9E6B14] text-[11px] font-extrabold">Blackbook Index A0–F6.1 · AI Auto-Categorizer</span>
+                        <h2 class="font-display text-2xl font-extrabold mt-1">Upload Blackbook Pages (Images / PDF / TXT)</h2>
+                        <p class="text-xs text-[#666B67] dark:text-[#9BA09B] mt-1">Upload photos of your Blackbook pages (OWS, Idioms, Syno-Anto, Homonyms, Spellings, Phrasal Verbs, Fixed Prepositions, or Hindu Vocab). AI extracts every entry and automatically arranges it under its exact Blackbook Part & Sub-Chapter!</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold mb-1">Default Blackbook Index Chapter (or Auto-Detect)</label>
+                        <select id="bb-upload-chapter-select" class="w-full px-3 py-2 rounded-xl border border-[#E2DDD2] dark:border-[#2E3431] bg-white dark:bg-[#242927] text-xs font-bold"></select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">Select Blackbook Images / PDF / TXT (Multiple Allowed)</label>
+                        <input id="bb-file-input" type="file" multiple accept=".txt,.md,.csv,.pdf,image/png,image/jpeg,image/webp" onchange="handleBlackbookFileUpload(event)" class="w-full text-xs file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#2F6B55] file:text-white hover:file:brightness-95">
+                    </div>
+                </div>
+
+                <div id="bb-extract-status" class="hidden px-3.5 py-2 rounded-xl bg-[#E4EFEA] dark:bg-[#1E332B] text-xs font-bold text-[#2F6B55] dark:text-[#86EFAC]"></div>
+
+                <div>
+                    <label class="block text-xs font-bold mb-1">Extracted / Pasted Blackbook Text</label>
+                    <textarea id="bb-raw-textarea" rows="7" placeholder="Upload photos of Blackbook pages above, or paste raw vocabulary lines here..." class="w-full p-3.5 rounded-xl border border-[#E2DDD2] dark:border-[#2E3431] bg-white dark:bg-[#242927] text-xs leading-relaxed focus:outline-none focus:border-[#2F6B55]"></textarea>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button onclick="aiAutoSortAndImportBlackbook()" class="bb-btn-gold px-4 py-2.5 text-xs">
+                        ✨ AI Auto-Sort into Blackbook Heads & Save
+                    </button>
+                    <button onclick="quickParseBlackbookLines()" class="bb-btn-dark px-4 py-2.5 text-xs">
+                        ➕ Quick Import Under Selected Index Chapter
+                    </button>
+                </div>
             </div>
 
             <!-- Grammar Rules Pane -->
@@ -821,16 +872,78 @@
         ];
 
         const DEFAULT_WORDS = [
-            { id: 'bb-1', word: 'Catch a Tartar', category: 'Idioms', pos: 'Idiom · Informal', asked: 7, meaningEn: 'To find oneself dealing with someone unexpectedly powerful or formidable', meaningHi: 'किसी अत्यधिक शक्तिशाली या विकट व्यक्ति से पाला पड़ना', example: 'The fraudsters thought the old shopkeeper would be easy to cheat, but they caught a Tartar.', usage: 'Use when someone underestimates an opponent and gets overpowered.', trick: 'Imagine trying to catch a fierce warrior and realizing he is stronger than you.', synonyms: ['Meet one’s match', 'Bite off more than one can chew'], pyqExam: 'SSC CGL 2023', pyqQ: 'Select the most appropriate meaning of the idiom: Catch a Tartar', pyqOptions: ['To encounter a person who proves too strong for the assailant', 'To catch a rare fish', 'To celebrate victory early', 'To live in luxury'], pyqAns: 0, saved: false, weak: false, mastered: false },
-            { id: 'bb-2', word: 'Beat around the bush', category: 'Idioms', pos: 'Idiom', asked: 50, meaningEn: 'To avoid talking about what is important; to speak indirectly', meaningHi: 'घुमा-फिरा कर बात करना', example: 'Stop beating around the bush and tell me why you resigned.', usage: 'Used when someone delays getting to the main point.', trick: 'Hunters beat bushes around prey instead of striking directly.', synonyms: ['Prevaricate', 'Equivocate'], pyqExam: 'SSC CGL / CHSL (50x)', pyqQ: 'Select the most appropriate meaning of: Beat around the bush', pyqOptions: ['Avoid coming to the point', 'Search carefully in a forest', 'Work very hard', 'Speak aggressively'], pyqAns: 0, saved: true, weak: false, mastered: false },
-            { id: 'bb-3', word: 'Hit the nail on the head', category: 'Idioms', pos: 'Idiom', asked: 47, meaningEn: 'To describe exactly what is causing a situation or problem', meaningHi: 'सटीक बात कहना या सही निदान करना', example: 'Your analysis of the economic slowdown hit the nail on the head.', usage: 'Used to praise a completely accurate statement.', trick: 'Hitting a nail squarely on its flat head drives it straight in.', synonyms: ['Be spot on', 'Strike the right note'], pyqExam: 'SSC MTS / CGL (47x)', pyqQ: 'What does the idiom "Hit the nail on the head" mean?', pyqOptions: ['Say or do something exactly right', 'Hurt oneself while working', 'Make a foolish mistake', 'Start a quarrel'], pyqAns: 0, saved: false, weak: false, mastered: false },
-            { id: 'bb-4', word: 'Philanthropist', category: 'One Word Substitution', pos: 'Noun', asked: 30, meaningEn: 'A person who loves mankind and promotes human welfare through donations', meaningHi: 'परोपकारी / मानव प्रेमी', example: 'Ratan Tata was widely admired as a generous philanthropist.', usage: 'Formal noun for charitable benefactors.', trick: 'Phil (love) + Anthrop (mankind) = Lover of mankind.', synonyms: ['Altruist', 'Benefactor', 'Humanitarian'], pyqExam: 'SSC CGL / CPO (30x)', pyqQ: 'One who loves mankind and works for their welfare:', pyqOptions: ['Philanthropist', 'Misanthrope', 'Mercenary', 'Ascetic'], pyqAns: 0, saved: true, weak: false, mastered: false },
-            { id: 'bb-5', word: 'Epitaph', category: 'One Word Substitution', pos: 'Noun', asked: 30, meaningEn: 'Words inscribed on a tomb or gravestone in memory of the dead', meaningHi: 'समाधि-लेख', example: 'The poet composed his own moving epitaph.', usage: 'Used specifically for tomb inscriptions.', trick: 'Epi (upon) + Taphos (tomb) = Written upon a tomb.', synonyms: ['Inscription', 'Elegy'], pyqExam: 'SSC CGL / CHSL (30x)', pyqQ: 'Words written on a tomb in memory of the person buried there:', pyqOptions: ['Epitaph', 'Epilogue', 'Epigram', 'Epitome'], pyqAns: 0, saved: false, weak: false, mastered: false },
-            { id: 'bb-6', word: 'Panacea', category: 'One Word Substitution', pos: 'Noun', asked: 29, meaningEn: 'A solution or remedy for all difficulties or diseases', meaningHi: 'रामबाण इलाज / सर्व-रोग-हर औषधि', example: 'There is no single panacea for unemployment.', usage: 'Often followed by "for".', trick: 'Pan (all) + Akos (cure) = Cure for all.', synonyms: ['Cure-all', 'Elixir', 'Universal remedy'], pyqExam: 'SSC CGL (29x)', pyqQ: 'A remedy for all diseases:', pyqOptions: ['Panacea', 'Placebo', 'Antidote', 'Narcotic'], pyqAns: 0, saved: false, weak: false, mastered: false },
-            { id: 'bb-7', word: 'Abandon', category: 'Syno-Anto', pos: 'Verb', asked: 35, meaningEn: 'To leave completely and finally; to give up', meaningHi: 'त्याग देना / छोड़ देना', example: 'The crew had to abandon the sinking vessel.', usage: 'Followed by a direct object.', trick: 'A + Ban + Don = Put under a ban and leave.', synonyms: ['Forsake', 'Desert', 'Relinquish'], pyqExam: 'SSC CGL (35x)', pyqQ: 'Select the most appropriate SYNONYM of: Abandon', pyqOptions: ['Forsake', 'Retain', 'Cherish', 'Pursue'], pyqAns: 0, saved: false, weak: false, mastered: false },
-            { id: 'bb-8', word: 'Candid', category: 'Syno-Anto', pos: 'Adjective', asked: 35, meaningEn: 'Truthful and straightforward; frank', meaningHi: 'स्पष्टवादी / निष्कपट', example: 'She gave a candid interview about her preparation.', usage: 'Positive tone for honesty.', trick: 'Roman candidates wore pure white (candidus) togas.', synonyms: ['Frank', 'Outspoken', 'Forthright'], pyqExam: 'SSC CHSL (35x)', pyqQ: 'Select the most appropriate SYNONYM of: Candid', pyqOptions: ['Frank', 'Devious', 'Secretive', 'Guarded'], pyqAns: 0, saved: false, weak: false, mastered: false },
-            { id: 'bb-9', word: 'Frugal', category: 'Syno-Anto', pos: 'Adjective', asked: 28, meaningEn: 'Sparing or economical with regard to money or food', meaningHi: 'मितव्ययी / किफायती', example: 'He led a frugal lifestyle to save for his startup.', usage: 'Positive alternative to "stingy".', trick: 'Frugal sounds like "fruitful use" of every rupee.', synonyms: ['Thrifty', 'Economical', 'Prudent'], pyqExam: 'SSC CGL (28x)', pyqQ: 'Select the ANTONYM of: Frugal', pyqOptions: ['Extravagant', 'Thrifty', 'Sparing', 'Miserly'], pyqAns: 0, saved: false, weak: false, mastered: false },
-            { id: 'bb-10', word: 'Perseverance', category: 'Spelling', pos: 'Noun', asked: 22, meaningEn: 'Persistence in doing something despite difficulty or delay in achieving success', meaningHi: 'दृढ़ता / लगन', example: 'Success in SSC demands daily perseverance.', usage: 'Double E in PER-SE-VER-ANCE (no "a" after v).', trick: 'PER + SEVER + ANCE.', synonyms: ['Tenacity', 'Persistence', 'Steadfastness'], pyqExam: 'SSC CPO / Steno', pyqQ: 'Select the correctly spelt word:', pyqOptions: ['Perseverance', 'Perseverence', 'Persaverance', 'Persevarance'], pyqAns: 0, saved: false, weak: false, mastered: false }
+            { id: 'bb-1', word: 'Catch a Tartar', category: 'Part B: Idioms & Phrases', subChapter: 'B1. Top 200 Idioms / Phrases Asked in SSC Exams', pos: 'Idiom · Informal', asked: 7, meaningEn: 'To find oneself dealing with someone unexpectedly powerful or formidable', meaningHi: 'किसी अत्यधिक शक्तिशाली या विकट व्यक्ति से पाला पड़ना', example: 'The fraudsters thought the old shopkeeper would be easy to cheat, but they caught a Tartar.', usage: 'Use when someone underestimates an opponent and gets overpowered.', trick: 'Imagine trying to catch a fierce warrior and realizing he is stronger than you.', synonyms: ['Meet one’s match', 'Bite off more than one can chew'], pyqExam: 'SSC CGL 2023', pyqQ: 'Select the most appropriate meaning of the idiom: Catch a Tartar', pyqOptions: ['To encounter a person who proves too strong for the assailant', 'To catch a rare fish', 'To celebrate victory early', 'To live in luxury'], pyqAns: 0, seen: true, revise: false, doubt: false, mastered: false },
+            { id: 'bb-2', word: 'Beat around the bush', category: 'Part B: Idioms & Phrases', subChapter: 'B1. Top 200 Idioms / Phrases Asked in SSC Exams', pos: 'Idiom', asked: 50, meaningEn: 'To avoid talking about what is important; to speak indirectly', meaningHi: 'घुमा-फिरा कर बात करना', example: 'Stop beating around the bush and tell me why you resigned.', usage: 'Used when someone delays getting to the main point.', trick: 'Hunters beat bushes around prey instead of striking directly.', synonyms: ['Prevaricate', 'Equivocate'], pyqExam: 'SSC CGL / CHSL (50x)', pyqQ: 'Select the most appropriate meaning of: Beat around the bush', pyqOptions: ['Avoid coming to the point', 'Search carefully in a forest', 'Work very hard', 'Speak aggressively'], pyqAns: 0, seen: true, revise: true, doubt: false, mastered: false },
+            { id: 'bb-3', word: 'Hit the nail on the head', category: 'Part B: Idioms & Phrases', subChapter: 'B1. Top 200 Idioms / Phrases Asked in SSC Exams', pos: 'Idiom', asked: 47, meaningEn: 'To describe exactly what is causing a situation or problem', meaningHi: 'सटीक बात कहना या सही निदान करना', example: 'Your analysis of the economic slowdown hit the nail on the head.', usage: 'Used to praise a completely accurate statement.', trick: 'Hitting a nail squarely on its flat head drives it straight in.', synonyms: ['Be spot on', 'Strike the right note'], pyqExam: 'SSC MTS / CGL (47x)', pyqQ: 'What does the idiom "Hit the nail on the head" mean?', pyqOptions: ['Say or do something exactly right', 'Hurt oneself while working', 'Make a foolish mistake', 'Start a quarrel'], pyqAns: 0, seen: false, revise: false, doubt: false, mastered: false },
+            { id: 'bb-4', word: 'Philanthropist', category: 'Part A: One Word Substitutions', subChapter: 'A1. Top 200 OWS Asked in SSC Exams', pos: 'Noun', asked: 30, meaningEn: 'A person who loves mankind and promotes human welfare through donations', meaningHi: 'परोपकारी / मानव प्रेमी', example: 'Ratan Tata was widely admired as a generous philanthropist.', usage: 'Formal noun for charitable benefactors.', trick: 'Phil (love) + Anthrop (mankind) = Lover of mankind.', synonyms: ['Altruist', 'Benefactor', 'Humanitarian'], pyqExam: 'SSC CGL / CPO (30x)', pyqQ: 'One who loves mankind and works for their welfare:', pyqOptions: ['Philanthropist', 'Misanthrope', 'Mercenary', 'Ascetic'], pyqAns: 0, seen: true, revise: false, doubt: true, mastered: false },
+            { id: 'bb-5', word: 'Epitaph', category: 'Part A: One Word Substitutions', subChapter: 'A1. Top 200 OWS Asked in SSC Exams', pos: 'Noun', asked: 30, meaningEn: 'Words inscribed on a tomb or gravestone in memory of the dead', meaningHi: 'समाधि-लेख', example: 'The poet composed his own moving epitaph.', usage: 'Used specifically for tomb inscriptions.', trick: 'Epi (upon) + Taphos (tomb) = Written upon a tomb.', synonyms: ['Inscription', 'Elegy'], pyqExam: 'SSC CGL / CHSL (30x)', pyqQ: 'Words written on a tomb in memory of the person buried there:', pyqOptions: ['Epitaph', 'Epilogue', 'Epigram', 'Epitome'], pyqAns: 0, seen: false, revise: false, doubt: false, mastered: false },
+            { id: 'bb-6', word: 'Panacea', category: 'Part A: One Word Substitutions', subChapter: 'A1. Top 200 OWS Asked in SSC Exams', pos: 'Noun', asked: 29, meaningEn: 'A solution or remedy for all difficulties or diseases', meaningHi: 'रामबाण इलाज / सर्व-रोग-हर औषधि', example: 'There is no single panacea for unemployment.', usage: 'Often followed by "for".', trick: 'Pan (all) + Akos (cure) = Cure for all.', synonyms: ['Cure-all', 'Elixir', 'Universal remedy'], pyqExam: 'SSC CGL (29x)', pyqQ: 'A remedy for all diseases:', pyqOptions: ['Panacea', 'Placebo', 'Antidote', 'Narcotic'], pyqAns: 0, seen: false, revise: false, doubt: false, mastered: false },
+            { id: 'bb-7', word: 'Abandon', category: 'Part C: Synonyms & Antonyms', subChapter: 'C1. Top 100 Synonyms + Antonyms (Common List)', pos: 'Verb', asked: 35, meaningEn: 'To leave completely and finally; to give up', meaningHi: 'त्याग देना / छोड़ देना', example: 'The crew had to abandon the sinking vessel.', usage: 'Followed by a direct object.', trick: 'A + Ban + Don = Put under a ban and leave.', synonyms: ['Forsake', 'Desert', 'Relinquish'], pyqExam: 'SSC CGL (35x)', pyqQ: 'Select the most appropriate SYNONYM of: Abandon', pyqOptions: ['Forsake', 'Retain', 'Cherish', 'Pursue'], pyqAns: 0, seen: false, revise: false, doubt: false, mastered: false },
+            { id: 'bb-8', word: 'Candid', category: 'Part C: Synonyms & Antonyms', subChapter: 'C3. Top 100 Synonyms Asked in SSC Exams', pos: 'Adjective', asked: 35, meaningEn: 'Truthful and straightforward; frank', meaningHi: 'स्पष्टवादी / निष्कपट', example: 'She gave a candid interview about her preparation.', usage: 'Positive tone for honesty.', trick: 'Roman candidates wore pure white (candidus) togas.', synonyms: ['Frank', 'Outspoken', 'Forthright'], pyqExam: 'SSC CHSL (35x)', pyqQ: 'Select the most appropriate SYNONYM of: Candid', pyqOptions: ['Frank', 'Devious', 'Secretive', 'Guarded'], pyqAns: 0, seen: false, revise: false, doubt: false, mastered: false },
+            { id: 'bb-9', word: 'Frugal', category: 'Part C: Synonyms & Antonyms', subChapter: 'C6. Top 100 Antonyms Asked in SSC Exams', pos: 'Adjective', asked: 28, meaningEn: 'Sparing or economical with regard to money or food', meaningHi: 'मितव्ययी / किफायती', example: 'He led a frugal lifestyle to save for his startup.', usage: 'Positive alternative to "stingy".', trick: 'Frugal sounds like "fruitful use" of every rupee.', synonyms: ['Thrifty', 'Economical', 'Prudent'], pyqExam: 'SSC CGL (28x)', pyqQ: 'Select the ANTONYM of: Frugal', pyqOptions: ['Extravagant', 'Thrifty', 'Sparing', 'Miserly'], pyqAns: 0, seen: false, revise: false, doubt: false, mastered: false },
+            { id: 'bb-10', word: 'Compliment / Complement', category: 'Part D: Homonyms & Homophones', subChapter: 'D1. Homonyms, Homophones & Confusing Words (PYQs)', pos: 'Confusing Pair', asked: 18, meaningEn: 'Compliment = polite praise; Complement = something that completes or enhances', meaningHi: 'Compliment = प्रशंसा; Complement = पूरक', example: 'Thank you for the compliment; that tie complements your suit.', usage: 'ComplEment = ComplEte.', trick: 'E in Complement matches E in Complete.', synonyms: ['Praise / Supplement'], pyqExam: 'SSC CGL Tier-II', pyqQ: 'Good punctuation is a vital ______ to clear writing.', pyqOptions: ['complement', 'compliment', 'complaint', 'compliant'], pyqAns: 0, seen: false, revise: false, doubt: false, mastered: false },
+            { id: 'bb-11', word: 'Perseverance', category: 'Part E: Spelling', subChapter: 'E2. Top 200 Spelling Questions Asked in SSC Exams', pos: 'Noun', asked: 22, meaningEn: 'Persistence in doing something despite difficulty or delay in achieving success', meaningHi: 'दृढ़ता / लगन', example: 'Success in SSC demands daily perseverance.', usage: 'Double E in PER-SE-VER-ANCE (no "a" after v).', trick: 'PER + SEVER + ANCE.', synonyms: ['Tenacity', 'Persistence', 'Steadfastness'], pyqExam: 'SSC CPO / Steno', pyqQ: 'Select the correctly spelt word:', pyqOptions: ['Perseverance', 'Perseverence', 'Persaverance', 'Persevarance'], pyqAns: 0, seen: false, revise: false, doubt: false, mastered: false },
+            { id: 'bb-12', word: 'Call off', category: 'Part F: Vocab Boosters', subChapter: 'F1. Phrasal Verbs (Additional List)', pos: 'Phrasal Verb', asked: 24, meaningEn: 'To cancel an event or agreement', meaningHi: 'रद्द करना', example: 'The workers decided to call off the strike.', usage: 'Common SSC Tier-I & Tier-II phrasal verb.', trick: 'Call it OFF the calendar = Cancel.', synonyms: ['Cancel', 'Abort', 'Scrape'], pyqExam: 'SSC CGL (24x)', pyqQ: 'Select the meaning of the phrasal verb: Call off', pyqOptions: ['Cancel', 'Postpone', 'Continue', 'Announce'], pyqAns: 0, seen: false, revise: false, doubt: false, mastered: false }
+        ];
+
+        const BLACKBOOK_INDEX_STRUCTURE = [
+            { part: 'Part A: One Word Substitutions', chapters: [
+                'A0. OWS Introduction',
+                'A1. Top 200 OWS Asked in SSC Exams',
+                'A2. All One Word Substitutions Asked in SSC Exams',
+                'A3. OWS Practice Sets (Recent SSC PYQs)',
+                'A4. Additional OWS (Other Exams)',
+                'A5. OWS Practice Sets (Recent Other Exams PYQs)'
+            ]},
+            { part: 'Part B: Idioms & Phrases', chapters: [
+                'B0. Idioms, Proverbs & Phrasal Verbs Introduction',
+                'B1. Top 200 Idioms / Phrases Asked in SSC Exams',
+                'B2. All Idioms / Phrases Asked in SSC Exams',
+                'B3. Idioms / Phrases Practice Sets (Recent SSC PYQs)',
+                'B4. Additional Idioms / Phrases (Other Exams)',
+                'B5. Idioms / Phrases Practice Sets (Other Exams PYQs)',
+                'B6. Proverbs (SSC & Other Exams)',
+                'B7. Proverbs Practice Sets',
+                'B8. Phrasal Verbs (SSC & Other Exams)',
+                'B9. Phrasal Verbs Practice Sets'
+            ]},
+            { part: 'Part C: Synonyms & Antonyms', chapters: [
+                'C0. Synonyms & Antonyms Introduction',
+                'C1. Top 100 Synonyms + Antonyms (Common List)',
+                'C2. Synonyms + Antonyms (Common List) SSC Exams',
+                'C3. Top 100 Synonyms Asked in SSC Exams',
+                'C4. Synonyms Asked in SSC Exams',
+                'C5. Synonyms Practice Sets (Recent SSC PYQs)',
+                'C6. Top 100 Antonyms Asked in SSC Exams',
+                'C7. Antonyms Asked in SSC Exams',
+                'C8. Antonyms Practice Sets (Recent SSC PYQs)',
+                'C9. Additional Synonyms + Antonyms (Other Exams)',
+                'C10. Additional Synonyms (Other Exams)',
+                'C11. Synonyms Practice Sets (Other Exams)',
+                'C12. Additional Antonyms (Other Exams)',
+                'C13. Antonyms Practice Sets (Other Exams)'
+            ]},
+            { part: 'Part D: Homonyms & Homophones', chapters: [
+                'D0. Homonyms, Homophones & Confusing Words Intro',
+                'D1. Homonyms, Homophones & Confusing Words (PYQs)',
+                'D2. Homonyms Practice Sets (Recent SSC PYQs)'
+            ]},
+            { part: 'Part E: Spelling', chapters: [
+                'E0. Spelling Introduction',
+                'E1. All Spelling Questions Asked in SSC Exams',
+                'E2. Top 200 Spelling Questions Asked in SSC Exams',
+                'E3. Spelling Practice Sets (Recent SSC PYQs)'
+            ]},
+            { part: 'Part F: Vocab Boosters', chapters: [
+                'F1. Phrasal Verbs (Additional List)',
+                'F2. Homonyms & Homophones (Additional List)',
+                'F3.1 Fixed Prepositions Introduction',
+                'F3.2 Fixed Prepositions',
+                'F4. The Hindu Editorial Vocabulary',
+                'F5.1 Foreign Words and Phrases Introduction',
+                'F5.2 Foreign Words (Italian, French, Latin & German)',
+                'F6.1 Root Words, Prefixes & Suffixes Introduction'
+            ]}
         ];
 
         const GOLDEN_GRAMMAR_RULES = [
@@ -855,6 +968,8 @@
             words: JSON.parse(JSON.stringify(DEFAULT_WORDS)),
             activeWordId: 'bb-1',
             activeEnglishCat: 'All',
+            activeEnglishSubChapter: 'All',
+            activeEnglishStatus: 'all',
             activeEnglishBatch: 0,
             mistakes: [],
             quizStats: { attempted: 0, correct: 0 },
@@ -940,7 +1055,8 @@
         // ==================== NAVIGATION & THEME ====================
         function switchView(viewName) {
             ['home', 'gs', 'english', 'studio', 'pyq'].forEach(v => {
-                document.getElementById(`view-${v}`).classList.toggle('hidden', v !== viewName);
+                const sec = document.getElementById(`view-${v}`);
+                if (sec) sec.classList.toggle('hidden', v !== viewName);
                 const btn = document.getElementById(`nav-${v}`);
                 if (btn) {
                     if (v === viewName) {
@@ -1588,16 +1704,406 @@
         }
 
         // ==================== ENGLISH BLACKBOOK WORKSPACE ====================
+        function normalizeBlackbookCategory(cat) {
+            if (!cat) return 'Part C: Synonyms & Antonyms';
+            const c = cat.toLowerCase();
+            if (c.includes('part a') || c.includes('one word') || c.includes('ows')) return 'Part A: One Word Substitutions';
+            if (c.includes('part b') || c.includes('idiom') || c.includes('proverb')) return 'Part B: Idioms & Phrases';
+            if (c.includes('part c') || c.includes('syno') || c.includes('anto')) return 'Part C: Synonyms & Antonyms';
+            if (c.includes('part d') || c.includes('homonym') || c.includes('homophone') || c.includes('confusing')) return 'Part D: Homonyms & Homophones';
+            if (c.includes('part e') || c.includes('spell')) return 'Part E: Spelling';
+            if (c.includes('part f') || c.includes('booster') || c.includes('phrasal') || c.includes('preposition') || c.includes('hindu') || c.includes('foreign') || c.includes('root')) return 'Part F: Vocab Boosters';
+            return cat;
+        }
+
+        function populateBlackbookDropdowns() {
+            const subFilter = document.getElementById('eng-subchapter-filter');
+            const uploadSel = document.getElementById('bb-upload-chapter-select');
+            const activePart = state.activeEnglishCat;
+
+            if (subFilter) {
+                const relevantParts = activePart === 'All'
+                    ? BLACKBOOK_INDEX_STRUCTURE
+                    : BLACKBOOK_INDEX_STRUCTURE.filter(p => p.part === activePart);
+                const opts = ['<option value="All">All Sub-Chapters (A0–F6.1)</option>'];
+                relevantParts.forEach(p => {
+                    opts.push(`<optgroup label="${escapeHtml(p.part)}">`);
+                    p.chapters.forEach(ch => {
+                        opts.push(`<option value="${escapeHtml(ch)}" ${state.activeEnglishSubChapter === ch ? 'selected' : ''}>${escapeHtml(ch)}</option>`);
+                    });
+                    opts.push(`</optgroup>`);
+                });
+                subFilter.innerHTML = opts.join('');
+            }
+
+            if (uploadSel && !uploadSel.options.length) {
+                const opts = ['<option value="AUTO">✨ Auto-Detect Blackbook Head & Sub-Chapter via AI</option>'];
+                BLACKBOOK_INDEX_STRUCTURE.forEach(p => {
+                    opts.push(`<optgroup label="${escapeHtml(p.part)}">`);
+                    p.chapters.forEach(ch => {
+                        opts.push(`<option value="${escapeHtml(p.part)}|||${escapeHtml(ch)}">${escapeHtml(ch)}</option>`);
+                    });
+                    opts.push(`</optgroup>`);
+                });
+                uploadSel.innerHTML = opts.join('');
+            }
+        }
+
         function setEnglishSubTab(tab) {
-            ['vocab', 'grammar', 'comp'].forEach(t => {
-                document.getElementById(`eng-pane-${t}`).classList.toggle('hidden', t !== tab);
+            ['vocab', 'upload', 'grammar', 'comp'].forEach(t => {
+                const pane = document.getElementById(`eng-pane-${t}`);
+                if (pane) pane.classList.toggle('hidden', t !== tab);
                 const btn = document.getElementById(`eng-tab-${t}`);
-                btn.className = t === tab
-                    ? 'px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-[#2F6B55] text-white'
-                    : 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#EFECE4] dark:bg-[#242927]';
+                if (btn) {
+                    btn.className = t === tab
+                        ? 'px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-[#2F6B55] text-white'
+                        : t === 'upload'
+                            ? 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#FBF2E1] text-[#9E6B14] border border-[#E5A93B]'
+                            : 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#EFECE4] dark:bg-[#242927]';
+                }
             });
+            if (tab === 'upload') populateBlackbookDropdowns();
             if (tab === 'grammar') renderGrammarPane();
             if (tab === 'comp') renderComprehensionPane();
+        }
+
+        function renderEnglishWorkspace() {
+            populateBlackbookDropdowns();
+            const cats = [
+                { key: 'All', label: 'All Blackbook' },
+                { key: 'Part A: One Word Substitutions', label: 'Part A: OWS' },
+                { key: 'Part B: Idioms & Phrases', label: 'Part B: Idioms' },
+                { key: 'Part C: Synonyms & Antonyms', label: 'Part C: Syno-Anto' },
+                { key: 'Part D: Homonyms & Homophones', label: 'Part D: Homonyms' },
+                { key: 'Part E: Spelling', label: 'Part E: Spelling' },
+                { key: 'Part F: Vocab Boosters', label: 'Part F: Vocab Boosters' }
+            ];
+            document.getElementById('eng-cat-pills').innerHTML = cats.map(c => {
+                const count = c.key === 'All'
+                    ? state.words.length
+                    : state.words.filter(w => normalizeBlackbookCategory(w.category) === c.key).length;
+                const active = state.activeEnglishCat === c.key;
+                return `<button onclick="filterEnglishCategory('${c.key}')" class="px-3 py-1 rounded-full text-[11px] font-bold transition ${active ? 'bg-[#2F6B55] text-white' : 'bg-white dark:bg-[#242927] border border-[#E2DDD2] dark:border-[#2E3431] hover:border-[#2F6B55]'}">${c.label} <span class="opacity-80">(${count})</span></button>`;
+            }).join('');
+
+            let filtered = state.activeEnglishCat === 'All'
+                ? state.words
+                : state.words.filter(w => normalizeBlackbookCategory(w.category) === state.activeEnglishCat);
+
+            if (state.activeEnglishSubChapter && state.activeEnglishSubChapter !== 'All') {
+                filtered = filtered.filter(w => (w.subChapter || '') === state.activeEnglishSubChapter);
+            }
+            if (state.activeEnglishStatus === 'unseen') filtered = filtered.filter(w => !w.seen);
+            if (state.activeEnglishStatus === 'seen') filtered = filtered.filter(w => w.seen);
+            if (state.activeEnglishStatus === 'revise') filtered = filtered.filter(w => w.revise);
+            if (state.activeEnglishStatus === 'doubt') filtered = filtered.filter(w => w.doubt);
+            if (state.activeEnglishStatus === 'mastered') filtered = filtered.filter(w => w.mastered);
+
+            const start = state.activeEnglishBatch * 25;
+            const batch = filtered.slice(start, start + 25);
+            document.getElementById('eng-batch-label').textContent = filtered.length
+                ? `Set ${state.activeEnglishBatch + 1} (${start + 1}–${start + batch.length} of ${filtered.length})`
+                : '0 items in this filter';
+
+            document.getElementById('eng-word-list').innerHTML = batch.length ? batch.map((w, idx) => {
+                const sel = w.id === state.activeWordId;
+                const badges = [
+                    w.seen ? '👁️' : '',
+                    w.revise ? '🔁' : '',
+                    w.doubt ? '❓' : '',
+                    w.mastered ? '✅' : ''
+                ].filter(Boolean).join('');
+                return `
+                    <button onclick="selectEnglishWord('${w.id}')" class="w-full text-left p-2.5 rounded-xl border transition flex items-center justify-between gap-2 ${sel ? 'bg-[#E4EFEA] dark:bg-[#1E332B] border-[#2F6B55]' : 'bg-white dark:bg-[#242927] border-[#E2DDD2] dark:border-[#2E3431]'}">
+                        <div class="min-w-0">
+                            <div class="text-xs font-extrabold truncate">${start + idx + 1}. ${escapeHtml(w.word)}</div>
+                            <div class="text-[11px] text-[#666B67] line-clamp-1">${escapeHtml(state.lang === 'HI' && w.meaningHi ? w.meaningHi : w.meaningEn)}</div>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                            ${badges ? `<span class="text-[11px]">${badges}</span>` : ''}
+                            <span class="px-1.5 py-0.5 rounded bg-[#FBF2E1] text-[#9E6B14] text-[10px] font-extrabold">${w.asked || 1}x</span>
+                        </div>
+                    </button>
+                `;
+            }).join('') : `<div class="p-4 text-xs text-center text-[#666B67]">No words match this filter yet. Click <strong>📥 Upload & Auto-Sort Pages</strong> above to add Blackbook pages!</div>`;
+
+            const activeW = filtered.find(w => w.id === state.activeWordId) || batch[0];
+            if (activeW) {
+                const normCat = normalizeBlackbookCategory(activeW.category);
+                document.getElementById('eng-word-detail').innerHTML = `
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap items-start justify-between gap-2 border-b border-[#E2DDD2] dark:border-[#2E3431] pb-3">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="px-2.5 py-0.5 rounded-full bg-[#FBF2E1] text-[#9E6B14] text-[11px] font-extrabold">${escapeHtml(normCat)}</span>
+                                    ${activeW.subChapter ? `<span class="px-2 py-0.5 rounded-full bg-[#EFECE4] dark:bg-[#242927] text-[10px] font-bold">${escapeHtml(activeW.subChapter)}</span>` : ''}
+                                    <span class="text-xs font-bold text-[#666B67]">Asked ${activeW.asked || 1}x in SSC</span>
+                                </div>
+                                <h2 class="font-display text-2xl sm:text-3xl font-extrabold mt-1.5">${escapeHtml(activeW.word)}</h2>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <button onclick="speakText('${escapeHtml(activeW.word)}')" class="bb-pill px-3 py-1.5 text-xs font-bold bg-white dark:bg-[#242927]">🔊 Pronounce</button>
+                                <button onclick="deleteEnglishWord('${activeW.id}')" title="Delete this word" class="bb-pill px-2.5 py-1.5 text-xs font-bold bg-rose-50 text-rose-700 border-rose-200">🗑️</button>
+                            </div>
+                        </div>
+
+                        <!-- Study Status Toggles: Seen/Studied, Revise, Save for Doubt, Mastered -->
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button onclick="toggleWordFlag('${activeW.id}', 'seen')" class="bb-pill px-3 py-1.5 text-xs font-extrabold transition ${activeW.seen ? 'bg-sky-100 text-sky-900 border-sky-300' : 'bg-white dark:bg-[#242927]'}">
+                                ${activeW.seen ? '👁️ Seen / Studied' : '👁️ Mark Seen'}
+                            </button>
+                            <button onclick="toggleWordFlag('${activeW.id}', 'revise')" class="bb-pill px-3 py-1.5 text-xs font-extrabold transition ${activeW.revise ? 'bg-amber-100 text-amber-900 border-amber-300' : 'bg-white dark:bg-[#242927]'}">
+                                ${activeW.revise ? '🔁 In Revision' : '🔁 Mark Revise'}
+                            </button>
+                            <button onclick="toggleWordFlag('${activeW.id}', 'doubt')" class="bb-pill px-3 py-1.5 text-xs font-extrabold transition ${activeW.doubt ? 'bg-rose-100 text-rose-900 border-rose-300' : 'bg-white dark:bg-[#242927]'}">
+                                ${activeW.doubt ? '❓ Saved for Doubt' : '❓ Save for Doubt'}
+                            </button>
+                            <button onclick="toggleWordFlag('${activeW.id}', 'mastered')" class="bb-pill px-3 py-1.5 text-xs font-extrabold transition ${activeW.mastered ? 'bg-emerald-100 text-emerald-900 border-emerald-300' : 'bg-white dark:bg-[#242927]'}">
+                                ${activeW.mastered ? '✅ Mastered' : '✅ Mark Mastered'}
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="p-4 rounded-2xl bg-[#F2F7FC] dark:bg-[#172330] border border-[#B8D4F5]">
+                                <div class="text-[11px] font-extrabold text-[#1E4E8C] uppercase">English & Hindi Meaning</div>
+                                <p class="text-sm font-bold mt-1">${escapeHtml(activeW.meaningEn)}</p>
+                                <p class="text-xs text-[#2F6B55] dark:text-[#86EFAC] font-bold mt-1">${escapeHtml(activeW.meaningHi || '')}</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-[#FCF8EE] dark:bg-[#292214] border border-[#EDD69E]">
+                                <div class="text-[11px] font-extrabold text-[#966114] uppercase">🧠 Memory Trick & Synonyms</div>
+                                <p class="text-xs font-semibold mt-1">${escapeHtml(activeW.trick || 'Associate with context')}</p>
+                                <div class="flex flex-wrap gap-1 mt-2">
+                                    ${(activeW.synonyms || []).map(s => `<span class="px-2 py-0.5 rounded-md bg-white/80 dark:bg-black/30 text-[11px] font-bold">${escapeHtml(s)}</span>`).join('')}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-[#F1F9F4] dark:bg-[#15261D] border border-[#B2DFC3] text-xs space-y-1">
+                            <div class="font-extrabold text-[#216347]">Example Usage:</div>
+                            <p class="italic">"${escapeHtml(activeW.example || '')}"</p>
+                        </div>
+                    </div>
+                `;
+            } else {
+                document.getElementById('eng-word-detail').innerHTML = `<div class="p-8 text-center text-xs text-[#666B67]">Select a word on the left or upload Blackbook pages to populate this section.</div>`;
+            }
+        }
+
+        function filterEnglishCategory(cat) {
+            state.activeEnglishCat = cat;
+            state.activeEnglishSubChapter = 'All';
+            state.activeEnglishBatch = 0;
+            renderEnglishWorkspace();
+        }
+
+        function filterEnglishSubChapter(sub) {
+            state.activeEnglishSubChapter = sub;
+            state.activeEnglishBatch = 0;
+            renderEnglishWorkspace();
+        }
+
+        function filterEnglishStatus(st) {
+            state.activeEnglishStatus = st;
+            state.activeEnglishBatch = 0;
+            renderEnglishWorkspace();
+        }
+
+        function toggleWordFlag(wordId, flag) {
+            const w = state.words.find(x => x.id === wordId);
+            if (!w) return;
+            w[flag] = !w[flag];
+            saveAppState();
+            renderEnglishWorkspace();
+            const labels = { seen: 'Seen / Studied', revise: 'Revision', doubt: 'Saved for Doubt', mastered: 'Mastered' };
+            showToast(`${w[flag] ? 'Marked' : 'Unmarked'} "${w.word}" as ${labels[flag]}.`);
+        }
+
+        function deleteEnglishWord(wordId) {
+            state.words = state.words.filter(w => w.id !== wordId);
+            saveAppState();
+            renderEnglishWorkspace();
+            showToast('Deleted entry from Blackbook.');
+        }
+
+        async function handleBlackbookFileUpload(event) {
+            const files = Array.from(event.target.files || []);
+            if (!files.length) return;
+            const statusEl = document.getElementById('bb-extract-status');
+            const textarea = document.getElementById('bb-raw-textarea');
+            statusEl.classList.remove('hidden');
+
+            let totalChars = 0;
+            try {
+                for (let fIdx = 0; fIdx < files.length; fIdx++) {
+                    const file = files[fIdx];
+                    const prefix = `[Page ${fIdx + 1}/${files.length}: ${file.name}]`;
+                    statusEl.textContent = `⏳ ${prefix} Extracting Blackbook entries...`;
+                    let extractedText = '';
+
+                    if (file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')) {
+                        const buf = await file.arrayBuffer();
+                        const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+                        const pages = [];
+                        for (let p = 1; p <= Math.min(pdf.numPages, 25); p++) {
+                            statusEl.textContent = `⏳ ${prefix} Reading PDF page ${p}/${pdf.numPages}...`;
+                            const page = await pdf.getPage(p);
+                            const content = await page.getTextContent();
+                            pages.push(content.items.map(it => it.str).join(' '));
+                        }
+                        extractedText = pages.join('\n\n');
+                    } else if (file.type.startsWith('image/')) {
+                        statusEl.textContent = `✨ ${prefix} Reading Blackbook page with Gemini Vision AI...`;
+                        try {
+                            const base64Data = await new Promise((resolve, reject) => {
+                                const reader = new FileReader();
+                                reader.onload = () => resolve(reader.result.split(',')[1]);
+                                reader.onerror = reject;
+                                reader.readAsDataURL(file);
+                            });
+                            const data = await callGeminiAPI({
+                                contents: [{
+                                    parts: [
+                                        { text: 'Transcribe every vocabulary word, idiom, one-word substitution, synonym/antonym, spelling, homonym, or phrasal verb from this Blackbook page accurately, preserving English meanings, Hindi meanings, and repetition numbers (#R).' },
+                                        { inlineData: { mimeType: file.type, data: base64Data } }
+                                    ]
+                                }]
+                            });
+                            extractedText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+                        } catch (visionErr) {
+                            statusEl.textContent = `⏳ ${prefix} Running local OCR fallback...`;
+                            const ocrRes = await Tesseract.recognize(file, 'eng');
+                            extractedText = ocrRes?.data?.text || '';
+                        }
+                    } else {
+                        extractedText = await file.text();
+                    }
+
+                    if (extractedText.trim()) {
+                        totalChars += extractedText.trim().length;
+                        textarea.value = (textarea.value ? textarea.value + '\n\n' : '') + extractedText.trim();
+                    }
+                }
+                statusEl.textContent = `✅ Extracted ${totalChars} characters from ${files.length} file(s)! Now click "✨ AI Auto-Sort into Blackbook Heads & Save".`;
+                event.target.value = '';
+            } catch (e) {
+                statusEl.textContent = `⚠️ Extraction error: ${e.message}`;
+            }
+        }
+
+        async function aiAutoSortAndImportBlackbook() {
+            const raw = document.getElementById('bb-raw-textarea').value.trim();
+            if (!raw) {
+                showToast('Upload Blackbook images/PDF or paste text first!');
+                return;
+            }
+            const chosenHead = document.getElementById('bb-upload-chapter-select').value;
+            showToast('✨ AI is classifying & sorting every entry into its Blackbook Part & Sub-Chapter...');
+            try {
+                const validParts = BLACKBOOK_INDEX_STRUCTURE.map(p => p.part).join(', ');
+                const validChapters = BLACKBOOK_INDEX_STRUCTURE.flatMap(p => p.chapters).join(' | ');
+                const hint = chosenHead !== 'AUTO' ? `Preferred section if ambiguous: ${chosenHead.replace('|||', ' -> ')}.` : '';
+
+                const data = await callGeminiAPI({
+                    contents: [{
+                        parts: [{ text: `Extract ALL vocabulary items from the text below and automatically classify each item into its exact Blackbook Part (one of: ${validParts}) and Sub-Chapter (one of: ${validChapters}). ${hint} Provide English meaning, Hindi meaning, a short memory trick, synonyms array, and asked count (integer).\n\nText:\n${raw.slice(0, 8000)}` }]
+                    }],
+                    generationConfig: {
+                        responseMimeType: 'application/json',
+                        responseSchema: {
+                            type: 'ARRAY',
+                            items: {
+                                type: 'OBJECT',
+                                properties: {
+                                    word: { type: 'STRING' },
+                                    category: { type: 'STRING' },
+                                    subChapter: { type: 'STRING' },
+                                    meaningEn: { type: 'STRING' },
+                                    meaningHi: { type: 'STRING' },
+                                    trick: { type: 'STRING' },
+                                    synonyms: { type: 'ARRAY', items: { type: 'STRING' } },
+                                    asked: { type: 'INTEGER' },
+                                    example: { type: 'STRING' }
+                                },
+                                required: ['word', 'category', 'meaningEn']
+                            }
+                        }
+                    },
+                    systemInstruction: {
+                        parts: [{ text: 'You are an expert SSC Blackbook English parser. Automatically route idioms/phrases to "Part B: Idioms & Phrases", one-word substitutions to "Part A: One Word Substitutions", synonyms/antonyms to "Part C: Synonyms & Antonyms", confusing pairs to "Part D: Homonyms & Homophones", spelling errors to "Part E: Spelling", and phrasal verbs/fixed prepositions/Hindu vocab to "Part F: Vocab Boosters".' }]
+                    }
+                });
+                const items = JSON.parse(data?.candidates?.[0]?.content?.parts?.[0]?.text || '[]');
+                if (Array.isArray(items) && items.length) {
+                    items.reverse().forEach((it, idx) => {
+                        const normCat = normalizeBlackbookCategory(it.category);
+                        state.words.unshift({
+                            id: `bb-ai-${Date.now()}-${idx}`,
+                            word: it.word,
+                            category: normCat,
+                            subChapter: it.subChapter || '',
+                            pos: normCat.replace(/^Part [A-F]:\s*/, ''),
+                            asked: Number(it.asked) || 1,
+                            meaningEn: it.meaningEn,
+                            meaningHi: it.meaningHi || '',
+                            trick: it.trick || '',
+                            synonyms: Array.isArray(it.synonyms) ? it.synonyms : [],
+                            example: it.example || '',
+                            seen: false,
+                            revise: false,
+                            doubt: false,
+                            mastered: false
+                        });
+                    });
+                    state.activeWordId = state.words[0].id;
+                    state.activeEnglishCat = 'All';
+                    state.activeEnglishSubChapter = 'All';
+                    document.getElementById('bb-raw-textarea').value = '';
+                    saveAppState();
+                    setEnglishSubTab('vocab');
+                    renderEnglishWorkspace();
+                    showToast(`✅ Auto-sorted & saved ${items.length} Blackbook items into their respective sections!`);
+                }
+            } catch (e) {
+                showToast('⚠️ Add your Gemini API key via 🔑 API Key at the top, or use Quick Import.');
+            }
+        }
+
+        function quickParseBlackbookLines() {
+            const raw = document.getElementById('bb-raw-textarea').value.trim();
+            if (!raw) return;
+            const chosen = document.getElementById('bb-upload-chapter-select').value;
+            let defaultCat = 'Part C: Synonyms & Antonyms';
+            let defaultSub = 'C1. Top 100 Synonyms + Antonyms (Common List)';
+            if (chosen && chosen !== 'AUTO' && chosen.includes('|||')) {
+                [defaultCat, defaultSub] = chosen.split('|||');
+            }
+            const lines = raw.split(/\r?\n/).filter(Boolean);
+            let count = 0;
+            lines.forEach((line, idx) => {
+                const parts = line.includes('|') ? line.split('|') : line.split(/\s[-–:]\s/);
+                if (parts[0] && parts[0].trim()) {
+                    state.words.unshift({
+                        id: `bb-q-${Date.now()}-${idx}`,
+                        word: parts[0].trim(),
+                        category: defaultCat,
+                        subChapter: defaultSub,
+                        meaningEn: (parts[1] || 'Blackbook SSC vocabulary entry').trim(),
+                        meaningHi: (parts[2] || '').trim(),
+                        asked: parseInt(parts[3], 10) || 1,
+                        synonyms: [],
+                        seen: false,
+                        revise: false,
+                        doubt: false,
+                        mastered: false
+                    });
+                    count++;
+                }
+            });
+            document.getElementById('bb-raw-textarea').value = '';
+            saveAppState();
+            setEnglishSubTab('vocab');
+            renderEnglishWorkspace();
+            showToast(`✅ Added ${count} entries under ${defaultCat}!`);
         }
 
         function renderEnglishWorkspace() {
